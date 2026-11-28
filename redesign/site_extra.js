@@ -89,3 +89,20 @@ function go(n){i=n%im.length;im.forEach(function(x,k){x.classList.toggle('on',k=
 var t=null;function start(){if(!t)t=setInterval(function(){go(i+1)},3800)}function stop(){clearInterval(t);t=null}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})}).observe(g)}else start();
 d.forEach(function(x,k){x.addEventListener('click',function(){go(k)})})})})();
+// Live Tournament Desk: header ticker + homepage cards from the latest desk news, hidden after the tournament ends
+(function(){var A=window.AFTS,root=document.documentElement;var until=document.querySelector('[data-live-until]');
+if(until&&Date.now()>Date.parse(until.getAttribute('data-live-until')+'T00:00:00+03:00')){root.classList.add('is-over');return}
+if(!A||!A.news)return;
+var items=A.news.filter(function(n){var h=typeof n.href==='string'?n.href:'';return /tournament-desk\/qatar-u17-2026/.test(h)}).sort(function(a,b){return a.date<b.date?1:-1});
+var base=document.body.getAttribute('data-base')||'';
+function L(){return (root.lang||'en').slice(0,2)}
+function fmt(d,l){try{return new Date(d+'T12:00:00Z').toLocaleDateString(l==='sw'?'sw-KE':l==='pt'?'pt-BR':l,{day:'numeric',month:'short'})}catch(e){return d}}
+function paint(){var l=L();
+document.querySelectorAll('[data-desk-ticker] .lb-run').forEach(function(run){run.textContent='';var list=items.slice(0,6);if(!list.length)return;
+for(var k=0;k<2;k++)list.forEach(function(n){var a=document.createElement('a');a.href=n.href;a.target='_blank';a.rel='noopener';var s=document.createElement('small');s.textContent=fmt(n.date,l);a.appendChild(s);a.appendChild(document.createTextNode(n.h[l]||n.h.en));run.appendChild(a)});
+run.style.animationDuration=Math.max(40,list.length*12)+'s'});
+document.querySelectorAll('[data-desk-cards]').forEach(function(box){box.textContent='';items.slice(0,3).forEach(function(n,i){var a=document.createElement('a');a.className='dl-card';a.href=n.href;a.target='_blank';a.rel='noopener';
+var s=document.createElement('small');s.textContent=(i===0?({en:'Latest',fr:'Dernier',sw:'Mpya kabisa',pt:'Mais recente'}[l])+' · ':'')+fmt(n.date,l);var b=document.createElement('b');b.textContent=n.h[l]||n.h.en;var p=document.createElement('span');p.textContent=n.p[l]||n.p.en;var e=document.createElement('em');e.textContent={en:'Read the match report →',fr:'Lire le rapport →',sw:'Soma ripoti ya mechi →',pt:'Ler o relatório →'}[l];
+a.appendChild(s);a.appendChild(b);a.appendChild(p);a.appendChild(e);box.appendChild(a)})});
+document.querySelectorAll('[data-days-to]').forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute('data-days-to')+'T20:00:00+03:00')-Date.now())/864e5);el.textContent=d>0?d:0})}
+paint();document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(paint,0)})})})();

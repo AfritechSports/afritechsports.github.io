@@ -28,7 +28,10 @@ def header(base, active):
 <a class="live" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t('Live: U-17 Tournament Desk', 'En direct : Desk U-17', 'Moja kwa moja: Dawati la U-17', 'Ao vivo: Mesa Sub-17')}</a>
 <div class="langs" role="group" aria-label="Language"><label for="l-en" title="English">EN</label><label for="l-fr" title="Français">FR</label><label for="l-sw" title="Kiswahili">SW</label><label for="l-pt" title="Português">PT</label></div>
 <button type="button" class="talk-link" data-pick="">{t("Let’s talk", "Parlons-en", "Tuongee", "Vamos conversar")}</button>
-<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><i class="mdot" aria-hidden="true"></i><span class="mb-l">{t('Menu', 'Menu', 'Menyu', 'Menu')}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div></header>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><i class="mdot" aria-hidden="true"></i><span class="mb-l">{t('Menu', 'Menu', 'Menyu', 'Menu')}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div>
+<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t('Live', 'En direct', 'Moja kwa moja', 'Ao vivo')}<b>{t('U-17 World Cup · Qatar 2026', 'Coupe du monde U-17 · Qatar 2026', 'Kombe la Dunia U-17 · Qatar 2026', 'Copa Sub-17 · Catar 2026')}</b></a>
+<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk"><div class="lb-run"></div></div>
+<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t('Open the desk', 'Ouvrir le desk', 'Fungua dawati', 'Abrir a mesa')} →</a></div></div></header>
 <nav class="menu" id="menu" aria-label="Main" aria-hidden="true"><div class="menu-in"><ol class="mlist">{li}</ol>
 <aside class="maside"><p class="mk">{t('Our live desks', 'Nos desks en ligne', 'Madawati yetu hewani', 'Nossas mesas no ar')}</p><div class="mdesks">{dk}</div>
 <p class="mk">{t('Language', 'Langue', 'Lugha', 'Idioma')}</p><div class="mlangs"><label for="l-en">English</label><label for="l-fr">Français</label><label for="l-sw">Kiswahili</label><label for="l-pt">Português</label></div>
