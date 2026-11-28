@@ -44,6 +44,10 @@ if 'class="live"' not in header:
 arrow = '<span class="ar" aria-hidden="true">→</span>'
 SND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>' + t('Tap for sound', 'Activer le son', 'Gusa kupata sauti', 'Toque para ouvir')
 PROJ = [
+ dict(k='desk', href=DESK + 'qatar-u17-2026/', d='assets/work/desk-desktop.webp', m='assets/work/desk-phone.webp',
+      lab=('Live desk','Desk en direct','Dawati hewani','Mesa ao vivo'),
+      h=('Tournament Desk · Qatar 2026','Desk Tournoi · Qatar 2026','Dawati la Mashindano · Qatar 2026','Mesa do Torneio · Catar 2026'),
+      p=('Africa’s ten nations at the U-17 World Cup, match by match, players scored.','Les dix nations africaines à la Coupe du monde U-17, match par match, joueurs notés.','Mataifa kumi ya Afrika Kombe la Dunia U-17, mechi kwa mechi, wachezaji wakipewa alama.','As dez seleções africanas na Copa Sub-17, jogo a jogo, jogadores avaliados.')),
  dict(k='miq', href=MIQ_URL, d='assets/work/miq-desktop.webp', m='assets/work/miq-phone.webp',
       lab=('Match report','Rapport de match','Ripoti ya mechi','Relatório de partida'),
       h=('MatchIQ · U-17 World Cup final','MatchIQ · finale Coupe du monde U-17','MatchIQ · fainali Kombe la Dunia U-17','MatchIQ · final da Copa Sub-17'),
@@ -56,10 +60,7 @@ PROJ = [
       lab=('Scouting dossier','Dossier de recrutement','Ripoti ya uskauti','Dossiê de scouting'),
       h=('Scouting dossiers','Dossiers de recrutement','Ripoti za uskauti','Dossiês de scouting'),
       p=('One player, eleven checks, one clear verdict a club or agent can act on.','Un joueur, onze vérifications, un avis clair pour agir.','Mchezaji mmoja, ukaguzi kumi na moja, uamuzi mmoja wa wazi.','Um jogador, onze verificações, uma recomendação clara.')),
- dict(k='desk', href=DESK + 'qatar-u17-2026/', d='assets/work/desk-desktop.webp', m='assets/work/desk-phone.webp',
-      lab=('Live desk','Desk en direct','Dawati hewani','Mesa ao vivo'),
-      h=('Tournament Desk · Qatar 2026','Desk Tournoi · Qatar 2026','Dawati la Mashindano · Qatar 2026','Mesa do Torneio · Catar 2026'),
-      p=('Africa’s ten nations at the U-17 World Cup, match by match, players scored.','Les dix nations africaines à la Coupe du monde U-17, match par match, joueurs notés.','Mataifa kumi ya Afrika Kombe la Dunia U-17, mechi kwa mechi, wachezaji wakipewa alama.','As dez seleções africanas na Copa Sub-17, jogo a jogo, jogadores avaliados.')),
+
  dict(k='cv', href=CVD, d='assets/work/cv-desktop.webp', m='assets/work/scout-phone.webp',
       lab=('CV Desk','Bureau CV','Dawati la CV','Mesa de Currículos'),
       h=('Football CVs','CV football','CV za soka','Currículos de futebol'),
@@ -344,7 +345,16 @@ evidence = f"""<section class="sx deep" id="evidence"><div class="in"><div class
 {ctl(('Want a profile like this for your player?', 'Un profil comme celui-ci pour votre joueur ?', 'Ungependa wasifu kama huu kwa mchezaji wako?', 'Quer um perfil assim para o seu jogador?'), ('Ask for a player profile', 'Demander un profil', 'Omba wasifu wa mchezaji', 'Peça um perfil'), 'agent', topic('Player profile','Profil de joueur','Wasifu wa mchezaji','Perfil de jogador'))}
 </div></section>"""
 
-main = '<main>'  + hero + ticker + reality + nums + news + miq + work + services + kit + video + moves + audiences + method + evidence + listen + founder + process + final + '</main>\n' + foot + '\n'
+desklive = f"""<section class="desklive" id="live-desk" data-live-until="2026-12-14"><div class="in">
+<div class="dl-head"><p class="dl-tag"><i></i>{t('Live now · Tournament Desk', 'En direct · Desk Tournoi', 'Hewani sasa · Dawati la Mashindano', 'Ao vivo · Mesa do Torneio')}</p>
+<h2>{t('Africa at the U-17 World Cup. <em>Seen first.</em>', 'L’Afrique à la Coupe du monde U-17. <em>Vue en premier.</em>', 'Afrika kwenye Kombe la Dunia U-17. <em>Tunaiona kwanza.</em>', 'A África na Copa Sub-17. <em>Vista primeiro.</em>')}</h2>
+{tp('Every African squad in Qatar, every match, the players who matter scored the same way. Match reports, goal clips and players to watch, in four languages, until the final on 13 December.', 'Chaque sélection africaine au Qatar, chaque match, les joueurs qui comptent notés de la même façon. Rapports, buts en vidéo et joueurs à suivre, en quatre langues, jusqu’à la finale du 13 décembre.', 'Kila timu ya Afrika Qatar, kila mechi, wachezaji muhimu wakipewa alama kwa njia moja. Ripoti za mechi, video za mabao na wachezaji wa kufuatilia, kwa lugha nne, hadi fainali tarehe 13 Desemba.', 'Cada seleção africana no Catar, cada jogo, os jogadores que importam avaliados do mesmo jeito. Relatórios, gols em vídeo e jogadores para acompanhar, em quatro idiomas, até a final de 13 de dezembro.')}
+<div class="dl-count"><div><b data-days-to="2026-12-13">–</b><span>{t('days to the final', 'jours avant la finale', 'siku hadi fainali', 'dias até a final')}</span></div><div><b>10</b><span>{t('African nations followed', 'nations africaines suivies', 'mataifa ya Afrika yanayofuatiliwa', 'seleções africanas acompanhadas')}</span></div><div><b>13</b><span>{t('December: the final', 'décembre : la finale', 'Desemba: fainali', 'de dezembro: a final')}</span></div></div>
+<div class="acts"><a class="btn go1" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t('Open the live desk', 'Ouvrir le desk en direct', 'Fungua dawati hewani', 'Abrir a mesa ao vivo')} {arrow}</a><a class="btn ghost" href="{DESK}commission/" target="_blank" rel="noopener">{t('Commission a desk', 'Commander un desk', 'Agiza dawati', 'Encomende uma mesa')}</a></div></div>
+<div class="dl-feed"><p class="dl-ft">{t('Latest from the desk', 'Dernières nouvelles du desk', 'Habari mpya kutoka dawatini', 'Últimas da mesa')}</p><div class="dl-cards" data-desk-cards></div></div>
+</div></section>"""
+
+main = '<main>'  + desklive + hero + ticker + reality + nums + news + miq + work + services + kit + video + moves + audiences + method + evidence + listen + founder + process + final + '</main>\n' + foot + '\n'
 head = head.replace('<html lang="en">', '<html lang="en" class="no-js">', 1)
 import re as _re
 T_ = 'Afritech Sports | Football scouting, match analysis and player data for African football'
