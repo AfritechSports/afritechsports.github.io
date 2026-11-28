@@ -414,4 +414,6 @@ if __name__ == "__main__":
     write(".nojekyll", "")
     # Google Search Console ownership file (Andrew, 27 Nov 2026): must stay, or the property loses verification
     write("google8651b71c765154ef.html", "google-site-verification: google8651b71c765154ef.html")
+    # Visual redesign (Nov 2026): must run last, or the site goes back to the old design
+    import sys; sys.path.insert(0, os.path.join(ROOT, "redesign")); from apply import apply; apply(OUT)
     print("built")
