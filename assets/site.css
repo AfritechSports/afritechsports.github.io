@@ -813,3 +813,48 @@ body{padding-bottom:90px}}
  .fc-hint{display:none!important}
  .fc-cap{flex:none;padding-bottom:16px}
 }
+/* ===== live Tournament Desk: bar in the sticky header + homepage feature (auto-hides after 13 Dec 2026) ===== */
+.lbar{background:linear-gradient(90deg,#B91C1C 0%,#0E1B3F 22%,#0E1B3F 78%,#16843D 100%);color:#fff;border-top:1px solid rgba(255,255,255,.12)}
+.lbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 20px;min-height:46px}
+.lb-tag{flex:none;display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 12px/1 var(--lbl);letter-spacing:.2em;text-transform:uppercase;background:#DC2626;padding:9px 12px}
+.lb-tag i{width:9px;height:9px;border-radius:50%;background:#fff;animation:livepulse 1.2s ease-in-out infinite}
+.lb-tag b{font-weight:700;letter-spacing:.12em;margin-left:4px;padding-left:10px;border-left:1px solid rgba(255,255,255,.5)}
+@keyframes livepulse{50%{opacity:.25;transform:scale(.7)}}
+.lb-tick{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.lb-run{display:inline-flex;white-space:nowrap;animation:tick 60s linear infinite}
+.lb-tick:hover .lb-run{animation-play-state:paused}
+.lb-run a{color:#fff;text-decoration:none;font:600 14px/46px var(--body);padding-right:46px;position:relative}
+.lb-run a:after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--green);transform:rotate(45deg)}
+.lb-run a:hover{color:#7CF29A}
+.lb-run a small{font:700 11px/1 var(--lbl);letter-spacing:.16em;text-transform:uppercase;color:#7CF29A;margin-right:10px}
+.lb-go{flex:none;color:var(--navy2);background:#fff;text-decoration:none;font:700 11.5px/1 var(--lbl);letter-spacing:.16em;text-transform:uppercase;padding:10px 14px}
+.lb-go:hover{background:var(--green);color:#fff}
+@media (max-width:760px){.lb-tag b{display:none}.lb-go{display:none}.lbar-in{padding:0 12px;gap:10px;min-height:42px}.lb-run a{font-size:13.5px;line-height:42px}}
+.live{display:none!important}
+.desklive{position:relative;overflow:hidden;background:radial-gradient(90% 120% at 0% 0%,#B91C1C 0%,rgba(185,28,28,0) 42%),radial-gradient(90% 120% at 100% 100%,#16843D 0%,rgba(22,132,61,0) 50%),#0A1430;color:#E6EEF6;padding:clamp(56px,7vw,96px) 0}
+.desklive .in{display:grid;gap:40px;align-items:start}
+@media (min-width:1000px){.desklive .in{grid-template-columns:1.05fr .95fr}}
+.dl-tag{display:inline-flex;align-items:center;gap:10px;background:#DC2626;color:#fff;font:700 12px/1 var(--lbl);letter-spacing:.2em;text-transform:uppercase;padding:10px 14px;margin:0 0 20px}
+.dl-tag i{width:10px;height:10px;border-radius:50%;background:#fff;animation:livepulse 1.2s ease-in-out infinite}
+.desklive h2{color:#fff;font-size:clamp(44px,6.4vw,92px)}
+.desklive p{color:#C9D6E6;max-width:56ch}
+.dl-count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--green);margin:28px 0 6px}
+.dl-count div{padding:14px 10px 0 0}
+.dl-count b{display:block;font:400 clamp(44px,5vw,64px)/1 var(--disp);color:#fff}
+.dl-count span{font-size:14px;color:#AFC0D6}
+.desklive .btn.ghost{color:#fff}
+.dl-ft{font:700 12px/1 var(--lbl)!important;letter-spacing:.2em;text-transform:uppercase;color:#7CF29A!important;margin:0 0 14px}
+.dl-cards{display:grid;gap:14px}
+.dl-card{display:block;background:rgba(255,255,255,.06);border-left:5px solid var(--green);padding:18px 20px;color:#E6EEF6;text-decoration:none;transition:background .25s,transform .25s}
+.dl-card:hover{background:rgba(124,242,154,.12);transform:translateX(6px);color:#fff}
+.dl-card:first-child{border-left-color:#DC2626;background:rgba(220,38,38,.12)}
+.dl-card small{display:block;font:700 11px/1 var(--lbl);letter-spacing:.18em;text-transform:uppercase;color:#7CF29A;margin-bottom:8px}
+.dl-card b{display:block;font:400 clamp(22px,2.2vw,28px)/1.1 var(--disp);text-transform:uppercase;color:#fff;margin-bottom:6px}
+.dl-card span{font-size:15px;color:#C9D6E6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dl-card em{display:inline-block;margin-top:8px;font:700 11.5px/1 var(--lbl);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.is-over [data-live-until]{display:none!important}
+@media (max-width:760px){.desklive p,.dl-card span{font-size:17px!important}}
+.desklive .in{max-width:var(--max);margin:0 auto;padding:0 20px}
+.desklive{padding:clamp(40px,5vw,72px) 0}
+.desklive h2{font-size:clamp(40px,5.4vw,80px)}
+.desklive .btn.go1 .ar{background:#fff;color:var(--navy2)}
