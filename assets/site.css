@@ -6,15 +6,10 @@
 @font-face{font-family:"CG";src:url(fonts/cg-600i.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
 /* Afritech Sports — design system v2 (Nov 2026). Matchday programme: paper, ink, one orange, pitch-night sections. */
 @font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"PF";src:url(fonts/pf-500i.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:"PF";src:url(fonts/pf-700i.woff2) format("woff2");font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Archivo";src:url(fonts/archivo-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Mono";src:url(fonts/mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--paper:#F5F6F2;--paper2:#E7ECE8;--card:#FCFDFB;--ink:#1B2C55;--text:#1E2A44;--muted:#56627A;--line:#D5DCD8;--accent:#1F7FC4;--accent2:#17659E;--go:#16843D;--go2:#106A30;--glow:#5EE08A;--cyan:#49C6F0;--pitch:#0E1B3F;--pitch2:#13254F;--chalk:#F5F6F2;--lime:#5EE08A;--wa:#16843D;--tint:#E3EFE7;
 --navy:var(--ink);--navy2:#0A1430;--teal:#16843D;--teal2:#5EE08A;--cta:var(--go);--bg:var(--paper);
---disp:"Anton","Arial Narrow",Impact,sans-serif;--ital:"PF",Georgia,serif;--body:"Archivo",-apple-system,"Segoe UI",sans-serif;--mono:"Mono",ui-monospace,Menlo,monospace;--max:1200px}
+--disp:"Anton","Arial Narrow",Impact,sans-serif;--ital:"CG",Georgia,serif;--body:"Mont",-apple-system,"Segoe UI",sans-serif;--mono:"Mono",ui-monospace,Menlo,monospace;--max:1200px}
 @media (prefers-color-scheme:dark){:root{--paper:#0B1430;--paper2:#111D3E;--card:#13204A;--ink:#EEF3F0;--text:#D7DEE6;--muted:#A2AEC2;--line:#26365F;--tint:#123A2B;--teal:#5EE08A;--accent:#49C6F0}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:120px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}

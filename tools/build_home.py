@@ -356,7 +356,7 @@ head = _re.sub(r'<meta property="og:description" content="[^"]*">', '<meta prope
 if 'theme-color' not in head:
     head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#0B2A21">', 1)
 if 'rel="preload"' not in head:
-    head = head.replace('</head>', '<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/archivo-400.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
+    head = head.replace('</head>', '<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/mont-400.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
 out = head + header + main + tail
 (R / 'index.html').write_text(out, encoding='utf-8')
 print('index.html', len(out))
