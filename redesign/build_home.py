@@ -432,11 +432,58 @@ pilot = f'''<section class="sx" id="pilot"><div class="in"><div class="pilot">
 <div class="pilot-screens">{''.join(f'<img class="rv" src="assets/photos/{f}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="720" height="1600">' for f, a in _pilot)}</div>
 </div></div></section>'''
 
+# Published, approved work (Andrew, 29 Nov 2026): shown on its pillar page, links to our own desks.
+WORK = [
+ (CVD + 'jackson-dwanga/', 'assets/work/w-jackson-dwanga.webp',
+  ('Scouting dashboard', 'Tableau de recrutement', 'Dashibodi ya uskauti', 'Painel de scouting'),
+  ('Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC'),
+  ('League-winning central midfielder and South Sudan international, graded for the January 2027 window.', 'Milieu axial champion et international sud-soudanais, évalué pour le mercato de janvier 2027.', 'Kiungo wa kati bingwa wa ligi na mchezaji wa kimataifa wa Sudan Kusini, amepimwa kwa dirisha la Januari 2027.', 'Volante campeão da liga e jogador da seleção do Sudão do Sul, avaliado para a janela de janeiro de 2027.'),
+  ('Jackson Dwanga scouting dashboard', 'Tableau de recrutement de Jackson Dwanga', 'Dashibodi ya uskauti ya Jackson Dwanga', 'Painel de scouting de Jackson Dwanga')),
+ (CVD + 'mohammed-bajaber/', 'assets/work/w-mohammed-bajaber.webp',
+  ('Player profile', 'Profil joueur', 'Wasifu wa mchezaji', 'Perfil de jogador'),
+  ('Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United'),
+  ('Kenya international attacking midfielder: his game, his career and the next steps.', 'Milieu offensif international kényan : son jeu, sa carrière et la suite.', 'Kiungo mshambuliaji wa kimataifa wa Kenya: mchezo wake, safari yake na hatua zijazo.', 'Meia-atacante da seleção do Quênia: o jogo dele, a carreira e os próximos passos.'),
+  ('Mohammed Bajaber player profile', 'Profil de Mohammed Bajaber', 'Wasifu wa Mohammed Bajaber', 'Perfil de Mohammed Bajaber')),
+ (CVD + 'seb-fisher/', 'assets/work/w-seb-fisher.webp',
+  ('Player profile', 'Profil joueur', 'Wasifu wa mchezaji', 'Perfil de jogador'),
+  ('Seb Fisher · Uganda U-17', 'Seb Fisher · Ouganda U-17', 'Seb Fisher · Uganda U-17', 'Seb Fisher · Uganda Sub-17'),
+  ('Partick Thistle forward named in Uganda’s provisional World Cup squad, checked against 57 public sources.', 'Attaquant de Partick Thistle retenu dans la pré-liste de l’Ouganda pour la Coupe du monde, vérifié sur 57 sources publiques.', 'Mshambuliaji wa Partick Thistle aliyetajwa kwenye kikosi cha awali cha Uganda cha Kombe la Dunia, amethibitishwa kwa vyanzo 57 vya umma.', 'Atacante do Partick Thistle convocado na pré-lista de Uganda para a Copa, verificado em 57 fontes públicas.'),
+  ('Seb Fisher player profile, no photo', 'Profil de Seb Fisher, sans photo', 'Wasifu wa Seb Fisher, bila picha', 'Perfil de Seb Fisher, sem foto')),
+ (CVD + 'scouts/alen-suljic/', 'assets/work/w-alen-suljic.webp',
+  ('Scout CV', 'CV de recruteur', 'CV ya skauti', 'Currículo de olheiro'),
+  ('Alen Suljić · independent scout', 'Alen Suljić · recruteur indépendant', 'Alen Suljić · skauti huru', 'Alen Suljić · olheiro independente'),
+  ('Covers Senegal and Mali from Zagreb, reviewed by Afritech Sports, with a sample report.', 'Suit le Sénégal et le Mali depuis Zagreb, vérifié par Afritech Sports, avec un rapport type.', 'Anafuatilia Senegal na Mali kutoka Zagreb, amekaguliwa na Afritech Sports, pamoja na ripoti ya mfano.', 'Acompanha Senegal e Mali a partir de Zagreb, revisado pela Afritech Sports, com um relatório de exemplo.'),
+  ('Alen Suljić scout CV', 'CV de recruteur d’Alen Suljić', 'CV ya skauti Alen Suljić', 'Currículo de olheiro de Alen Suljić')),
+ (MIQ, 'assets/work/miq-desktop.webp',
+  ('MatchIQ report', 'Rapport MatchIQ', 'Ripoti ya MatchIQ', 'Relatório MatchIQ'),
+  ('Nigeria 2–1 Japan · U-17 Women’s World Cup final', 'Nigeria 2–1 Japon · finale Coupe du monde U-17 féminine', 'Nigeria 2–1 Japan · fainali Kombe la Dunia U-17 wanawake', 'Nigéria 2–1 Japão · final da Copa Sub-17 feminina'),
+  ('Goal by goal: radars, phase reads and five dated next steps.', 'But par but : radars, lecture des phases et cinq étapes datées.', 'Bao kwa bao: rada, uchambuzi wa awamu na hatua tano zenye tarehe.', 'Gol a gol: radares, leitura das fases e cinco passos com data.'),
+  ('MatchIQ dashboard for the U-17 Women’s World Cup final', 'Tableau MatchIQ de la finale de la Coupe du monde U-17 féminine', 'Dashibodi ya MatchIQ ya fainali ya Kombe la Dunia U-17 wanawake', 'Painel MatchIQ da final da Copa Sub-17 feminina')),
+]
+wcards = ''.join(f'''<a class="pc rv" href="{href}" target="_blank" rel="noopener"><span class="pc-img"><img src="{img}" alt="{H.escape(al[0], quote=True)}" {alt4(al)} loading="lazy" width="1000" height="625"></span><span class="pc-body"><span class="pc-n">{t(*lab)}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Open it', 'Ouvrir', 'Fungua', 'Abrir')} {arrow}</span></span></a>''' for href, img, lab, h, d, al in WORK)
+published = f'''<section class="sx" id="published"><div class="in">
+<div class="shead"><div><p class="kick">{t('Published work', 'Travaux publiés', 'Kazi zilizochapishwa', 'Trabalhos publicados')}</p><h2>{t('Open it today', 'À ouvrir dès aujourd’hui', 'Ifungue leo', 'Abra hoje')}</h2></div>{tp('Real dossiers, profiles and match reports our clients receive, approved and live.', 'De vrais dossiers, profils et rapports de match, ceux que reçoivent nos clients, validés et en ligne.', 'Ripoti, wasifu na uchambuzi halisi wanaopokea wateja wetu, zimeidhinishwa na ziko hewani.', 'Dossiês, perfis e relatórios reais, os mesmos que nossos clientes recebem, aprovados e no ar.')}</div>
+<div class="pillars">{wcards}</div></div></section>'''
+
+NATIONS = [('algeria', ('Algeria', 'Algérie', 'Algeria', 'Argélia')), ('cameroon', ('Cameroon', 'Cameroun', 'Kamerun', 'Camarões')),
+ ('cote-divoire', ('Côte d’Ivoire', 'Côte d’Ivoire', 'Côte d’Ivoire', 'Costa do Marfim')), ('egypt', ('Egypt', 'Égypte', 'Misri', 'Egito')),
+ ('mali', ('Mali', 'Mali', 'Mali', 'Mali')), ('morocco', ('Morocco', 'Maroc', 'Moroko', 'Marrocos')),
+ ('mozambique', ('Mozambique', 'Mozambique', 'Msumbiji', 'Moçambique')), ('senegal', ('Senegal', 'Sénégal', 'Senegal', 'Senegal')),
+ ('tanzania', ('Tanzania', 'Tanzanie', 'Tanzania', 'Tanzânia')), ('uganda', ('Uganda', 'Ouganda', 'Uganda', 'Uganda'))]
+nchips = ''.join(f'<a class="btn ghost sm" href="{DESK}qatar-u17-2026/{k}/" target="_blank" rel="noopener">{t(*n)} {arrow}</a>' for k, n in NATIONS)
+nations = f'''<section class="sx band-mint" id="nations"><div class="in"><div class="pilot">
+<div class="rv"><p class="kick">{t('Tournament Desk · live', 'Desk Tournoi · en direct', 'Dawati la Mashindano · hewani', 'Mesa do Torneio · ao vivo')}</p>
+<h2>{t('Africa’s ten, match by match', 'Les dix d’Afrique, match par match', 'Kumi wa Afrika, mechi kwa mechi', 'As dez da África, jogo a jogo')}</h2>
+{tp('Every African side at the U-17 World Cup in Qatar has its own page: results, goals and what each match tells clubs.', 'Chaque sélection africaine à la Coupe du monde U-17 au Qatar a sa page : résultats, buts et ce que chaque match dit aux clubs.', 'Kila timu ya Afrika kwenye Kombe la Dunia U-17 Qatar ina ukurasa wake: matokeo, mabao na kile kila mechi inachoambia klabu.', 'Cada seleção africana na Copa Sub-17 no Catar tem sua página: resultados, gols e o que cada jogo diz aos clubes.')}
+<div class="nchips">{nchips}</div></div>
+<a class="pilot-photo" href="{DESK}qatar-u17-2026/senegal/" target="_blank" rel="noopener"><img src="assets/work/w-desk-senegal.webp" alt="The Senegal page on the Tournament Desk" {alt4(('The Senegal page on the Tournament Desk', 'La page Sénégal du Desk Tournoi', 'Ukurasa wa Senegal kwenye Dawati la Mashindano', 'A página do Senegal na Mesa do Torneio'))} loading="lazy" width="1000" height="625"></a>
+</div></div></section>'''
+
 # where each moved section goes (inserted before the page's own "Tell us what you need" band)
 MOVES = {
- 'advisory/index.html': [pilot, reality, nums, miq, work, services, video, moves, method, process],
+ 'advisory/index.html': [published, pilot, reality, nums, miq, work, services, video, moves, method, process],
  'technology/index.html': [kit],
- 'innovation/index.html': [evidence, listen],
+ 'innovation/index.html': [nations, evidence, listen],
  'about/index.html': [founder],
 }
 def to_inner(sx):
