@@ -1079,3 +1079,9 @@ header.top .lbar .lb-tag span,header.top .lbar .lb-tag b,.top .lbar .lb-tag span
 .sx.dark .mv.feat :is(p,li,span,small,b,h3,.fine,.price){color:#fff!important}
 .steps4 .g,.steps4 h2 .g{background:none!important;padding:0!important}
 .sec{padding:clamp(28px,4vw,48px)!important}
+#who .au{text-align:left!important;align-items:stretch}
+#who .au .row{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end}
+#who .au .row .btn{width:100%!important;max-width:none!important}
+@media (min-width:1000px){.desklive>.in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+.desklive .dl-card b{font-size:clamp(18px,1.6vw,22px)!important;line-height:1.15}
+@media (min-width:900px){.acts{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}}
