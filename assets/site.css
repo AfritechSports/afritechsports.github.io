@@ -1120,3 +1120,34 @@ header.top .lbar .lb-go span,.top .lbar .lb-go span{color:#fff!important}
 a.pilot-photo{display:block}
 a.pilot-photo img{width:100%;height:auto;max-height:none;border:1px solid var(--line)}
 @media (max-width:640px){.nchips{grid-template-columns:1fr}}.nchips .btn{min-height:52px!important}
+
+/* Beyond the Scoreboard motion (29 Nov 2026): plays once in view, holds, Replay. See redesign/scoreboard_motion.py */
+.sb{position:relative}
+.poster.sb{border-color:#E4EAF3;background:#E4EAF3!important}
+.poster.sb:after{background:#16843D;opacity:.85}
+.sb-svg{width:100%;height:auto;display:block}
+.sb-brand{font:700 15px Montserrat,system-ui,sans-serif;letter-spacing:.18em;fill:#1B2C55}
+.sb-title{font:44px Anton,Impact,sans-serif;fill:#1B2C55;letter-spacing:.01em}
+.sb-sub{font:600 20px Montserrat,system-ui,sans-serif;fill:#106A30}
+.sb-pos{font:700 12px Montserrat,system-ui,sans-serif;fill:#EEF1F7}
+.sb-n{font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:.08em;fill:#106A30}
+.sb-name{font:700 18px Montserrat,system-ui,sans-serif;fill:#1B2C55}
+.sb-end{font:700 18px Montserrat,system-ui,sans-serif;fill:#EEF1F7}
+.sb-replay{display:block;margin:10px auto 2px;font:700 15px Montserrat,system-ui,sans-serif;color:#fff;background:#16843D;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.sb.done .sb-replay{opacity:1;pointer-events:auto}
+.sb-replay:focus-visible{outline:3px solid #1B2C55;outline-offset:3px}
+/* only animate when the script has armed it; otherwise the finished graphic shows */
+.sb.armed .sbh,.sb.armed .sbp>rect,.sb.armed .sbd,.sb.armed .sbk,.sb.armed .sbe{opacity:0}
+.sb.armed .sbl,.sb.armed .sbc{stroke-dasharray:1;stroke-dashoffset:1}
+.sb.play .sbh{animation:sbFade .6s ease-out forwards}
+.sb.play .sbp>rect{animation:sbFade .6s ease-out .3s forwards}
+.sb.play .sbl{animation:sbDraw 1s ease-out .5s forwards}
+.sb.play .sbd{animation:sbFade .35s ease-out var(--d) forwards}
+.sb.play .sbc{animation:sbDraw .4s ease-out calc(var(--d) + .15s) forwards}
+.sb.play .sbk{animation:sbRise .45s ease-out calc(var(--d) + .3s) forwards}
+.sb.play .sbe{animation:sbFade .5s ease-out var(--d) forwards}
+.sbk{transform-box:fill-box}
+@keyframes sbFade{to{opacity:1}}
+@keyframes sbDraw{to{stroke-dashoffset:0}}
+@keyframes sbRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sb .sbh,.sb .sbp>rect,.sb .sbd,.sb .sbk,.sb .sbe{opacity:1!important;animation:none!important}.sb .sbl,.sb .sbc{stroke-dashoffset:0!important;animation:none!important}}
