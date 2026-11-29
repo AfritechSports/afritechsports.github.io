@@ -1,0 +1,26 @@
+{
+  "_how_to_add": "HERO PHOTO SLOT. To add a hero photo: put a WebP (about 1000px wide, under 250KB) in redesign/assets/photos/ named hero-N_short-description.webp, then add one entry below with alt text in all four languages. Order here = order on the site. Any hero-*.webp not listed below is still shown, with a general alt text, unless its name is in 'hold'. No code changes needed.",
+  "hold": ["hero-4_kenya-team-huddle.webp"],
+  "photos": [
+    {"file": "hero-1_nairobi-coach-tablet-skyline.webp",
+     "alt": {"en": "A coach in Nairobi shows players a tactics board on a tablet, with the city skyline behind",
+             "fr": "Un entraîneur à Nairobi montre un plan tactique sur tablette à ses joueurs, devant les tours de la ville",
+             "sw": "Kocha jijini Nairobi anawaonyesha wachezaji mbinu kwenye tableti, majengo ya jiji nyuma yao",
+             "pt": "Um treinador em Nairóbi mostra a tática no tablet aos jogadores, com os prédios da cidade ao fundo"}},
+    {"file": "hero-2_talent-id-player-stadium.webp",
+     "alt": {"en": "A player drives forward with the ball under stadium floodlights during a talent session",
+             "fr": "Un joueur avance balle au pied sous les projecteurs, lors d’une détection de talents",
+             "sw": "Mchezaji anasonga mbele na mpira chini ya taa za uwanja, katika zoezi la kusaka vipaji",
+             "pt": "Um jogador avança com a bola sob os refletores do estádio, numa sessão de captação"}},
+    {"file": "hero-3_soccerbee-player-sprint.webp",
+     "alt": {"en": "A player sprints with the ball while Soccerbee GPS tracks his top speed",
+             "fr": "Un joueur sprinte balle au pied pendant que le GPS Soccerbee mesure sa vitesse maximale",
+             "sw": "Mchezaji anakimbia na mpira huku GPS ya Soccerbee ikipima kasi yake ya juu",
+             "pt": "Um jogador arranca com a bola enquanto o GPS Soccerbee mede sua velocidade máxima"}},
+    {"file": "hero-5_soccerbee-pilot-player-real.webp",
+     "alt": {"en": "Players wear Soccerbee GPS vests at a pilot training session in Kenya",
+             "fr": "Des joueurs portent des gilets GPS Soccerbee lors d’une séance pilote au Kenya",
+             "sw": "Wachezaji wamevaa fulana za GPS za Soccerbee katika mazoezi ya majaribio nchini Kenya",
+             "pt": "Jogadores usam coletes GPS Soccerbee numa sessão piloto no Quênia"}}
+  ]
+}

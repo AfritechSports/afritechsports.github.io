@@ -117,7 +117,7 @@ ticker = f'<div class="ticks" aria-hidden="true"><div class="tick t1"><div class
 reality = f'''<section class="sx dark" id="reality"><div class="in"><div class="reality">
 <div><p class="kick">{t('The reality', 'La réalité', 'Ukweli', 'A realidade')}</p>
 <h2>{t('Africa develops the talent. <em>Evidence</em> decides who gets paid.', 'L’Afrique forme les talents. Les <em>preuves</em> décident qui est payé.', 'Afrika inakuza vipaji. <em>Ushahidi</em> unaamua nani analipwa.', 'A África forma o talento. As <em>evidências</em> decidem quem recebe.')}</h2>
-{tp('Every weekend, players across Africa perform in front of no scouts, no cameras and no data. When one of them moves abroad, FIFA pays training rewards to every club that developed him from age 12. But only if that club can prove it: registration, player passport, match video, numbers. No records, no money.', 'Chaque week-end, des joueurs partout en Afrique jouent sans recruteurs, sans caméras et sans données. Quand l’un d’eux part à l’étranger, la FIFA verse des indemnités de formation à chaque club qui l’a formé dès 12 ans. À condition de le prouver : enregistrement, passeport du joueur, vidéo, chiffres. Pas de dossier, pas d’argent.', 'Kila wikendi, wachezaji kote Afrika wanacheza bila maskauti, bila kamera na bila data. Mmoja wao anapohamia nje, FIFA inalipa fidia ya mafunzo kwa kila klabu iliyomkuza tangu miaka 12. Lakini tu kama klabu inaweza kuthibitisha: usajili, pasipoti ya mchezaji, video ya mechi, takwimu. Hakuna kumbukumbu, hakuna pesa.', 'Todo fim de semana, jogadores de toda a África jogam sem olheiros, sem câmeras e sem dados. Quando um deles vai para o exterior, a FIFA paga compensações de formação a cada clube que o formou desde os 12 anos. Mas só se o clube provar: registro, passaporte do jogador, vídeo, números. Sem registros, sem dinheiro.')}
+{tp('When a player you developed moves abroad, FIFA pays your club training rewards, but only if you can prove it. No records, no money.', 'Quand un joueur que vous avez formé part à l’étranger, la FIFA verse des indemnités de formation, à condition de le prouver. Pas de dossier, pas d’argent.', 'Mchezaji uliyemkuza anapohamia nje, FIFA inailipa klabu yako fidia ya mafunzo, lakini tu ukithibitisha. Hakuna kumbukumbu, hakuna pesa.', 'Quando um jogador que você formou vai para o exterior, a FIFA paga compensações de formação, mas só se você provar. Sem registros, sem dinheiro.')}
 <p class="src">{t('Source: FIFA Clearing House media release, July 2026', 'Source : communiqué FIFA Clearing House, juillet 2026', 'Chanzo: taarifa ya FIFA Clearing House, Julai 2026', 'Fonte: comunicado da FIFA Clearing House, julho de 2026')}</p></div>
 <div><div class="big">$1<small>BN</small></div>
 {tp('in training rewards generated through FIFA’s Clearing House since November 2022, with USD 639 million already paid to clubs that could prove their part.', 'd’indemnités de formation générées par la Clearing House de la FIFA depuis novembre 2022, dont 639 millions USD déjà versés aux clubs qui ont pu prouver leur rôle.', 'za fidia ya mafunzo zimezalishwa kupitia Clearing House ya FIFA tangu Novemba 2022, na dola milioni 639 tayari zimelipwa kwa klabu zilizothibitisha mchango wao.', 'em compensações de formação geradas pela Clearing House da FIFA desde novembro de 2022, com USD 639 milhões já pagos aos clubes que provaram sua parte.')}
@@ -301,7 +301,7 @@ miq = f"""<section class="sx" id="matchiq"><div class="in"><div class="miq">
 <source src="assets/media/matchiq-promo-en.mp4" type="video/mp4"></video></div>
 <div><p class="kick">MatchIQ</p>
 <h2>{t('We don’t just watch the game. We <em>decode</em> it.', 'Nous ne regardons pas seulement le match. Nous le <em>décodons.</em>', 'Hatutazami mchezo tu. Tunau<em>chambua.</em>', 'Não só assistimos ao jogo. Nós o <em>decodificamos.</em>')}</h2>
-{tp('Every match we analyse becomes a MatchIQ dashboard: the replay, the tactical reconstruction, the runs that open space and the moments that change a game. One file that opens on any phone, even with no signal.', 'Chaque match analysé devient un tableau de bord MatchIQ : le replay, la reconstruction tactique, les courses qui ouvrent l’espace et les moments qui font basculer un match. Un seul fichier, lisible sur n’importe quel téléphone, même sans réseau.', 'Kila mechi tunayochambua inakuwa dashibodi ya MatchIQ: marudio, uundaji upya wa mbinu, mbio zinazofungua nafasi na matukio yanayobadilisha mchezo. Faili moja linalofunguka kwenye simu yoyote, hata bila mtandao.', 'Cada partida que analisamos vira um painel MatchIQ: o replay, a reconstrução tática, as corridas que abrem espaço e os lances que mudam o jogo. Um arquivo que abre em qualquer celular, mesmo sem sinal.')}
+{tp('Every match we analyse becomes one MatchIQ file: replay, tactics and the moments that changed the game. It opens on any phone.', 'Chaque match analysé devient un fichier MatchIQ : replay, tactique et moments décisifs. Il s’ouvre sur tout téléphone.', 'Kila mechi tunayochambua inakuwa faili moja la MatchIQ: marudio, mbinu na matukio yaliyobadilisha mchezo. Linafunguka kwenye simu yoyote.', 'Cada partida analisada vira um arquivo MatchIQ: replay, tática e os lances que mudaram o jogo. Abre em qualquer celular.')}
 <div class="miq-f"><div><b>{t('Replay', 'Replay', 'Marudio', 'Replay')}</b>{t('real speed and freeze-frame', 'vitesse réelle et arrêt sur image', 'kasi halisi na picha iliyosimamishwa', 'velocidade real e quadro congelado')}</div><div><b>{t('Reconstruction', 'Reconstruction', 'Uundaji upya', 'Reconstrução')}</b>{t('heat, runs and expected threat (xT)', 'chaleur, courses et menace attendue (xT)', 'joto, mbio na tishio linalotarajiwa (xT)', 'calor, corridas e ameaça esperada (xT)')}</div><div><b>{t('Your language', 'Votre langue', 'Lugha yako', 'Seu idioma')}</b>{t('English, French, Swahili', 'anglais, français, swahili', 'Kiingereza, Kifaransa, Kiswahili', 'inglês, francês, suaíli')}</div></div>
 <div class="acts"><a class="btn go1" href="https://afritech-advisory.github.io/afritech-matchiq/" target="_blank" rel="noopener">{t('Open the MatchIQ library', 'Ouvrir la bibliothèque MatchIQ', 'Fungua maktaba ya MatchIQ', 'Abrir a biblioteca MatchIQ')} {arrow}</a><button type="button" class="btn ghost" data-pick="club" data-topic='{topic("MatchIQ","MatchIQ","MatchIQ","MatchIQ")}'>{t('Send us your last match', 'Envoyez-nous votre dernier match', 'Tutumie mechi yako ya mwisho', 'Envie sua última partida')}</button></div>
 </div></div></div></section>"""
@@ -316,7 +316,7 @@ va_types = [('Post-match coaching review','Revue d’après-match pour le staff'
 va_rows = ''.join(f'<li><span class="n">{i:02d}</span><div><b>{t(*v[:4])}</b>{t(*v[4:])}</div></li>' for i, v in enumerate(va_types, 1))
 video = f"""<section class="sx band-sky" id="video-analysis"><div class="in">
 <div class="shead"><div><p class="kick">{t('Video analysis · Kenya 1–2 South Africa', 'Analyse vidéo · Kenya 1–2 Afrique du Sud', 'Uchambuzi wa video · Kenya 1–2 Afrika Kusini', 'Análise de vídeo · Quênia 1–2 África do Sul')}</p><h2>{t('One match. Every <em>angle.</em>', 'Un match. Tous les <em>angles.</em>', 'Mechi moja. Kila <em>pembe.</em>', 'Uma partida. Todos os <em>ângulos.</em>')}</h2></div>
-{tp('Our post-match analysis of Kenya’s 2–1 defeat to South Africa: Kenya had 57% of the ball and two shots on target, South Africa had eight. Here is how each side found its final touch, and what a coaching staff takes from it.', 'Notre analyse d’après-match de la défaite 2–1 du Kenya face à l’Afrique du Sud : 57 % de possession et deux tirs cadrés pour le Kenya, huit pour l’Afrique du Sud. Voici comment chaque équipe a trouvé sa dernière touche, et ce qu’un staff en retient.', 'Uchambuzi wetu wa kipigo cha Kenya cha 2–1 dhidi ya Afrika Kusini: Kenya ilimiliki mpira 57% na mashuti mawili yaliyolenga lango, Afrika Kusini manane. Hivi ndivyo kila timu ilivyopata mguso wa mwisho, na kile benchi la ufundi linachojifunza.', 'Nossa análise pós-jogo da derrota do Quênia por 2–1 para a África do Sul: 57% de posse e duas finalizações no alvo para o Quênia, oito para a África do Sul. Veja como cada lado encontrou o toque final, e o que uma comissão técnica tira disso.')}</div>
+{tp('Kenya 1–2 South Africa: 57% of the ball, two shots on target against eight. What decided it, and what a coaching staff takes from it.', 'Kenya 1–2 Afrique du Sud : 57 % de possession, deux tirs cadrés contre huit. Ce qui a fait la différence, et ce qu’un staff en retient.', 'Kenya 1–2 Afrika Kusini: umiliki 57%, mashuti mawili yaliyolenga lango dhidi ya manane. Kilichoamua mechi, na kile benchi la ufundi linachojifunza.', 'Quênia 1–2 África do Sul: 57% de posse, duas finalizações no alvo contra oito. O que decidiu o jogo e o que a comissão técnica tira disso.')}</div>
 <div class="va"><div class="vframe wide rv"><button class="sound" type="button" data-sound>{SND}</button><video data-auto controls playsinline muted preload="metadata" poster="assets/media/kenya-south-africa-analysis.jpg" aria-label="MatchIQ post-match analysis: Kenya 1, South Africa 2"><source src="assets/media/kenya-south-africa-analysis.mp4" type="video/mp4"></video><span class="lbl s"><i></i>MatchIQ · {t('Post-match analysis', 'Analyse d’après-match', 'Uchambuzi baada ya mechi', 'Análise pós-jogo')}</span></div>
 <div class="va-side"><p class="va-h">{t('What we can do for clubs and federations', 'Ce que nous faisons pour les clubs et fédérations', 'Tunachoweza kufanya kwa klabu na mashirikisho', 'O que fazemos para clubes e federações')}</p><ol class="vt">{va_rows}</ol>
 <button type="button" class="btn go1" data-pick="federation" data-topic='{topic("Video analysis","Analyse vidéo","Uchambuzi wa video","Análise de vídeo")}'>{t('Get your match analysed like this', 'Faites analyser votre match ainsi', 'Chambuliwa mechi yako hivi', 'Analise sua partida assim')} {arrow}</button></div></div>
@@ -355,7 +355,110 @@ desklive = f"""<section class="desklive" id="live-desk" data-live-until="2026-12
 <div class="dl-feed"><p class="dl-ft">{t('Latest from the desk', 'Dernières nouvelles du desk', 'Habari mpya kutoka dawatini', 'Últimas da mesa')}</p><div class="dl-cards" data-desk-cards></div></div>
 </div></section>"""
 
-main = '<main>'  + desklive + hero + ticker + reality + nums + news + miq + work + services + kit + video + moves + audiences + method + evidence + listen + founder + process + final + '</main>\n' + foot + '\n'
+# ---- v6 declutter (Nov 2026): the homepage keeps hero, pillars, "Who are you?" and one "Talk to us".
+# Every other section is moved, unchanged in substance, to its pillar page (see MOVES below). Nothing is deleted.
+
+# Hero photos: football first. The list lives in redesign/hero_photos.json (the hero photo slot); see "_how_to_add" there.
+import json as _json
+_HP = _json.loads((pathlib.Path(__file__).resolve().parent / 'hero_photos.json').read_text(encoding='utf-8'))
+_PH = pathlib.Path(__file__).resolve().parent / 'assets' / 'photos'
+_GEN = {'en': 'Football in Africa, from the Afritech Sports photo library', 'fr': 'Le football en Afrique, photothèque Afritech Sports', 'sw': 'Soka barani Afrika, kutoka maktaba ya picha ya Afritech Sports', 'pt': 'Futebol na África, do acervo de fotos da Afritech Sports'}
+HERO_PHOTOS = [('assets/photos/' + x['file'], *[x['alt'][k] for k in L]) for x in _HP['photos'] if (_PH / x['file']).exists()]
+_listed = {x['file'] for x in _HP['photos']} | set(_HP.get('hold', []))
+HERO_PHOTOS += [('assets/photos/' + f.name, *[_GEN[k] for k in L]) for f in sorted(_PH.glob('hero-*.webp')) if f.name not in _listed]
+
+def alt4(a):
+    return ' '.join(f'data-alt-{k}="{H.escape(v, quote=True)}"' for k, v in zip(L, a))
+
+slides = ''.join(f'<img class="hs{" on" if n == 0 else ""}" {"src" if n == 0 else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if n == 0 else ""}>' for n, (p, *a) in enumerate(HERO_PHOTOS))
+hero_ctl = ('<button type="button" class="hs-pp" data-hs-pp aria-pressed="false">' + t('Pause photos', 'Mettre en pause', 'Simamisha picha', 'Pausar fotos') + '</button>') if len(HERO_PHOTOS) > 1 else ''
+hero = f'''<section class="hx" data-hs><div class="in hx-grid">
+<div class="hx-media">{slides}{hero_ctl}</div>
+<div class="hx-copy rv">
+<p class="eyebrow">{t('African football · Nairobi', 'Football africain · Nairobi', 'Soka la Afrika · Nairobi', 'Futebol africano · Nairóbi')}</p>
+<h1>{t('Talent found.<br>Games read.<br>Tech that works.', 'Talents repérés.<br>Matchs décryptés.<br>Une tech qui marche.', 'Vipaji vinapatikana.<br>Mechi zinasomwa.<br>Teknolojia inafanya kazi.', 'Talentos encontrados.<br>Jogos lidos.<br>Tecnologia que funciona.')}</h1>
+{tp('For clubs, academies, players, parents, agents and federations, in Africa and worldwide.', 'Pour les clubs, académies, joueurs, parents, agents et fédérations, en Afrique et dans le monde.', 'Kwa klabu, akademia, wachezaji, wazazi, mawakala na mashirikisho, Afrika na duniani kote.', 'Para clubes, academias, jogadores, pais, agentes e federações, na África e no mundo.')}
+<div class="acts"><button type="button" class="btn wa" data-pick="">{t('Talk to us on WhatsApp', 'Parlez-nous sur WhatsApp', 'Ongea nasi WhatsApp', 'Fale com a gente no WhatsApp')} {arrow}</button></div>
+<p class="proof">{t('Live work you can open today:', 'Du travail en ligne, à ouvrir dès maintenant :', 'Kazi hai unayoweza kufungua leo:', 'Trabalho ao vivo para abrir hoje:')} <a href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t('U-17 Tournament Desk', 'Desk U-17', 'Dawati la U-17', 'Mesa Sub-17')}</a> · <a href="{CVD}" target="_blank" rel="noopener">{t('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos')}</a> · <a href="{MIQ}" target="_blank" rel="noopener">MatchIQ</a></p>
+</div></div></section>'''
+
+# compact live desk: tag, headline, countdown, one button, latest reports
+desklive = f"""<section class="desklive" id="live-desk" data-live-until="2026-12-14"><div class="in">
+<div class="dl-head"><p class="dl-tag"><i></i>{t('Live · U-17 World Cup', 'En direct · Coupe du monde U-17', 'Hewani · Kombe la Dunia U-17', 'Ao vivo · Copa Sub-17')}</p>
+<h2>{t('Africa’s ten nations in Qatar.', 'Les dix nations africaines au Qatar.', 'Mataifa kumi ya Afrika Qatar.', 'As dez seleções africanas no Catar.')}</h2>
+<div class="dl-count"><div><b data-days-to="2026-12-13">–</b><span>{t('days to the final', 'jours avant la finale', 'siku hadi fainali', 'dias até a final')}</span></div><div><b>10</b><span>{t('African nations', 'nations africaines', 'mataifa ya Afrika', 'seleções africanas')}</span></div></div>
+<div class="acts"><a class="btn go1" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t('Open the desk', 'Ouvrir le desk', 'Fungua dawati', 'Abrir a mesa')} {arrow}</a></div></div>
+<div class="dl-feed"><p class="dl-ft">{t('Latest match reports', 'Derniers rapports de match', 'Ripoti mpya za mechi', 'Últimos relatórios')}</p><div class="dl-cards" data-desk-cards></div></div>
+</div></section>"""
+
+PILLARS = [
+ ('technology/', 'assets/photos/technology_soccerbee-vest-and-app.webp', ('A Soccerbee GPS vest with its pod and the app open on a phone', 'Un gilet GPS Soccerbee avec son capteur et l’application ouverte sur un téléphone', 'Fulana ya GPS ya Soccerbee na kifaa chake, programu ikiwa wazi kwenye simu', 'Um colete GPS Soccerbee com o sensor e o aplicativo aberto no celular'),
+  ('Sports Technology', 'Technologie sportive', 'Teknolojia ya Michezo', 'Tecnologia Esportiva'),
+  ('Smart shin guards and GPS vests, set up and working for your squad.', 'Protège-tibias connectés et gilets GPS, installés et opérationnels.', 'Vilinda-muundi janja na fulana za GPS, vimesimikwa na vinafanya kazi.', 'Caneleiras inteligentes e coletes GPS, instalados e funcionando.')),
+ ('advisory/', 'assets/photos/advisory_analysts-pitchside-review.webp', ('Two analysts review a match plan with a laptop and a tactics board', 'Deux analystes revoient un plan de match avec un ordinateur et un tableau tactique', 'Wachambuzi wawili wanapitia mpango wa mechi kwa kompyuta na ubao wa mbinu', 'Dois analistas revisam o plano de jogo com notebook e prancheta tática'),
+  ('Advisory Services', 'Services de conseil', 'Huduma za Ushauri', 'Consultoria'),
+  ('Scouting dossiers, match analysis and football CVs that clubs can act on.', 'Dossiers de recrutement, analyse de match et CV football exploitables.', 'Ripoti za uskauti, uchambuzi wa mechi na CV za soka zenye maamuzi.', 'Dossiês de scouting, análise de partidas e currículos de futebol prontos para decidir.')),
+ ('innovation/', 'assets/photos/tournament-desk_match-filming_KWPL.webp', ('A reporter films and commentates on a women’s league match from the touchline', 'Un reporter filme et commente un match de championnat féminin depuis le bord du terrain', 'Mwanahabari anarekodi na kutangaza mechi ya ligi ya wanawake kando ya uwanja', 'Um repórter filma e narra uma partida da liga feminina da beira do campo'),
+  ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
+  ('Live tournament desks, workshops and our podcast, in four languages.', 'Desks de tournoi en direct, ateliers et podcast, en quatre langues.', 'Madawati ya mashindano, warsha na podikasti, kwa lugha nne.', 'Mesas de torneio ao vivo, workshops e podcast, em quatro idiomas.')),
+]
+pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
+pillars = f'''<section class="sx pillars-sec" id="pillars"><div class="in">
+<div class="shead"><h2>{t('Three ways we work', 'Trois façons de travailler', 'Njia tatu tunazofanya kazi', 'Três formas de trabalhar')}</h2></div>
+<div class="pillars">{pcards}</div></div></section>'''
+
+# "Who are you?": same six audiences and picker buttons, one line each, one button each
+rows = ''
+for i, a in enumerate(aud, 1):
+    rows += f'''<div class="au rv"><h3>{t(*a[:4])}</h3>{tp(*a[4:8])}<div class="row"><button type="button" class="btn go1 sm" data-pick="{a[9]}">{t(*aud_cta[i-1])} {arrow}</button></div></div>'''
+audiences = f'''<section class="sx" id="who"><div class="in">
+<div class="shead"><h2>{t('Who are you?', 'Qui êtes-vous ?', 'Wewe ni nani?', 'Quem é você?')}</h2>{tp('Pick yours. The right person replies on WhatsApp.', 'Choisissez. La bonne personne vous répond sur WhatsApp.', 'Chagua wako. Mtu sahihi atakujibu WhatsApp.', 'Escolha o seu. A pessoa certa responde no WhatsApp.')}</div>
+<div class="aud">{rows}</div></div></section>'''
+
+final = final.replace(f'''<p class="kick">{t('Kick-off', 'Coup d’envoi', 'Mwanzo wa mchezo', 'Pontapé inicial')}</p>\n''', '')
+final = final.replace(t('Your next decision deserves <em>evidence.</em>', 'Votre prochaine décision mérite des <em>preuves.</em>', 'Uamuzi wako ujao unastahili <em>ushahidi.</em>', 'Sua próxima decisão merece <em>evidências.</em>'), t('Talk to us.', 'Parlons-en.', 'Ongea nasi.', 'Fale com a gente.'))
+final = final.replace(t('Message us on WhatsApp', 'Écrivez-nous sur WhatsApp', 'Tutumie ujumbe WhatsApp', 'Fale com a gente no WhatsApp'), t('Talk to us on WhatsApp', 'Parlez-nous sur WhatsApp', 'Ongea nasi WhatsApp', 'Fale com a gente no WhatsApp'))
+
+
+# Advisory: proof of live work (Soccerbee pilot with Kenya Police, real app screens)
+_pilot = [('advisory_soccerbee-pitch-map_kenya-police-pilot.webp', ('Soccerbee app: one player’s match positions mapped on the pitch', 'Application Soccerbee : les positions d’un joueur sur le terrain', 'Programu ya Soccerbee: nafasi za mchezaji uwanjani', 'App Soccerbee: as posições de um jogador no campo')),
+          ('advisory_soccerbee-playback_kenya-police-pilot.webp', ('Soccerbee app: session playback with play time, distance and top speed', 'Application Soccerbee : relecture de séance, temps de jeu, distance et vitesse max', 'Programu ya Soccerbee: marudio ya zoezi, muda, umbali na kasi ya juu', 'App Soccerbee: replay da sessão com tempo, distância e velocidade máxima')),
+          ('advisory_soccerbee-session-metrics_kenya-police-pilot.webp', ('Soccerbee app: session metrics compared with the last session', 'Application Soccerbee : indicateurs de séance comparés à la précédente', 'Programu ya Soccerbee: vipimo vya zoezi vikilinganishwa na lililopita', 'App Soccerbee: métricas da sessão comparadas com a anterior'))]
+pilot = f'''<section class="sx" id="pilot"><div class="in"><div class="pilot">
+<div class="pilot-txt rv"><p class="kick">{t('Live work', 'Travail en cours', 'Kazi hai', 'Trabalho ao vivo')}</p>
+<h2>{t('Kenya Police pilot', 'Pilote avec la Police du Kenya', 'Majaribio na Polisi wa Kenya', 'Piloto com a Polícia do Quênia')}</h2>
+{tp('GPS vests on real players, read by our analysts after every session.', 'Des gilets GPS sur de vrais joueurs, lus par nos analystes après chaque séance.', 'Fulana za GPS kwa wachezaji halisi, zikisomwa na wachambuzi wetu baada ya kila zoezi.', 'Coletes GPS em jogadores reais, lidos pelos nossos analistas após cada sessão.')}
+<figure class="pilot-photo"><img src="assets/photos/advisory_analysts-pitchside-review.webp" alt="Two analysts review a match plan with a laptop and a tactics board" {alt4(('Two analysts review a match plan with a laptop and a tactics board', 'Deux analystes revoient un plan de match avec un ordinateur et un tableau tactique', 'Wachambuzi wawili wanapitia mpango wa mechi kwa kompyuta na ubao wa mbinu', 'Dois analistas revisam o plano de jogo com notebook e prancheta tática'))} loading="lazy" width="703" height="828"></figure></div>
+<div class="pilot-screens">{''.join(f'<img class="rv" src="assets/photos/{f}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="720" height="1600">' for f, a in _pilot)}</div>
+</div></div></section>'''
+
+# where each moved section goes (inserted before the page's own "Tell us what you need" band)
+MOVES = {
+ 'advisory/index.html': [pilot, reality, nums, miq, work, services, video, moves, method, process],
+ 'technology/index.html': [kit],
+ 'innovation/index.html': [evidence, listen],
+ 'about/index.html': [founder],
+}
+def to_inner(sx):
+    sx = re.sub(r'(src|data-src|poster|href)="assets/', r'\1="../assets/', sx)
+    for d in ('technology/', 'advisory/', 'innovation/', 'about/', 'privacy/'):
+        sx = sx.replace(f'href="{d}', f'href="../{d}')
+    return sx
+def relocate():
+    for f, secs in MOVES.items():
+        pth = R / f
+        if not pth.exists():
+            continue
+        s = pth.read_text(encoding='utf-8')
+        if 'data-moved="v6"' in s:
+            continue
+        block = '<div data-moved="v6">' + ''.join(to_inner(x) for x in secs) + '</div>'
+        m = re.search(r'<section class="band" id="contact">|<section class="sx final grad"', s)
+        s = s[:m.start()] + block + s[m.start():] if m else s.replace('</main>', block + '</main>', 1)
+        pth.write_text(s, encoding='utf-8')
+        print('moved ->', f, len(secs))
+
+main = '<main>' + hero + desklive + pillars + audiences + final + '</main>\n' + foot + '\n'
 head = head.replace('<html lang="en">', '<html lang="en" class="no-js">', 1)
 import re as _re
 T_ = 'Afritech Sports | Football scouting, match analysis and player data for African football'
@@ -365,7 +468,7 @@ head = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="descri
 head = _re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + T_ + '">', head, count=1)
 head = _re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + D_ + '">', head, count=1)
 if 'theme-color' not in head:
-    head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#0B2A21">', 1)
+    head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#0E1B3F">', 1)
 if 'rel="preload"' not in head:
     head = head.replace('</head>', '<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/mont-400.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
 out = head + header + main + tail
