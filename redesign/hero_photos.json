@@ -1,0 +1,30 @@
+{
+  "_how_to_add": "HERO PHOTO SLOT. To add a hero photo: put a WebP (about 1000px wide, under 250KB) in redesign/assets/photos/ named hero-N_short-description.webp, then add one entry below with alt text in all four languages. Order here = order on the site. Any hero-*.webp not listed below is still shown, with a general alt text, unless its name is in 'hold'. No code changes needed.",
+  "hold": [
+    "hero-1_nairobi-coach-tablet-skyline.webp",
+    "hero-2_talent-id-player-stadium.webp",
+    "hero-3_soccerbee-player-sprint.webp",
+    "hero-4_kenya-team-huddle.webp"
+  ],
+  "photos": [
+    {
+      "file": "hero-5_soccerbee-pilot-player-real.webp",
+      "alt": {
+        "en": "Players wear Soccerbee GPS vests at a pilot training session in Kenya",
+        "fr": "Des joueurs portent des gilets GPS Soccerbee lors d’une séance pilote au Kenya",
+        "sw": "Wachezaji wamevaa fulana za GPS za Soccerbee katika mazoezi ya majaribio nchini Kenya",
+        "pt": "Jogadores usam coletes GPS Soccerbee numa sessão piloto no Quênia"
+      }
+    },
+    {
+      "file": "hero-6_insait-joy-training-session.webp",
+      "alt": {
+        "en": "Players train in INSAIT JOY smart shin guards while a coach checks the app",
+        "fr": "Des joueurs s’entraînent avec les protège-tibias connectés INSAIT JOY pendant que le coach consulte l’application",
+        "sw": "Wachezaji wanafanya mazoezi wakiwa na vilinda-muundi janja vya INSAIT JOY huku kocha akiangalia programu",
+        "pt": "Jogadores treinam com as caneleiras inteligentes INSAIT JOY enquanto o treinador confere o aplicativo"
+      }
+    }
+  ],
+  "_parked": "Parked 29 Nov 2026 (Andrew, 1D): hero-1, hero-2, hero-3, advisory_analysts-pitchside-review, tournament-desk_match-filming_KWPL and technology_soccerbee-club-player look AI-generated, so they stay in Drive and off the site until real equivalents exist. technology_soccerbee-youth-academy-player removed (2C). hero-4 held until ownership is confirmed."
+}
