@@ -29,11 +29,15 @@ var f=box.querySelector('iframe');if(!f){f=d.createElement('iframe');f.loading='
 f.src='https://open.spotify.com/embed/episode/'+id+'?utm_source=afritechsports'})}else box.hidden=true}}catch(e){}
 })();
 
-// MatchIQ promo in the visitor's language
-(function(){var v=document.querySelector('video[data-lv]');if(!v)return;var have={en:1,fr:1,sw:1};
-function set(){var l=(document.documentElement.lang||'en').slice(0,2);if(!have[l])l='en';var src='assets/media/matchiq-promo-'+l+'.mp4';
-if(v.dataset.cur===src)return;var playing=!v.paused;v.dataset.cur=src;v.poster='assets/media/matchiq-promo-'+l+'.jpg';v.querySelector('source').src=src;v.load();if(playing)v.play().catch(function(){})}
-set();document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(set,0)})})})();
+// MatchIQ promo in the visitor's language (paths use the page's base, so it works on /advisory/ too); Croatian on request
+(function(){var v=document.querySelector('video[data-lv]');if(!v)return;var have={en:1,fr:1,sw:1,hr:1},pick=null;
+var base=(document.body&&document.body.getAttribute('data-base'))||'';
+var row=document.querySelectorAll('[data-vl]');
+function set(){var l=pick||(document.documentElement.lang||'en').slice(0,2);if(!have[l])l='en';var src=base+'assets/media/matchiq-promo-'+l+'.mp4';
+row.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-vl')===l?'true':'false')});
+if(v.dataset.cur===src)return;var playing=!v.paused;v.dataset.cur=src;v.poster=base+'assets/media/matchiq-promo-'+l+'.jpg';v.querySelector('source').src=src;v.load();if(playing||pick)v.play().catch(function(){})}
+set();row.forEach(function(b){b.addEventListener('click',function(){pick=b.getAttribute('data-vl');set()})});
+document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){pick=null;setTimeout(set,0)})})})();
 // Count-up figures
 (function(){var els=document.querySelectorAll('[data-count]');if(!els.length||!('IntersectionObserver' in window))return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
