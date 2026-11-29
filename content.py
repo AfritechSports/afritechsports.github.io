@@ -344,9 +344,12 @@ INN = {
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
-PODCAST_LAST = {"date": "2026-11-26", "en": "How Math Replaced the Soccer Scout - The State of MLS Analytics: 2026", "id": "09QAUUg75sILrbSENW98v3"}
+PODCAST_LAST = {"date": "2026-11-28", "en": "Argentine Football Abuse Scandal Hits the Senate", "id": "0WzkkQs7FMOe8zt84G0NAb"}
 
 NEWS = [
+ {"date": "2026-11-28", "pillar": "innovation", "href": L("https://open.spotify.com/episode/0WzkkQs7FMOe8zt84G0NAb", "https://open.spotify.com/episode/7CPJ4bl5i1LE6u1lhQCCPx", "https://open.spotify.com/episode/7tQ8p1MmrxjU7v5xAKNKwd", "https://open.spotify.com/episode/2xkebGV7m6tSrWeCgf2jnj"),
+  "h": L("New podcast episode: Argentine football abuse scandal hits the Senate", "Nouvel épisode du podcast : le scandale des abus dans le football argentin atteint le Sénat", "Kipindi kipya cha podikasti: Kashfa ya unyanyasaji katika soka ya Argentina yafika Seneti", "Novo episódio do podcast: escândalo de abusos no futebol argentino chega ao Senado"),
+  "p": L("Deep Dive Into Soccer on how the abuse scandal in Argentine football has reached the country's Senate, in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur la façon dont le scandale des abus dans le football argentin est arrivé jusqu'au Sénat du pays, en anglais, français, kiswahili et portugais.", "Deep Dive Into Soccer kuhusu jinsi kashfa ya unyanyasaji katika soka ya Argentina ilivyofika katika Seneti ya nchi hiyo, kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre como o escândalo de abusos no futebol argentino chegou ao Senado do país, em inglês, francês, suaíli e português.")},
  {"date": "2026-11-28", "pillar": "innovation", "href": DESK + "qatar-u17-2026/#results",
   "h": L("Round of 32: eight African sides, eight ties on 30 November and 1 December",
          "Seizièmes de finale : huit équipes africaines, huit matchs les 30 novembre et 1er décembre",
