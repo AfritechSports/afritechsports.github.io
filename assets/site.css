@@ -1159,3 +1159,5 @@ a.pilot-photo img{width:100%;height:auto;max-height:none;border:1px solid var(--
 .vl-row button[aria-pressed=true]{background:#16843D;border-color:#16843D;color:#fff}
 .vl-row button:focus-visible{outline:3px solid #106A30;outline-offset:2px}
 .vframe.portrait .lbl~.sound,.vframe.portrait .sound{top:52px}
+.film-credit{font:500 16px/1.5 Montserrat,system-ui,sans-serif;color:#4A5670;text-align:center;max-width:440px;margin:8px auto 0}
+@media (min-width:980px){.va .va-film{position:sticky;top:140px}.va .va-film .vframe{position:relative;top:auto}}
