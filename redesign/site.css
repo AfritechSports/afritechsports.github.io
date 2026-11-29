@@ -859,6 +859,9 @@ body{padding-bottom:90px}}
 .desklive h2{font-size:clamp(40px,5.4vw,80px)}
 .desklive .btn.go1 .ar{background:#fff;color:var(--navy2)}
 
+.kits>*{min-width:0}.kb{overflow-wrap:anywhere}
+
+/* =====================================================================
    BRAND SYSTEM v6 (29 Nov 2026) — this block is the rule book. It sits last
    so it wins over every earlier layer. See CLAUDE.md "Brand rules".
    COLOURS: one main colour (Afritech navy) and one accent (Afritech green),
@@ -1104,6 +1107,3 @@ header.top .lbar .lb-go span,.top .lbar .lb-go span{color:#fff!important}
 .sx.dark .mv:not(.feat){background:#13254F!important}
 @media (min-width:900px){.sec .acts,.modal .acts{grid-template-columns:1fr!important;max-width:420px}}
 @media (prefers-reduced-motion:reduce){.lb-tick{overflow-x:auto!important}}
-=======
-.kits>*{min-width:0}.kb{overflow-wrap:anywhere}
-/* ==============================================================
