@@ -12,7 +12,7 @@ async def main():
         await pg.goto(B+path+"?lang="+l);await pg.wait_for_timeout(150)
         ow=await pg.evaluate("document.documentElement.scrollWidth")
         # visible text in other languages?
-        bad=await pg.evaluate("""(l)=>[...document.querySelectorAll('.t')].filter(e=>e.offsetParent!==null&&!e.classList.contains('t-'+l)).length""",l)
+        bad=await pg.evaluate("""(l)=>[...document.querySelectorAll('.t')].filter(e=>(e instanceof SVGElement?getComputedStyle(e).display!=='none':e.offsetParent!==null)&&!e.classList.contains('t-'+l)).length""",l)
         hidden=await pg.evaluate("""(l)=>[...document.querySelectorAll('.t-'+l)].filter(e=>e.offsetParent===null&&!e.closest('.modal')&&!e.closest('[hidden]')).length""",l)
         news=await pg.evaluate("document.querySelectorAll('.ni').length")
         print(path or "home",l,"w",ow,"wrongLang",bad,"hiddenOwn",hidden,"news",news)

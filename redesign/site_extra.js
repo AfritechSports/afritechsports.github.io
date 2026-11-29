@@ -117,3 +117,13 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 function show(n){var x=im[n];if(x.dataset.src&&!x.src){x.src=x.dataset.src}im[i].classList.remove('on');x.classList.add('on');i=n}
 if(pp){if(reduce){pp.setAttribute('aria-pressed','true')}pp.addEventListener('click',function(){paused=!paused;pp.setAttribute('aria-pressed',paused?'true':'false')})}
 setInterval(function(){if(!paused&&!d.hidden)show((i+1)%im.length)},7000)}catch(e){}})();
+
+// Beyond the Scoreboard motion: plays once in view, then Replay
+(function(){var b=document.querySelectorAll('.sb');if(!b.length)return;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lite=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||''));
+if(reduce||lite||!('IntersectionObserver' in window))return;
+b.forEach(function(el){el.classList.add('armed');var btn=el.querySelector('.sb-replay'),t;
+function play(){el.classList.remove('play','done');void el.offsetWidth;el.classList.add('play');clearTimeout(t);t=setTimeout(function(){el.classList.add('done')},11049)}
+if(btn)btn.addEventListener('click',play);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(el);play()}})},{threshold:.35});io.observe(el)})})();

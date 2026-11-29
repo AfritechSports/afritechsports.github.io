@@ -249,9 +249,11 @@ audiences = f'''<section class="sx" id="who"><div class="in">
 {tp('Tell us who you are and the right person at Afritech Sports replies, on WhatsApp or by email.', 'Dites-nous qui vous êtes et la bonne personne chez Afritech Sports vous répond, sur WhatsApp ou par e-mail.', 'Tuambie wewe ni nani na mtu sahihi wa Afritech Sports atakujibu, kwa WhatsApp au barua pepe.', 'Conte quem você é e a pessoa certa da Afritech Sports responde, no WhatsApp ou por e-mail.')}</div>
 <div class="aud">{rows}</div></div></section>'''
 
+import sys as _sys; _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import scoreboard_motion as _sbm
+scoreboard_block = _sbm.block(t)
 chk = [('ST','Club'),('LW','Agent'),('RW','Federation'),('LCM','Functional role'),('RCM','Game-model fit'),('CM','Pathway'),('LB','Live scouting'),('RB','Player records'),('LCB','Full-match video'),('RCB','EPTS data'),('GK','Verification')]
 method = f'''<section class="sx ink" id="method"><div class="in"><div class="meth">
-<div class="poster rv"><video data-src="assets/media/scouting-method.mp4" poster="assets/media/scouting-method.jpg" muted loop playsinline preload="none" width="720" height="900" aria-label="Afritech scouting method: Beyond the Scoreboard, eleven checks before a recruitment decision, building up position by position on a 4-3-3"></video></div>
+{scoreboard_block}
 <div><p class="kick" style="color:var(--lime)">{t('Our scouting method', 'Notre méthode', 'Mbinu yetu ya uskauti', 'Nosso método')}</p>
 <h2>{t('Beyond the <em>scoreboard.</em>', 'Au-delà du <em>score.</em>', 'Zaidi ya <em>matokeo.</em>', 'Além do <em>placar.</em>')}</h2>
 {tp('A strong performance tells you something. It does not tell you everything. Before we recommend a player, we run eleven checks, lined up like a team.', 'Une belle performance dit quelque chose. Elle ne dit pas tout. Avant de recommander un joueur, nous faisons onze vérifications, alignées comme une équipe.', 'Mchezo mzuri unakueleza kitu. Haukuelezi kila kitu. Kabla ya kupendekeza mchezaji, tunafanya ukaguzi kumi na moja, uliopangwa kama timu.', 'Uma grande atuação diz alguma coisa. Não diz tudo. Antes de recomendar um jogador, fazemos onze verificações, escaladas como um time.')}
