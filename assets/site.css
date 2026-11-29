@@ -1151,3 +1151,11 @@ a.pilot-photo img{width:100%;height:auto;max-height:none;border:1px solid var(--
 @keyframes sbDraw{to{stroke-dashoffset:0}}
 @keyframes sbRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sb .sbh,.sb .sbp>rect,.sb .sbd,.sb .sbk,.sb .sbe{opacity:1!important;animation:none!important}.sb .sbl,.sb .sbc{stroke-dashoffset:0!important;animation:none!important}}
+
+/* MatchIQ film language row (29 Nov 2026) */
+.vl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px auto 0;max-width:440px;font:600 13px Montserrat,system-ui,sans-serif;color:#1B2C55}
+.vl-row span{letter-spacing:.08em;text-transform:uppercase;margin-right:2px}
+.vl-row button{font:700 14px Montserrat,system-ui,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid #1B2C55;background:#E4EAF3;color:#1B2C55;cursor:pointer}
+.vl-row button[aria-pressed=true]{background:#16843D;border-color:#16843D;color:#fff}
+.vl-row button:focus-visible{outline:3px solid #106A30;outline-offset:2px}
+.vframe.portrait .lbl~.sound,.vframe.portrait .sound{top:52px}
