@@ -32,7 +32,7 @@ def apply(out):
     def gal(imgs):
         return '<div class="gal prodgal" data-gal>' + ''.join(f'<img class="g{" on" if n==0 else ""}" src="../{a}" alt="{b}"{a4(a, b)} loading="lazy">' for n, (a, b) in enumerate(imgs)) + '<div class="gdots">' + ''.join(f'<i{" class=on" if n==0 else ""}></i>' for n in range(len(imgs))) + '</div></div>'
     p = out / "technology/index.html"; s = p.read_text(encoding="utf-8")
-    s = re.sub(r'<img src="\.\./assets/img/insait\.jpg"[^>]*>', gal([("assets/photos/technology_insait-joy-kit.webp", "INSAIT JOY kit: smart shin guards, trackers, zipper case and charger"), ("assets/work/g-insait-pitch.webp", "INSAIT JOY smart shin guards and the app, with young players training"), ("assets/work/g-insait-report.webp", "INSAIT JOY session report on a phone")]), s, count=1)
+    s = re.sub(r'<img src="\.\./assets/img/insait\.jpg"[^>]*>', gal([("assets/work/g-insait-pitch.webp", "INSAIT JOY smart shin guards and the app, with young players training"), ("assets/photos/technology_insait-joy-kit.webp", "INSAIT JOY kit: smart shin guards, trackers, zipper case and charger"), ("assets/work/g-insait-report.webp", "INSAIT JOY session report on a phone")]), s, count=1)
     s = re.sub(r'<img src="\.\./assets/img/soccerbee\.jpg"[^>]*>', gal([("assets/photos/technology_soccerbee-vest-and-app.webp", "Soccerbee GPS vest with the app open on a phone"), ("assets/work/g-soccerbee-set.webp", "Soccerbee GPS vest, pod and app"), ("assets/photos/technology_soccerbee-pro2-kit.webp", "Soccerbee Bee Pro kit: GPS tracker, vest and replay app")]), s, count=1)
     p.write_text(s, encoding="utf-8")
     # 3. header + full-screen menu everywhere, then the new homepage, then About (built from the technology shell), then its header
