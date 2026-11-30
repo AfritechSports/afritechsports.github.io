@@ -1,7 +1,7 @@
 # Afritech Sports website: working rules
 
 Live site: https://afritechsports.github.io/ (branch `main`). It is generated from this branch (`source`).
-Method: change files here, run `python3 build.py` (it ends with `redesign/apply.py`), run `qa.py`, copy `out/` onto `main`, open a pull request for each branch. Andrew merges every pull request himself; never merge for him. Then check that GitHub Pages published.
+Method: change files here, run `python3 build.py` (it ends with `redesign/apply.py`), run `qa.py`, copy `out/` onto `main`, open a pull request for each branch. Andrew merges new features and new content himself. Claude may merge small fixes on its own (typos, broken links, re-builds of unchanged content) and then checks the live site (Andrew, 29 Nov 2026). Then check that GitHub Pages published.
 
 ## Four Sentences (every page must pass them and the stranger test)
 - Who it's for: clubs, academies, players and parents, agents, federations and sports technology buyers, in Africa and worldwide.
