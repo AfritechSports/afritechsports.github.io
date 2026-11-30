@@ -88,7 +88,7 @@ a.card:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
 .go{color:var(--cta);font-weight:700;margin-top:4px;text-decoration:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.news{display:grid;gap:12px}
+.news{display:grid;gap:12px}.nsc{display:grid;gap:6px;margin:10px 0 2px}.nsr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;font-size:16px;color:#1B2C55}.nsr span:first-child{text-align:right}.nsr b{background:#1B2C55;color:#EEF1F7;border-radius:8px;padding:3px 10px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.nsr .af{color:#106A30;font-weight:700}
 .ni{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cta);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
 .ni .m{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
 .ni b{display:block;color:var(--ink);font-size:18px}
@@ -149,7 +149,7 @@ def js():
               "types": [[k, lab, t, lv] for k, lab, t, lv in TYPES],
               "teams": [[k, lab] for k, lab in TEAMS],
               "levels": [[k, lab] for k, lab in LEVELS],
-              "news": NEWS, "wa": WA, "email": EMAIL, "sheet": SHEET_URL}
+              "news": [dict(it, scores=NEWS_SCORES[it["h"]["en"].split(":")[0]]) if it["h"]["en"].split(":")[0] in NEWS_SCORES else it for it in NEWS], "wa": WA, "email": EMAIL, "sheet": SHEET_URL}
     return "window.AFTS=" + json.dumps(picker, ensure_ascii=False) + ";\n" + r"""
 (function(){
 var A=window.AFTS,ok={en:1,fr:1,sw:1,pt:1};
@@ -173,7 +173,7 @@ var d=new Date(it.date+'T12:00:00Z');
 ['en','fr','sw','pt'].forEach(function(L){var sp=document.createElement('span');sp.className='t t-'+L;sp.setAttribute('lang',L);
 var ds=d.toLocaleDateString(L==='sw'?'sw-KE':L==='pt'?'pt-BR':L,{day:'numeric',month:'long',year:'numeric'});
 sp.innerHTML='<div class="m"></div><b></b><span></span>';sp.querySelector('.m').textContent=ds;sp.querySelector('b').textContent=it.h[L];sp.querySelector('span').textContent=it.p[L];a.appendChild(sp)});
-list.appendChild(a);n++});
+if(it.scores){a.querySelectorAll('.t').forEach(function(sp){var L=sp.getAttribute('lang'),g=document.createElement('div');g.className='nsc';it.scores.forEach(function(r){var row=document.createElement('div');row.className='nsr';[['h',r.h[L]||r.h.en],['s',r.hs+'-'+r.as],['a',r.a[L]||r.a.en]].forEach(function(c){var e=document.createElement(c[0]==='s'?'b':'span');e.textContent=c[1];if(c[0]==='s')e.setAttribute('data-to',c[1]);if(c[0]===r.af)e.className='af';row.appendChild(e)});g.appendChild(row)});sp.appendChild(g)})}list.appendChild(a);n++});
 if(n)box.hidden=false})}catch(e){}
 // menus: one open at a time, close on outside tap
 try{document.addEventListener('click',function(e){document.querySelectorAll('.nav details[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})})}catch(e){}

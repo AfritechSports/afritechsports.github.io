@@ -480,3 +480,535 @@ PRIV = {
   "<p>Lorsque vous utilisez « Dites-nous qui vous êtes », nous conservons ce que vous choisissez d'envoyer : qui vous êtes, votre équipe et niveau de championnat, pays, ville, organisation, le sujet souhaité, la page consultée et la langue utilisée. Nous l'utilisons uniquement pour vous répondre et vous envoyer des nouvelles utiles. Nous ne le vendons jamais et ne le partageons pas en dehors d'Afritech Sports Technology and Innovation Group Limited.</p><p>Nous comptons aussi les visites sans noms, par exemple combien de personnes lisent une page et depuis quel pays. Aucun cookie publicitaire n'est utilisé.</p><p>Les joueurs de moins de 18 ans doivent demander à un parent ou tuteur de nous contacter. Pour consulter, corriger ou supprimer vos données, écrivez à Advisory@afritechsports.com. Nous respectons la loi kényane de 2019 sur la protection des données.</p>",
   "<p>Unapotumia “Tuambie wewe ni nani”, tunahifadhi unachochagua kutuma: wewe ni nani, timu yako na kiwango cha ligi, nchi, mji, taasisi, unachotaka kuzungumzia, ukurasa uliokuwa na lugha uliyotumia. Tunavitumia tu kukujibu na kukutumia habari zinazokuhusu. Hatuviuzi wala kuvishiriki nje ya Afritech Sports Technology and Innovation Group Limited.</p><p>Pia tunahesabu ziara bila majina, kwa mfano watu wangapi walisoma ukurasa na kutoka nchi gani. Hatutumii vidakuzi vya matangazo.</p><p>Wachezaji walio chini ya miaka 18 wamwombe mzazi au mlezi awasiliane nasi. Kuona, kurekebisha au kufuta taarifa zako, tuma barua pepe kwa Advisory@afritechsports.com. Tunafuata Sheria ya Kenya ya Ulinzi wa Data, 2019.</p>"),
 }
+
+# Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
+NEWS_SCORES = {
+"Matchday 9": [
+{
+"h": {
+"en": "Republic of Ireland",
+"fr": "République d'Irlande",
+"sw": "Jamhuri ya Ireland",
+"pt": "Irlanda"
+},
+"a": {
+"en": "Tanzania",
+"fr": "Tanzanie",
+"sw": "Tanzania",
+"pt": "Tanzânia"
+},
+"hs": 3,
+"as": 1,
+"af": "a"
+},
+{
+"h": {
+"en": "Algeria",
+"fr": "Algérie",
+"sw": "Algeria",
+"pt": "Argélia"
+},
+"a": {
+"en": "Dominican Republic",
+"fr": "République dominicaine",
+"sw": "Jamhuri ya Dominika",
+"pt": "República Dominicana"
+},
+"hs": 1,
+"as": 0,
+"af": "h"
+},
+{
+"h": {
+"en": "Romania",
+"fr": "Roumanie",
+"sw": "Romania",
+"pt": "Romênia"
+},
+"a": {
+"en": "Cameroon",
+"fr": "Cameroun",
+"sw": "Cameroon",
+"pt": "Camarões"
+},
+"hs": 3,
+"as": 1,
+"af": "a"
+}
+],
+"Matchday 8": [
+{
+"h": {
+"en": "Jamaica",
+"fr": "Jamaïque",
+"sw": "Jamaica",
+"pt": "Jamaica"
+},
+"a": {
+"en": "Côte d'Ivoire",
+"fr": "Côte d'Ivoire",
+"sw": "Côte d'Ivoire",
+"pt": "Costa do Marfim"
+},
+"hs": 1,
+"as": 3,
+"af": "a"
+},
+{
+"h": {
+"en": "Tajikistan",
+"fr": "Tadjikistan",
+"sw": "Tajikistan",
+"pt": "Tajiquistão"
+},
+"a": {
+"en": "Senegal",
+"fr": "Sénégal",
+"sw": "Senegal",
+"pt": "Senegal"
+},
+"hs": 1,
+"as": 1,
+"af": "a"
+},
+{
+"h": {
+"en": "Vietnam",
+"fr": "Vietnam",
+"sw": "Vietnam",
+"pt": "Vietnã"
+},
+"a": {
+"en": "Mali",
+"fr": "Mali",
+"sw": "Mali",
+"pt": "Mali"
+},
+"hs": 0,
+"as": 2,
+"af": "a"
+},
+{
+"h": {
+"en": "Morocco",
+"fr": "Maroc",
+"sw": "Morocco",
+"pt": "Marrocos"
+},
+"a": {
+"en": "Spain",
+"fr": "Espagne",
+"sw": "Hispania",
+"pt": "Espanha"
+},
+"hs": 0,
+"as": 2,
+"af": "h"
+}
+],
+"Matchday 7": [
+{
+"h": {
+"en": "Panama",
+"fr": "Panama",
+"sw": "Panama",
+"pt": "Panamá"
+},
+"a": {
+"en": "Egypt",
+"fr": "Égypte",
+"sw": "Misri",
+"pt": "Egito"
+},
+"hs": 1,
+"as": 4,
+"af": "a"
+},
+{
+"h": {
+"en": "Australia",
+"fr": "Australie",
+"sw": "Australia",
+"pt": "Austrália"
+},
+"a": {
+"en": "Mozambique",
+"fr": "Mozambique",
+"sw": "Msumbiji",
+"pt": "Moçambique"
+},
+"hs": 2,
+"as": 2,
+"af": "a"
+},
+{
+"h": {
+"en": "Uganda",
+"fr": "Ouganda",
+"sw": "Uganda",
+"pt": "Uganda"
+},
+"a": {
+"en": "New Caledonia",
+"fr": "Nouvelle-Calédonie",
+"sw": "New Caledonia",
+"pt": "Nova Caledônia"
+},
+"hs": 6,
+"as": 0,
+"af": "h"
+}
+],
+"Matchday 6": [
+{
+"h": {
+"en": "Brazil",
+"fr": "Brésil",
+"sw": "Brazil",
+"pt": "Brasil"
+},
+"a": {
+"en": "Tanzania",
+"fr": "Tanzanie",
+"sw": "Tanzania",
+"pt": "Tanzânia"
+},
+"hs": 1,
+"as": 0,
+"af": "a"
+},
+{
+"h": {
+"en": "Algeria",
+"fr": "Algérie",
+"sw": "Algeria",
+"pt": "Argélia"
+},
+"a": {
+"en": "Montenegro",
+"fr": "Monténégro",
+"sw": "Montenegro",
+"pt": "Montenegro"
+},
+"hs": 2,
+"as": 1,
+"af": "h"
+},
+{
+"h": {
+"en": "Mexico",
+"fr": "Mexique",
+"sw": "Mexico",
+"pt": "México"
+},
+"a": {
+"en": "Cameroon",
+"fr": "Cameroun",
+"sw": "Cameroon",
+"pt": "Camarões"
+},
+"hs": 4,
+"as": 0,
+"af": "a"
+}
+],
+"Matchday 5": [
+{
+"h": {
+"en": "Italy",
+"fr": "Italie",
+"sw": "Italia",
+"pt": "Itália"
+},
+"a": {
+"en": "Côte d'Ivoire",
+"fr": "Côte d'Ivoire",
+"sw": "Côte d'Ivoire",
+"pt": "Costa do Marfim"
+},
+"hs": 2,
+"as": 1,
+"af": "a"
+},
+{
+"h": {
+"en": "Senegal",
+"fr": "Sénégal",
+"sw": "Senegal",
+"pt": "Senegal"
+},
+"a": {
+"en": "Cuba",
+"fr": "Cuba",
+"sw": "Cuba",
+"pt": "Cuba"
+},
+"hs": 9,
+"as": 0,
+"af": "h"
+},
+{
+"h": {
+"en": "Mali",
+"fr": "Mali",
+"sw": "Mali",
+"pt": "Mali"
+},
+"a": {
+"en": "Belgium",
+"fr": "Belgique",
+"sw": "Ubelgiji",
+"pt": "Bélgica"
+},
+"hs": 2,
+"as": 1,
+"af": "h"
+},
+{
+"h": {
+"en": "Morocco",
+"fr": "Maroc",
+"sw": "Morocco",
+"pt": "Marrocos"
+},
+"a": {
+"en": "China PR",
+"fr": "Chine",
+"sw": "China",
+"pt": "China"
+},
+"hs": 2,
+"as": 2,
+"af": "h"
+}
+],
+"Matchday 4": [
+{
+"h": {
+"en": "Qatar",
+"fr": "Qatar",
+"sw": "Qatar",
+"pt": "Catar"
+},
+"a": {
+"en": "Egypt",
+"fr": "Égypte",
+"sw": "Misri",
+"pt": "Egito"
+},
+"hs": 0,
+"as": 2,
+"af": "a"
+},
+{
+"h": {
+"en": "Argentina",
+"fr": "Argentine",
+"sw": "Argentina",
+"pt": "Argentina"
+},
+"a": {
+"en": "Mozambique",
+"fr": "Mozambique",
+"sw": "Msumbiji",
+"pt": "Moçambique"
+},
+"hs": 2,
+"as": 1,
+"af": "a"
+},
+{
+"h": {
+"en": "Ecuador",
+"fr": "Équateur",
+"sw": "Ecuador",
+"pt": "Equador"
+},
+"a": {
+"en": "Uganda",
+"fr": "Ouganda",
+"sw": "Uganda",
+"pt": "Uganda"
+},
+"hs": 0,
+"as": 0,
+"af": "a"
+}
+],
+"Matchday 3": [
+{
+"h": {
+"en": "Tanzania",
+"fr": "Tanzanie",
+"sw": "Tanzania",
+"pt": "Tanzânia"
+},
+"a": {
+"en": "Costa Rica",
+"fr": "Costa Rica",
+"sw": "Costa Rica",
+"pt": "Costa Rica"
+},
+"hs": 2,
+"as": 2,
+"af": "h"
+},
+{
+"h": {
+"en": "Chile",
+"fr": "Chili",
+"sw": "Chile",
+"pt": "Chile"
+},
+"a": {
+"en": "Algeria",
+"fr": "Algérie",
+"sw": "Algeria",
+"pt": "Argélia"
+},
+"hs": 4,
+"as": 2,
+"af": "a"
+},
+{
+"h": {
+"en": "Cameroon",
+"fr": "Cameroun",
+"sw": "Cameroon",
+"pt": "Camarões"
+},
+"a": {
+"en": "Venezuela",
+"fr": "Venezuela",
+"sw": "Venezuela",
+"pt": "Venezuela"
+},
+"hs": 1,
+"as": 2,
+"af": "h"
+}
+],
+"Matchday 2": [
+{
+"h": {
+"en": "Côte d'Ivoire",
+"fr": "Côte d'Ivoire",
+"sw": "Côte d'Ivoire",
+"pt": "Costa do Marfim"
+},
+"a": {
+"en": "Uzbekistan",
+"fr": "Ouzbékistan",
+"sw": "Uzbekistan",
+"pt": "Uzbequistão"
+},
+"hs": 2,
+"as": 1,
+"af": "h"
+},
+{
+"h": {
+"en": "Senegal",
+"fr": "Sénégal",
+"sw": "Senegal",
+"pt": "Senegal"
+},
+"a": {
+"en": "Croatia",
+"fr": "Croatie",
+"sw": "Croatia",
+"pt": "Croácia"
+},
+"hs": 1,
+"as": 1,
+"af": "h"
+},
+{
+"h": {
+"en": "Mali",
+"fr": "Mali",
+"sw": "Mali",
+"pt": "Mali"
+},
+"a": {
+"en": "New Zealand",
+"fr": "Nouvelle-Zélande",
+"sw": "New Zealand",
+"pt": "Nova Zelândia"
+},
+"hs": 3,
+"as": 0,
+"af": "h"
+},
+{
+"h": {
+"en": "Fiji",
+"fr": "Fidji",
+"sw": "Fiji",
+"pt": "Fiji"
+},
+"a": {
+"en": "Morocco",
+"fr": "Maroc",
+"sw": "Morocco",
+"pt": "Marrocos"
+},
+"hs": 0,
+"as": 6,
+"af": "a"
+}
+],
+"Matchday 1": [
+{
+"h": {
+"en": "Egypt",
+"fr": "Égypte",
+"sw": "Misri",
+"pt": "Egito"
+},
+"a": {
+"en": "Greece",
+"fr": "Grèce",
+"sw": "Ugiriki",
+"pt": "Grécia"
+},
+"hs": 1,
+"as": 2,
+"af": "h"
+},
+{
+"h": {
+"en": "Mozambique",
+"fr": "Mozambique",
+"sw": "Msumbiji",
+"pt": "Moçambique"
+},
+"a": {
+"en": "Denmark",
+"fr": "Danemark",
+"sw": "Denmark",
+"pt": "Dinamarca"
+},
+"hs": 4,
+"as": 0,
+"af": "h"
+},
+{
+"h": {
+"en": "Korea Republic",
+"fr": "Corée du Sud",
+"sw": "Korea Kusini",
+"pt": "Coreia do Sul"
+},
+"a": {
+"en": "Uganda",
+"fr": "Ouganda",
+"sw": "Uganda",
+"pt": "Uganda"
+},
+"hs": 3,
+"as": 0,
+"af": "a"
+}
+]
+}
