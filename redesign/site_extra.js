@@ -131,3 +131,11 @@ b.forEach(function(el){el.classList.add('armed');var btn=el.querySelector('.sb-r
 function play(){el.classList.remove('play','done');void el.offsetWidth;el.classList.add('play');clearTimeout(t);t=setTimeout(function(){el.classList.add('done')},11049)}
 if(btn)btn.addEventListener('click',play);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(el);play()}})},{threshold:.35});io.observe(el)})})();
+
+// News motion cards (Andrew, 29 Nov 2026, 5B-D): each matchday's scores count up once when the item comes into view
+(function(){try{if(!('IntersectionObserver' in window))return;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function run(g){var bs=g.querySelectorAll('b[data-to]'),t0=null;function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-p,3);
+bs.forEach(function(b){var v=b.getAttribute('data-to').split('-');b.textContent=Math.round(v[0]*e)+'-'+Math.round(v[1]*e)});if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target)}})},{threshold:.4});
+function arm(){document.querySelectorAll('.nsc:not([data-mo])').forEach(function(g){g.setAttribute('data-mo','1');io.observe(g)})}
+arm();setTimeout(arm,500)}catch(e){}})();
