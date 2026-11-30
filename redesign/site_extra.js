@@ -30,7 +30,7 @@ f.src='https://open.spotify.com/embed/episode/'+id+'?utm_source=afritechsports'}
 })();
 
 // MatchIQ promo in the visitor's language (paths use the page's base, so it works on /advisory/ too); Croatian on request
-(function(){var v=document.querySelector('video[data-lv]');if(!v)return;var have={en:1,fr:1,sw:1,hr:1},pick=null;
+(function(){var v=document.querySelector('video[data-lv]');if(!v)return;var have={en:1,fr:1,sw:1,pt:1,hr:1},pick=null;
 var base=(document.body&&document.body.getAttribute('data-base'))||'';
 var row=document.querySelectorAll('[data-vl]');
 function set(){var l=pick||(document.documentElement.lang||'en').slice(0,2);if(!have[l])l='en';var src=base+'assets/media/matchiq-promo-'+l+'.mp4';
