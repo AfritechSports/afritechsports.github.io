@@ -347,6 +347,15 @@ INN = {
 PODCAST_LAST = {"date": "2026-11-28", "en": "Argentine Football Abuse Scandal Hits the Senate", "id": "0WzkkQs7FMOe8zt84G0NAb"}
 
 NEWS = [
+ {"date": "2026-11-30", "pillar": "innovation", "href": DESK + "qatar-u17-2026/morocco/#mar-chi",
+  "h": L("Round of 32, day one: Morocco come from behind to beat Chile 4-1",
+         "Seizièmes de finale, premier jour : le Maroc renverse le Chili 4-1",
+         "Hatua ya 32 bora, siku ya kwanza: Morocco yatoka nyuma na kuifunga Chile 4-1",
+         "Fase de 32, primeiro dia: o Marrocos vira sobre o Chile e vence por 4 a 1"),
+  "p": L("Morocco went a goal down after eight minutes against Chile, winners of Group J, then scored four: Rami Lougmani, Anass El Khazri, Ismail El Aoud and Ibrahim Rabbaj, with two assists from Adam Soudi. They meet Brazil in the round of 16 on Thursday 3 December. Brazil beat Mozambique 5-0 after a goalless first half, and Côte d'Ivoire drew 0-0 with the Republic of Ireland and lost 4-2 on penalties; both go home. Match reports and players to watch on our Tournament Desk.",
+         "Mené au bout de huit minutes par le Chili, vainqueur du groupe J, le Maroc a ensuite marqué quatre fois : Rami Lougmani, Anass El Khazri, Ismail El Aoud et Ibrahim Rabbaj, avec deux passes décisives d'Adam Soudi. Il affrontera le Brésil en huitièmes de finale le jeudi 3 décembre. Le Brésil a battu le Mozambique 5-0 après une première période sans but, et la Côte d'Ivoire a fait match nul 0-0 contre la République d'Irlande avant de s'incliner 4-2 aux tirs au but ; les deux sont éliminés. Comptes rendus et joueurs à suivre sur notre Desk Tournoi.",
+         "Morocco ilifungwa bao baada ya dakika nane na Chile, washindi wa Kundi J, kisha ikafunga mabao manne: Rami Lougmani, Anass El Khazri, Ismail El Aoud na Ibrahim Rabbaj, Adam Soudi akitoa pasi mbili za mabao. Itakutana na Brazil katika hatua ya 16 bora Alhamisi 3 Desemba. Brazil iliifunga Msumbiji 5-0 baada ya kipindi cha kwanza bila bao, na Côte d'Ivoire ilitoka sare ya 0-0 na Jamhuri ya Ireland kisha ikafungwa 4-2 kwa penalti; zote mbili zimetolewa. Ripoti za mechi na wachezaji wa kufuatilia kwenye Dawati letu la Mashindano.",
+         "O Marrocos sofreu um gol aos oito minutos contra o Chile, vencedor do Grupo J, e depois marcou quatro: Rami Lougmani, Anass El Khazri, Ismail El Aoud e Ibrahim Rabbaj, com duas assistências de Adam Soudi. A seleção enfrenta o Brasil nas oitavas de final na quinta-feira, 3 de dezembro. O Brasil venceu Moçambique por 5 a 0 depois de um primeiro tempo sem gols, e a Costa do Marfim empatou por 0 a 0 com a Irlanda e perdeu por 4 a 2 nos pênaltis; as duas seleções estão eliminadas. Relatórios dos jogos e jogadores para acompanhar na nossa Mesa do Torneio.")},
  {"date": "2026-11-28", "pillar": "innovation", "href": L("https://open.spotify.com/episode/0WzkkQs7FMOe8zt84G0NAb", "https://open.spotify.com/episode/7CPJ4bl5i1LE6u1lhQCCPx", "https://open.spotify.com/episode/7tQ8p1MmrxjU7v5xAKNKwd", "https://open.spotify.com/episode/2xkebGV7m6tSrWeCgf2jnj"),
   "h": L("New podcast episode: Argentine football abuse scandal hits the Senate", "Nouvel épisode du podcast : le scandale des abus dans le football argentin atteint le Sénat", "Kipindi kipya cha podikasti: Kashfa ya unyanyasaji katika soka ya Argentina yafika Seneti", "Novo episódio do podcast: escândalo de abusos no futebol argentino chega ao Senado"),
   "p": L("Deep Dive Into Soccer on how the abuse scandal in Argentine football has reached the country's Senate, in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur la façon dont le scandale des abus dans le football argentin est arrivé jusqu'au Sénat du pays, en anglais, français, kiswahili et portugais.", "Deep Dive Into Soccer kuhusu jinsi kashfa ya unyanyasaji katika soka ya Argentina ilivyofika katika Seneti ya nchi hiyo, kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre como o escândalo de abusos no futebol argentino chegou ao Senado do país, em inglês, francês, suaíli e português.")},
@@ -483,6 +492,11 @@ PRIV = {
 
 # Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
 NEWS_SCORES = {
+"Round of 32, day one": [
+{"h": {"en": "Brazil", "fr": "Brésil", "sw": "Brazil", "pt": "Brasil"}, "a": {"en": "Mozambique", "fr": "Mozambique", "sw": "Msumbiji", "pt": "Moçambique"}, "hs": 5, "as": 0, "af": "a"},
+{"h": {"en": "Republic of Ireland", "fr": "République d'Irlande", "sw": "Jamhuri ya Ireland", "pt": "Irlanda"}, "a": {"en": "Côte d'Ivoire", "fr": "Côte d'Ivoire", "sw": "Côte d'Ivoire", "pt": "Costa do Marfim"}, "hs": 0, "as": 0, "af": "a"},
+{"h": {"en": "Chile", "fr": "Chili", "sw": "Chile", "pt": "Chile"}, "a": {"en": "Morocco", "fr": "Maroc", "sw": "Morocco", "pt": "Marrocos"}, "hs": 1, "as": 4, "af": "a"}
+],
 "Matchday 9": [
 {
 "h": {
