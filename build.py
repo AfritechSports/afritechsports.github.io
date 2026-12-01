@@ -108,7 +108,7 @@ a.card:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
 .st b{display:block;color:var(--ink);font-size:18px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
 .sec.media{display:grid;gap:18px}
-#final{border-top:6px solid var(--cta)}#final h3{font-size:32px!important}
+#u19{border-top:6px solid var(--cta)}#u19 h3{font-size:32px!important}
 @media (min-width:820px){.sec.media{grid-template-columns:2fr 3fr;align-items:start}}
 .sec.media img{border-radius:12px;width:100%;max-height:520px;object-fit:cover;object-position:top;border:1px solid var(--line)}
 .ev{display:grid;gap:12px;margin-top:14px}
