@@ -134,7 +134,7 @@ a.ni:hover{background:var(--card);padding-left:14px;color:var(--text)}
 .st b{display:block;color:var(--ink);font:800 22px/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:24px;margin-top:22px}
 .sec.media{display:grid;gap:22px}
-#final{border-top:4px solid var(--accent)}#final h3{font-size:34px!important}
+#u19{border-top:4px solid var(--accent)}#u19 h3{font-size:34px!important}
 @media (min-width:820px){.sec.media{grid-template-columns:2fr 3fr;align-items:start}}
 .sec.media img{border-radius:4px;width:100%;max-height:540px;object-fit:cover;object-position:top;border:1px solid var(--line)}
 .ev{display:grid;gap:12px;margin-top:14px}
