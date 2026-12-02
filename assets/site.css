@@ -861,6 +861,26 @@ body{padding-bottom:90px}}
 
 .kits>*{min-width:0}.kb{overflow-wrap:anywhere}
 
+/* From Footage to Analyst course, Innovation page #course (2 Dec 2026). Sits above the v6 BRAND SYSTEM block. */
+.course{padding:clamp(44px,7vw,88px) 0;border-bottom:1px solid var(--line)}
+.crs{display:grid;gap:28px;grid-template-columns:1fr}
+@media (min-width:900px){.crs{grid-template-columns:7fr 5fr;gap:48px;align-items:start}}
+.crs>*{min-width:0}
+.crs h2{margin-bottom:14px;overflow-wrap:break-word}
+.crs .lead{color:var(--brand);font-size:clamp(18px,1.7vw,21px);line-height:1.55}
+.crs-facts{display:flex;flex-wrap:wrap;gap:6px 10px;margin:22px 0 0;font:700 15px/1.4 var(--body);letter-spacing:.4px;text-transform:uppercase;color:var(--brand)}
+.crs-facts .f{white-space:nowrap}.crs-facts .f:not(:last-child):after{content:"·";color:var(--accent-ink);margin-left:10px}
+.crs-soon{margin:12px 0 0;font-size:16px;font-weight:600;color:var(--accent-ink)}
+.crs .acts{margin-top:22px}
+.crs-r{background:var(--tint-2);border-top:4px solid var(--accent);border-radius:4px;padding:22px 22px 18px}
+.crs-r h3{font-size:21px;margin:0 0 12px}
+.crs-mods{list-style:none;margin:0;padding:0;counter-reset:m}
+.crs-mods li{counter-increment:m;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.5;color:var(--brand);font-weight:600}
+.crs-mods li:before{content:"0" counter(m);font:700 14px/1 var(--body);color:var(--accent-ink);letter-spacing:1px}
+.crs-next{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:16px;line-height:1.55;color:var(--muted)}
+@media (max-width:899px){.crs .acts .btn{width:100%;justify-content:center}}
+.pc-chip{display:inline-block;align-self:flex-start;width:fit-content;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--tint-green);color:var(--accent-ink);font:700 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;vertical-align:top}
+
 /* =====================================================================
    BRAND SYSTEM v6 (29 Nov 2026) — this block is the rule book. It sits last
    so it wins over every earlier layer. See CLAUDE.md "Brand rules".
