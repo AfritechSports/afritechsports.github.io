@@ -318,7 +318,7 @@ CONF = L("Conference talks and meetings are listed here as they are confirmed.",
 # ---------------------------------------------------------------- innovation
 INN = {
  "title": "Afritech Sports | Innovation",
- "desc": "The Afritech Sports Tournament Desk for Africa at the FIFA U-17 World Cup 2026, and the Deep Dive Into Soccer - Football - Futbol podcast.",
+ "desc": "From Footage to Analyst: an online video analysis course by Afritech Sports and FootLab, starting January 2027. Plus the Afritech Sports Tournament Desk for Africa at the FIFA U-17 World Cup 2026, and the Deep Dive Into Soccer - Football - Futbol podcast.",
  "h1": L("Innovation: what we build and run ourselves.",
          "Innovation : ce que nous créons et faisons vivre nous-mêmes.",
          "Ubunifu: tunachojenga na kuendesha wenyewe."),
@@ -340,6 +340,42 @@ INN = {
             "Notre podcast décortique le football africain en quatre langues, sur toutes les grandes plateformes. Il est écouté dans 120 pays et a dépassé 5 000 écoutes et téléchargements en mars 2026.",
             "Podikasti yetu inachambua soka la Afrika kwa lugha nne, kwenye majukwaa yote makubwa. Inasikilizwa katika nchi 120 na ilipita usikilizaji na upakuaji 5,000 Machi 2026."),
  "pod_topic": L("the podcast", "le podcast", "podikasti"),
+}
+
+# ---------------------------------------------------------------- course (Andrew, 2 Dec 2026)
+# From Footage to Analyst, with FootLab (Oualid and Moncef Bakkali). Source: Andrew's email of 1 Dec 2026 to FootLab
+# and its prototype PDF. Fee, closing date, exact start date and software name are NOT agreed yet (FootLab call 3 Dec 2026):
+# keep "confirmed soon" until they are, and never show placeholder numbers.
+COURSE = {
+ "kick": L("Online video analysis course · with FootLab, Morocco",
+           "Formation en ligne à l'analyse vidéo · avec FootLab (Maroc)",
+           "Kozi ya mtandaoni ya uchambuzi wa video · pamoja na FootLab, Moroko",
+           "Curso online de análise de vídeo · com a FootLab (Marrocos)"),
+ "h": L("From Footage to Analyst", "De la vidéo à l'analyste", "Kutoka Video Hadi Mchambuzi", "Do vídeo ao analista"),
+ "who": L("For data analysts across Africa, and coaches who have just finished CAF C or CAF D.",
+          "Pour les analystes de données de toute l'Afrique et les entraîneurs qui viennent de terminer leur licence CAF C ou CAF D.",
+          "Kwa wachambuzi wa data barani Afrika na makocha waliomaliza mafunzo ya CAF C au CAF D hivi karibuni.",
+          "Para analistas de dados de toda a África e para treinadores que acabaram de concluir a licença CAF C ou CAF D."),
+ "mods_h": L("Six modules", "Six modules", "Moduli sita", "Seis módulos"),
+ "mods": [
+  L("Reading the game", "Lire le jeu", "Kusoma mchezo", "Leitura de jogo"),
+  L("Filming a usable match with a phone", "Filmer un match exploitable avec un téléphone", "Kurekodi kwa simu mechi inayofaa kuchambuliwa", "Gravar com o celular uma partida que sirva para análise"),
+  L("The tagging software, hands-on", "Prise en main du logiciel de tagging", "Programu ya kuweka alama kwenye video, kwa vitendo", "O software de codificação de lances, na prática"),
+  L("Players, shapes and the press", "Joueurs, organisation collective et pressing", "Wachezaji, mpangilio wa timu na presha", "Jogadores, estrutura da equipe e pressão"),
+  L("Turning clips into a coaching report", "Des séquences vidéo au rapport pour l'entraîneur", "Kugeuza vipande vya video kuwa ripoti kwa kocha", "Dos lances ao relatório para o treinador"),
+  L("Final project on a full African league match", "Projet final sur un match complet d'un championnat africain", "Mradi wa mwisho: mechi nzima ya ligi ya Kiafrika", "Projeto final sobre uma partida completa de uma liga africana"),
+ ],
+ "next": L("After the eight weeks, an advanced stage in player analysis and scouting.",
+           "Après les huit semaines, un niveau avancé en analyse des joueurs et en recrutement.",
+           "Baada ya wiki nane, inafuata ngazi ya juu ya uchambuzi wa wachezaji na uskauti.",
+           "Depois das oito semanas, vem uma etapa avançada de análise de jogadores e scouting."),
+ "facts": [L("8 weeks", "8 semaines", "Wiki 8", "8 semanas"),
+           L("Online", "En ligne", "Mtandaoni", "Online"),
+           L("Evenings", "En soirée", "Jioni", "À noite"),
+           L("January 2027", "Janvier 2027", "Januari 2027", "Janeiro de 2027")],
+ "soon": L("Fee and start date confirmed soon", "Tarif et date de début confirmés prochainement", "Ada na tarehe ya kuanza zitathibitishwa hivi karibuni", "Valor e data de início serão confirmados em breve"),
+ "cta": L("Register your interest on WhatsApp", "Manifestez votre intérêt sur WhatsApp", "Tujulishe nia yako kupitia WhatsApp", "Registre seu interesse pelo WhatsApp"),
+ "topic": L("From Footage to Analyst course", "la formation «\u00a0De la vidéo à l'analyste\u00a0»", "kozi ya Kutoka Video Hadi Mchambuzi", "o curso “Do vídeo ao analista”"),
 }
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)

@@ -381,9 +381,22 @@ def episodes():
     return f'<h4 class="eph">{head}</h4><ol class="eps">{"".join(rows)}</ol>'
 
 
+def course():
+    """From Footage to Analyst: the first thing on the Innovation page (#course), above the Tournament Desk."""
+    C = COURSE
+    mods = "".join(f"<li>{tri(m)}</li>" for m in C["mods"])
+    facts = "".join(f'<span class="f">{tri(f)}</span>' for f in C["facts"])
+    return f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
+<div class="crs-l"><p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="lead">{tri(C["who"])}</p>
+<p class="crs-facts">{facts}</p><p class="crs-soon">{tri(C["soon"])}</p>
+<div class="acts">{pickbtn("wa", C["cta"], "", C["topic"])}</div></div>
+<div class="crs-r"><h3>{tri(C["mods_h"])}</h3><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div>
+</div></div></section>"""
+
+
 def build_inn():
     pods = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in POD)
-    b = [hero(EYEBROW, INN["h1"], INN["lead"]), '<div class="wrap">', newsbox("innovation", UI["latest"]),
+    b = [hero(EYEBROW, INN["h1"], INN["lead"]), course(), '<div class="wrap">', newsbox("innovation", UI["latest"]),
          f'<section class="sec media" id="desk"><img src="../assets/img/desk.jpg" alt="Afritech Tournament Desk, FIFA U-17 World Cup Qatar 2026" loading="lazy"><div><span class="tag">{tri(INN["desk_tag"])}</span><h3 style="font-size:28px;margin-top:6px">{tri(INN["desk_h"])}</h3><p style="margin:6px 0 0">{tri(INN["desk_p"])}</p><div class="acts"><a class="btn ghost sm" href="{DESK}" target="_blank" rel="noopener">{tri(INN["desk_open"])} →</a><a class="btn ghost sm" href="{DESK}commission/" target="_blank" rel="noopener">{tri(INN["desk_comm"])} →</a>{pickbtn("wa sm", UI["msg"], "", INN["desk_topic"])}</div></div></section>',
          f'<section class="sec media" id="podcast"><img src="../assets/img/podcast.jpg" alt="Deep Dive Into Soccer podcast: 5,000 streams and downloads" loading="lazy"><div><span class="tag">{tri(INN["pod_tag"])}</span><h3 style="font-size:28px;margin-top:6px">{INN["pod_h"]}</h3><p style="margin:6px 0 0">{tri(INN["pod_p"])}</p><div class="pods">{pods}</div>{episodes()}<div class="acts">{pickbtn("wa sm", UI["msg"], "media", INN["pod_topic"])}</div></div></section>',
          band() + f'<a class="back" href="../">{tri(UI["home"])}</a></div>']
