@@ -347,6 +347,15 @@ INN = {
 PODCAST_LAST = {"date": "2026-11-28", "en": "Argentine Football Abuse Scandal Hits the Senate", "id": "0WzkkQs7FMOe8zt84G0NAb"}
 
 NEWS = [
+ {"date": "2026-12-01", "pillar": "innovation", "href": DESK + "qatar-u17-2026/mali/#mli-dom",
+  "h": L("Round of 32, day two: Mali beat the Dominican Republic 4-1 and Senegal go through",
+         "Seizièmes de finale, deuxième jour : le Mali bat la République dominicaine 4-1 et le Sénégal se qualifie",
+         "Hatua ya 32 bora, siku ya pili: Mali yaifunga Jamhuri ya Dominika 4-1 na Senegal yafuzu",
+         "Fase de 32, segundo dia: o Mali vence a República Dominicana por 4 a 1 e o Senegal avança"),
+  "p": L("Mali were three goals up after 30 minutes against the Dominican Republic, through Djigui Koïta, Makan Sacko and Issiaka Koné, and Cheick Coulibaly added a fourth in stoppage time. Senegal beat Australia 2-0 after a goalless first half, with Sega Mbodji and Ibrahima Dione scoring six minutes apart. Mali meet Venezuela and Senegal meet Greece in the round of 16 on Friday 4 December. Egypt lost 2-1 to Colombia, Algeria 2-0 to Venezuela and Uganda 1-0 to France; all three go home. Mali, Senegal and Morocco, who face Brazil on Thursday 3 December, are Africa's three still in. Match reports and players to watch on our Tournament Desk.",
+         "Le Mali menait 3-0 après 30 minutes contre la République dominicaine, grâce à Djigui Koïta, Makan Sacko et Issiaka Koné, et Cheick Coulibaly a ajouté un quatrième but dans le temps additionnel. Le Sénégal a battu l'Australie 2-0 après une première période sans but, avec des buts de Sega Mbodji et d'Ibrahima Dione à six minutes d'intervalle. Le Mali affrontera le Venezuela et le Sénégal la Grèce en huitièmes de finale le vendredi 4 décembre. L'Égypte a perdu 2-1 contre la Colombie, l'Algérie 2-0 face au Venezuela et l'Ouganda 1-0 contre la France ; les trois sont éliminés. Le Mali, le Sénégal et le Maroc, qui affronte le Brésil le jeudi 3 décembre, sont les trois équipes africaines encore en course. Comptes rendus et joueurs à suivre sur notre Desk Tournoi.",
+         "Mali iliongoza kwa mabao matatu baada ya dakika 30 dhidi ya Jamhuri ya Dominika, kupitia Djigui Koïta, Makan Sacko na Issiaka Koné, na Cheick Coulibaly akaongeza la nne katika muda wa nyongeza. Senegal iliifunga Australia 2-0 baada ya kipindi cha kwanza bila bao, Sega Mbodji na Ibrahima Dione wakifunga ndani ya dakika sita. Mali itakutana na Venezuela na Senegal na Ugiriki katika hatua ya 16 bora Ijumaa 4 Desemba. Misri ilifungwa 2-1 na Colombia, Algeria 2-0 na Venezuela na Uganda 1-0 na Ufaransa; zote tatu zimetolewa. Mali, Senegal na Morocco, itakayocheza na Brazil Alhamisi 3 Desemba, ndizo timu tatu za Afrika zilizobaki. Ripoti za mechi na wachezaji wa kufuatilia kwenye Dawati letu la Mashindano.",
+         "O Mali abriu 3 a 0 em 30 minutos contra a República Dominicana, com gols de Djigui Koïta, Makan Sacko e Issiaka Koné, e Cheick Coulibaly fez o quarto nos acréscimos. O Senegal venceu a Austrália por 2 a 0 depois de um primeiro tempo sem gols, com Sega Mbodji e Ibrahima Dione marcando com seis minutos de diferença. O Mali enfrenta a Venezuela e o Senegal enfrenta a Grécia nas oitavas de final na sexta-feira, 4 de dezembro. O Egito perdeu por 2 a 1 para a Colômbia, a Argélia por 2 a 0 para a Venezuela e Uganda por 1 a 0 para a França; as três seleções estão eliminadas. Mali, Senegal e Marrocos, que enfrenta o Brasil na quinta-feira, 3 de dezembro, são as três seleções africanas ainda vivas. Relatórios dos jogos e jogadores para acompanhar na nossa Mesa do Torneio.")},
  {"date": "2026-11-30", "pillar": "innovation", "href": DESK + "qatar-u17-2026/morocco/#mar-chi",
   "h": L("Round of 32, day one: Morocco come from behind to beat Chile 4-1",
          "Seizièmes de finale, premier jour : le Maroc renverse le Chili 4-1",
@@ -492,6 +501,13 @@ PRIV = {
 
 # Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
 NEWS_SCORES = {
+"Round of 32, day two": [
+{"h": {"en": "Mali", "fr": "Mali", "sw": "Mali", "pt": "Mali"}, "a": {"en": "Dominican Republic", "fr": "République dominicaine", "sw": "Jamhuri ya Dominika", "pt": "República Dominicana"}, "hs": 4, "as": 1, "af": "h"},
+{"h": {"en": "Australia", "fr": "Australie", "sw": "Australia", "pt": "Austrália"}, "a": {"en": "Senegal", "fr": "Sénégal", "sw": "Senegal", "pt": "Senegal"}, "hs": 0, "as": 2, "af": "a"},
+{"h": {"en": "Egypt", "fr": "Égypte", "sw": "Misri", "pt": "Egito"}, "a": {"en": "Colombia", "fr": "Colombie", "sw": "Colombia", "pt": "Colômbia"}, "hs": 1, "as": 2, "af": "h"},
+{"h": {"en": "Venezuela", "fr": "Venezuela", "sw": "Venezuela", "pt": "Venezuela"}, "a": {"en": "Algeria", "fr": "Algérie", "sw": "Algeria", "pt": "Argélia"}, "hs": 2, "as": 0, "af": "a"},
+{"h": {"en": "France", "fr": "France", "sw": "Ufaransa", "pt": "França"}, "a": {"en": "Uganda", "fr": "Ouganda", "sw": "Uganda", "pt": "Uganda"}, "hs": 1, "as": 0, "af": "a"}
+],
 "Round of 32, day one": [
 {"h": {"en": "Brazil", "fr": "Brésil", "sw": "Brazil", "pt": "Brasil"}, "a": {"en": "Mozambique", "fr": "Mozambique", "sw": "Msumbiji", "pt": "Moçambique"}, "hs": 5, "as": 0, "af": "a"},
 {"h": {"en": "Republic of Ireland", "fr": "République d'Irlande", "sw": "Jamhuri ya Ireland", "pt": "Irlanda"}, "a": {"en": "Côte d'Ivoire", "fr": "Côte d'Ivoire", "sw": "Côte d'Ivoire", "pt": "Costa do Marfim"}, "hs": 0, "as": 0, "af": "a"},
