@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "out")
 SITE = "https://afritechsports.github.io/"
 FONTS = open(os.path.join(ROOT, "fonts.css")).read()
-EMAIL = "Advisory@afritechsports.com"
+EMAIL = "andrewrukidi@gmail.com"
 WA = "254715551506"
 LI_CO = "https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/"
 LI_AR = "https://www.linkedin.com/in/andrew-r-b1b514"
@@ -234,7 +234,7 @@ import json as _json
 LD = "".join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + "</script>" for x in (
     {"@context": "https://schema.org", "@type": "WebSite", "name": "Afritech Sports", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Limited", "afritechsports"], "url": "https://afritechsports.github.io/"},
     {"@context": "https://schema.org", "@type": "Organization", "name": "Afritech Sports", "legalName": "Afritech Sports Technology and Innovation Group Limited", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Ltd"],
-     "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "Advisory@afritechsports.com", "telephone": "+254715551506",
+     "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254715551506",
      "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
      "sameAs": ["https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"]}))
 
@@ -410,7 +410,7 @@ if __name__ == "__main__":
     build_home(); build_tech(); build_adv(); build_inn(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "privacy/"]) + "</urlset>\n")
-    write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: Advisory@afritechsports.com\n")
+    write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: andrewrukidi@gmail.com\n")
     write(".nojekyll", "")
     # Google Search Console ownership file (Andrew, 27 Nov 2026): must stay, or the property loses verification
     write("google8651b71c765154ef.html", "google-site-verification: google8651b71c765154ef.html")
