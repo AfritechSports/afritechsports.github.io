@@ -292,9 +292,9 @@ process = f'''<section class="sx steps4" id="process"><div class="in"><div class
 final = f'''<section class="sx final grad" id="contact"><div class="in">
 <p class="kick">{t('Kick-off', 'Coup d’envoi', 'Mwanzo wa mchezo', 'Pontapé inicial')}</p>
 <h2>{t('Your next decision deserves <em>evidence.</em>', 'Votre prochaine décision mérite des <em>preuves.</em>', 'Uamuzi wako ujao unastahili <em>ushahidi.</em>', 'Sua próxima decisão merece <em>evidências.</em>')}</h2>
-<div class="acts"><button type="button" class="btn wa" data-pick="">{t('Message us on WhatsApp', 'Écrivez-nous sur WhatsApp', 'Tutumie ujumbe WhatsApp', 'Fale com a gente no WhatsApp')} {arrow}</button><a class="btn ghost" href="mailto:Advisory@afritechsports.com">{t('Email us', 'Envoyez-nous un e-mail', 'Tutumie barua pepe', 'Mande um e-mail')}</a></div>
+<div class="acts"><button type="button" class="btn wa" data-pick="">{t('Message us on WhatsApp', 'Écrivez-nous sur WhatsApp', 'Tutumie ujumbe WhatsApp', 'Fale com a gente no WhatsApp')} {arrow}</button><a class="btn ghost" href="mailto:andrewrukidi@gmail.com">{t('Email us', 'Envoyez-nous un e-mail', 'Tutumie barua pepe', 'Mande um e-mail')}</a></div>
 <div class="ftr"><div><b>{t('Office', 'Bureau', 'Ofisi', 'Escritório')}</b>Afritech Sports Technology and Innovation Group Limited<br>{t('Advisory Services, Nairobi, Kenya', 'Services de conseil, Nairobi, Kenya', 'Huduma za Ushauri, Nairobi, Kenya', 'Consultoria, Nairóbi, Quênia')}</div>
-<div><b>{t('Talk to us', 'Contact', 'Wasiliana nasi', 'Fale com a gente')}</b><a href="mailto:Advisory@afritechsports.com">Advisory@afritechsports.com</a><br><a href="tel:+254715551506">+254 715 551 506</a></div>
+<div><b>{t('Talk to us', 'Contact', 'Wasiliana nasi', 'Fale com a gente')}</b><a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a><br><a href="tel:+254715551506">+254 715 551 506</a></div>
 <div><b>{t('Follow', 'Suivre', 'Fuatilia', 'Siga')}</b><a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">Afritech Sports · LinkedIn</a><br><a href="https://www.linkedin.com/in/andrew-r-b1b514" target="_blank" rel="noopener">Andrew Rukidi · LinkedIn</a><br><a href="innovation/#podcast">{t('Podcast', 'Podcast', 'Podikasti', 'Podcast')}</a></div></div>
 </div></section>'''
 
