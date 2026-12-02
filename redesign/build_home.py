@@ -473,6 +473,10 @@ _tw = _TP['photos'][_tech_week()]
 PILLARS[0] = (PILLARS[0][0], _tw, _talt(_tw)) + tuple(PILLARS[0][3:])
 _ROT = H.escape(json.dumps({'start': _TP['start'], 'photos': [[p, *_talt(p)] for p in _TP['photos']]}, ensure_ascii=False), quote=True)
 pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img{_tall(img)}{(' data-rot="' + _ROT + '"') if n == 1 else ''} src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
+# Course chip on the Innovation card (2 Dec 2026): the course is the first section on innovation/ (#course)
+_chip = f'<span class="pc-chip">{t("Course · January", "Formation · janvier", "Kozi · Januari", "Curso · Janeiro")}</span>'
+pcards = pcards.replace('<a class="pc rv" href="innovation/">', '<a class="pc rv" href="innovation/#course">', 1)
+pcards = pcards.replace('<span class="pc-n">03</span>', '<span class="pc-n">03</span>' + _chip, 1)
 pillars = f'''<section class="sx pillars-sec" id="pillars"><div class="in">
 <div class="shead"><h2>{t('Three ways we work', 'Trois façons de travailler', 'Njia tatu tunazofanya kazi', 'Três formas de trabalhar')}</h2></div>
 <div class="pillars">{pcards}</div></div></section>'''
