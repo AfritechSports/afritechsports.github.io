@@ -344,9 +344,12 @@ INN = {
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
-PODCAST_LAST = {"date": "2026-11-28", "en": "Argentine Football Abuse Scandal Hits the Senate", "id": "0WzkkQs7FMOe8zt84G0NAb"}
+PODCAST_LAST = {"date": "2026-12-02", "en": "Benni McCarthy’s Sacking as Kenya National Football Coach", "id": "3deFo4oBuVi8sF1WuECfCf"}
 
 NEWS = [
+ {"date": "2026-12-02", "pillar": "innovation", "href": L("https://open.spotify.com/episode/3deFo4oBuVi8sF1WuECfCf", "https://open.spotify.com/show/5ixoUtlCGjPJsQLjZaRYPs", "https://open.spotify.com/show/5ixoUtlCGjPJsQLjZaRYPs", "https://open.spotify.com/show/5ixoUtlCGjPJsQLjZaRYPs"),
+  "h": L("New podcast episode: Benni McCarthy's sacking as Kenya national football coach", "Nouvel épisode du podcast : le limogeage de Benni McCarthy, sélectionneur du Kenya", "Kipindi kipya cha podikasti: Kufutwa kazi kwa Benni McCarthy kama kocha wa timu ya taifa ya Kenya", "Novo episódio do podcast: a demissão de Benni McCarthy do comando da seleção do Quênia"),
+  "p": L("Deep Dive Into Soccer on Benni McCarthy's sacking as coach of Kenya's national football team, out now in English.", "Deep Dive Into Soccer sur le limogeage de Benni McCarthy, sélectionneur de l'équipe nationale du Kenya, disponible dès maintenant en anglais.", "Deep Dive Into Soccer kuhusu kufutwa kazi kwa Benni McCarthy kama kocha wa timu ya taifa ya soka ya Kenya, sasa kinapatikana kwa Kiingereza.", "Deep Dive Into Soccer sobre a demissão de Benni McCarthy do comando da seleção do Quênia, já disponível em inglês.")},
  {"date": "2026-12-01", "pillar": "innovation", "href": DESK + "qatar-u17-2026/mali/#mli-dom",
   "h": L("Round of 32, day two: Mali beat the Dominican Republic 4-1 and Senegal go through",
          "Seizièmes de finale, deuxième jour : le Mali bat la République dominicaine 4-1 et le Sénégal se qualifie",
