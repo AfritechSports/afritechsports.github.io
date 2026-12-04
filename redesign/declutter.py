@@ -141,7 +141,7 @@ def adv(g, B):
     what = section('what7', 'what', None, WHAT_H, WHAT_P, acc(rows))
     anon = [k for k in B if k.startswith('anon') and B[k].startswith('<section')]
     proof = section('proof7', 'proof', PROOF_K, ('Work you can open today', 'Du travail à ouvrir dès aujourd’hui', 'Kazi unayoweza kufungua leo', 'Trabalho para abrir hoje'), None,
-                    strip_head(g('published')) + more(MORE_WORK, g('final') + ''.join(g(k) for k in anon) + g('work')))
+                    strip_head(g('published')) + (g('u19') if 'u19' in B else '') + more(MORE_WORK, g('final') + ''.join(g(k) for k in anon) + g('work')))
     steps = g('process')
     return g('hero') + '<div class="wrap wrap7">' + what + proof + steps + WHO + '<!--rest-->' + g('contact') + back(g, B) + '</div>'
 
