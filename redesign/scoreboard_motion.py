@@ -1,6 +1,6 @@
 """Beyond the Scoreboard: the 11 checks building up on a 4-3-3, as one inline SVG.
 
-Brand system v6: navy #1B2C55, green #16843D, tints #EEF1F7 / #E4EAF3 / #EAF4EE, Anton + Montserrat.
+Brand settled 3 Dec 2026: navy #041448, blue #006CD2, tints #EEF1F7 / #E4EAF3 / #E6F0FA, Montserrat only.
 Motion rule: plays once when it scrolls into view, then holds the finished graphic with a Replay button.
 No loop. prefers-reduced-motion, no JavaScript or the lite (data-saver) mode show the finished graphic.
 The same SVG renders the LinkedIn GIF and MP4 (scripts/render_scoreboard.py).
@@ -30,8 +30,8 @@ CHECKS = [
     ("GK", 360, 806, "R", 762, ("Verification", "Vérification", "Uthibitisho", "Verificação")),
 ]
 
-NAVY, GREEN, GREEN_TXT = "#1B2C55", "#16843D", "#106A30"
-TINT, CARD, MINT, DEEP = "#EEF1F7", "#E4EAF3", "#EAF4EE", "#0E1B3F"
+NAVY, GREEN, GREEN_TXT = "#041448", "#006CD2", "#0059AD"
+TINT, CARD, MINT, DEEP = "#EEF1F7", "#E4EAF3", "#E6F0FA", "#041448"
 START, STEP = 1.6, 0.75          # seconds: first check, gap between checks
 TOTAL = START + STEP * len(CHECKS) + 1.2   # end line lands, then the graphic holds
 
@@ -104,7 +104,7 @@ CSS = f"""
 .poster.sb:after{{background:{GREEN};opacity:.85}}
 .sb-svg{{width:100%;height:auto;display:block}}
 .sb-brand{{font:700 15px Montserrat,system-ui,sans-serif;letter-spacing:.18em;fill:{NAVY}}}
-.sb-title{{font:44px Anton,Impact,sans-serif;fill:{NAVY};letter-spacing:.01em}}
+.sb-title{{font:800 40px Montserrat,system-ui,sans-serif;fill:{NAVY};letter-spacing:.01em}}
 .sb-sub{{font:600 20px Montserrat,system-ui,sans-serif;fill:{GREEN_TXT}}}
 .sb-pos{{font:700 12px Montserrat,system-ui,sans-serif;fill:{TINT}}}
 .sb-n{{font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:.08em;fill:{GREEN_TXT}}}

@@ -10,13 +10,13 @@ def apply(out):
     shutil.copy(HERE / "site.css", out / "assets" / "site.css")
     with open(out / "assets" / "site.js", "a", encoding="utf-8") as f:
         f.write("\n" + (HERE / "site_extra.js").read_text(encoding="utf-8"))
-    for d in ("fonts", "media", "work", "photos"):
+    for d in ("fonts", "media", "work", "photos"):  # fonts: Montserrat only (SIL OFL 1.1)
         shutil.copytree(HERE / "assets" / d, out / "assets" / d, dirs_exist_ok=True)
     # 2. inner pages: theme colour + font preload, technology slideshows
-    for f in ["technology/index.html", "advisory/index.html", "innovation/index.html", "privacy/index.html"]:
+    for f in ["technology/index.html", "advisory/index.html", "innovation/index.html", "news/index.html", "privacy/index.html"]:
         p = out / f; s = p.read_text(encoding="utf-8")
-        if "theme-color" not in s: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#0E1B3F">', 1)
-        if "anton.woff2" not in s: s = s.replace("</head>", '<link rel="preload" href="../assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
+        if "theme-color" not in s: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#041448">', 1)
+        if "mont-800.woff2" not in s: s = s.replace("</head>", '<link rel="preload" href="../assets/fonts/mont-800.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
         p.write_text(s, encoding="utf-8")
     ALT4 = {  # fr, sw, pt alt text for gallery photos (en is passed in gal())
         "technology_insait-joy-kit.webp": ("Kit INSAIT JOY : protège-tibias connectés, capteurs, étui et chargeur", "Seti ya INSAIT JOY: vilinda-muundi janja, vifaa vya kufuatilia, mfuko na chaja", "Kit INSAIT JOY: caneleiras inteligentes, sensores, estojo e carregador"),
@@ -41,9 +41,13 @@ def apply(out):
     runpy.run_path(str(HERE / "build_about.py"), run_name="__main__")
     # v6: sections that left the homepage go to their pillar pages (after About is built)
     home["relocate"]()
+    # v7 (4 Dec 2026): six-block pillar pages; news, scores and podcast episodes live on /news/
+    runpy.run_path(str(HERE / "declutter.py"), run_name="__main__")
     runpy.run_path(str(HERE / "site_chrome.py"), run_name="__main__")
     # 4. sitemap gets the About page
     sm = out / "sitemap.xml"; t = sm.read_text(encoding="utf-8")
+    if "/news/" not in t:
+        t = t.replace("<url><loc>https://afritechsports.github.io/privacy/</loc></url>", "<url><loc>https://afritechsports.github.io/news/</loc></url><url><loc>https://afritechsports.github.io/privacy/</loc></url>")
     if "/about/" not in t:
         t = t.replace("<url><loc>https://afritechsports.github.io/privacy/</loc></url>", "<url><loc>https://afritechsports.github.io/about/</loc></url><url><loc>https://afritechsports.github.io/privacy/</loc></url>")
         sm.write_text(t, encoding="utf-8")

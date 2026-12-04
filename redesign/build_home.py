@@ -27,8 +27,8 @@ def ctl(line, btn, pick='', topic_json='', href=None, ghost=False):
     return f'<div class="cta-line">{tp(*line)}{b}</div>'
 
 
-head = src[:src.index('<header class="top">')]
-header = src[src.index('<header class="top">'):src.index('<main>')]
+head = src[:src.index('<header class="top')]
+header = src[src.index('<header class="top'):src.index('<main>')]
 tail = src[src.index('<div class="modal" id="picker"'):]
 foot = re.search(r'<footer class="foot">.*?</footer>', src, re.S).group(0)
 
@@ -76,10 +76,10 @@ PROJ = [
       p=('Top speed and high-speed running, benchmarked against players of the same age.','Vitesse max et course à haute intensité, comparées aux joueurs du même âge.','Kasi ya juu na mbio za kasi, zikilinganishwa na wachezaji wa umri sawa.','Velocidade máxima e corrida intensa, comparadas com jogadores da mesma idade.')),
 ]
 
-pitch_svg = """<div class="fx" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#49C6F0" stop-opacity="0"/><stop offset=".6" stop-color="#5EE08A"/><stop offset="1" stop-color="#E9FFF0"/></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#1F7FC4"/><stop offset=".5" stop-color="#5EE08A"/><stop offset="1" stop-color="#1F7FC4" stop-opacity=".2"/></linearGradient></defs>
+pitch_svg = """<div class="fx" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#7DB8F2" stop-opacity="0"/><stop offset=".6" stop-color="#7DB8F2"/><stop offset="1" stop-color="#E6F0FA"/></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#006CD2"/><stop offset=".5" stop-color="#7DB8F2"/><stop offset="1" stop-color="#006CD2" stop-opacity=".2"/></linearGradient></defs>
 <g class="pitchlines"><rect x="40" y="40" width="1120" height="620"/><path d="M600 40V660"/><circle cx="600" cy="350" r="92"/><rect x="40" y="200" width="150" height="300"/><rect x="1010" y="200" width="150" height="300"/></g>
 <g class="orb"><ellipse cx="880" cy="350" rx="330" ry="120" fill="none" stroke="url(#go)" stroke-width="10" opacity=".55" transform="rotate(-24 880 350)"/></g>
-<g class="orb b"><ellipse cx="880" cy="350" rx="300" ry="300" fill="none" stroke="#5EE08A" stroke-width="1.5" stroke-dasharray="4 14" opacity=".45"/></g>
+<g class="orb b"><ellipse cx="880" cy="350" rx="300" ry="300" fill="none" stroke="#7DB8F2" stroke-width="1.5" stroke-dasharray="4 14" opacity=".45"/></g>
 <path class="trace" d="M0 560H180L230 510H420L470 460H560"/><path class="pulse" d="M0 560H180L230 510H420L470 460H560"/>
 <path class="trace" d="M0 150H120L170 200H330L380 150H520"/><path class="pulse p2" d="M0 150H120L170 200H330L380 150H520"/>
 <path class="trace" d="M1200 620H1040L990 570H860L820 610H700"/><path class="pulse p3" d="M1200 620H1040L990 570H860L820 610H700"/>
@@ -374,8 +374,48 @@ HERO_PHOTOS += [('assets/photos/' + f.name, *[_GEN[k] for k in L]) for f in sort
 def alt4(a):
     return ' '.join(f'data-alt-{k}="{H.escape(v, quote=True)}"' for k, v in zip(L, a))
 
-slides = ''.join(f'<img class="hs{" on" if n == 0 else ""}" {"src" if n == 0 else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if n == 0 else ""}>' for n, (p, *a) in enumerate(HERO_PHOTOS))
-hero_ctl = ('<button type="button" class="hs-pp" data-hs-pp aria-pressed="false">' + t('Pause photos', 'Mettre en pause', 'Simamisha picha', 'Pausar fotos') + '</button>') if len(HERO_PHOTOS) > 1 else ''
+# v7 hero (4 Dec 2026, gate 9D): several approved photos, plus one slide for each news item from the last 7 days.
+# A news slide carries data-until (its date + 7 days): the page drops it after that, and the next build leaves it out.
+import datetime as _dt
+try:
+    from content import NEWS as _NEWS
+except Exception:
+    _NEWS = []
+def _news_img(it):
+    h = it.get('href')
+    h = h.get('en', '') if isinstance(h, dict) else (h or '')
+    if 'spotify.com' in h: return 'assets/img/podcast.jpg'
+    if 'cv-desk' in h: return 'assets/work/cv-desktop.webp'
+    if 'matchiq' in h: return 'assets/work/miq-desktop.webp'
+    if 'tournament-desk' in h: return 'assets/work/desk-desktop.webp'
+    return {'technology': 'assets/photos/technology_soccerbee-vest-and-app.webp', 'advisory': 'assets/work/dossier-desktop.webp'}.get(it.get('pillar'), 'assets/work/desk-desktop.webp')
+_today = _dt.date.today()
+_fresh = sorted([x for x in _NEWS if 0 <= (_today - _dt.date.fromisoformat(x['date'])).days < 7], key=lambda x: x['date'], reverse=True)[:3]
+_LATEST = {'en': 'New', 'fr': 'Nouveau', 'sw': 'Mpya', 'pt': 'Novo'}
+_READ = ('Read it →', 'Lire →', 'Soma →', 'Ler →')
+def _news_slide(it, first):
+    h = it.get('href') or ''
+    until = (_dt.date.fromisoformat(it['date']) + _dt.timedelta(days=7)).isoformat()
+    img = _news_img(it)
+    src = 'src' if first else 'data-src'
+    alt = tuple(H.escape(it['h'][k], quote=True) for k in L)
+    if isinstance(h, dict):
+        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h.get(k, h["en"]), quote=True)}" target="_blank" rel="noopener"><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
+    else:
+        ext = ' target="_blank" rel="noopener"' if h.startswith('http') else ''
+        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
+    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
+def _photo_slide(p, a, first):
+    return f'<figure class="hs{" on" if first else ""}"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
+_order = []
+_ph = list(HERO_PHOTOS)
+_nw = list(_fresh)
+while _ph or _nw:
+    if _nw: _order.append(('n', _nw.pop(0)))
+    if _ph: _order.append(('p', _ph.pop(0)))
+slides = ''.join(_news_slide(x, n == 0) if k == 'n' else _photo_slide(x[0], x[1:], n == 0) for n, (k, x) in enumerate(_order))
+slides += '<div class="hs-dots" aria-hidden="true">' + ''.join(f'<i{" class=on" if n == 0 else ""}></i>' for n in range(len(_order))) + '</div>'
+hero_ctl = ('<button type="button" class="hs-pp" data-hs-pp aria-pressed="false">' + t('Pause photos', 'Mettre en pause', 'Simamisha picha', 'Pausar fotos') + '</button>') if len(_order) > 1 else ''
 hero = f'''<section class="hx" data-hs><div class="in hx-grid">
 <div class="hx-media">{slides}{hero_ctl}</div>
 <div class="hx-copy rv">
@@ -519,9 +559,9 @@ head = _re.sub(r'<meta name="description" content="[^"]*">', '<meta name="descri
 head = _re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="' + T_ + '">', head, count=1)
 head = _re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + D_ + '">', head, count=1)
 if 'theme-color' not in head:
-    head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#0E1B3F">', 1)
+    head = head.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#041448">', 1)
 if 'rel="preload"' not in head:
-    head = head.replace('</head>', '<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/mont-400.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
+    head = head.replace('</head>', '<link rel="preload" href="assets/fonts/mont-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/mont-400.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)
 out = head + header + main + tail
 (R / 'index.html').write_text(out, encoding='utf-8')
 print('index.html', len(out))

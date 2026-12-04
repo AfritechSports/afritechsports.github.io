@@ -1,5 +1,5 @@
 {
-  "_how_to_add": "HERO PHOTO SLOT. To add a hero photo: put a WebP (about 1000px wide, under 250KB) in redesign/assets/photos/ named hero-N_short-description.webp, then add one entry below with alt text in all four languages. Order here = order on the site. Any hero-*.webp not listed below is still shown, with a general alt text, unless its name is in 'hold'. No code changes needed.",
+  "_how_to_add": "HERO PHOTO SLOT. To add a hero photo: put a WebP (about 1000px wide, under 250KB) in redesign/assets/photos/ named hero-N_short-description.webp, then add one entry below with alt text in all four languages. Order here = order on the site. Any hero-*.webp not listed below is still shown, with a general alt text, unless its name is in 'hold'. No code changes needed. Any approved photo already in redesign/assets/photos/ can be listed by its file name (Andrew, 4 Dec 2026, gate 9D: more photos than one). News slides are added by the build from NEWS: each stays for 7 days, as long as the news item.",
   "hold": [
     "hero-1_nairobi-coach-tablet-skyline.webp",
     "hero-2_talent-id-player-stadium.webp",
@@ -23,6 +23,24 @@
         "fr": "Des joueurs s’entraînent avec les protège-tibias connectés INSAIT JOY pendant que le coach consulte l’application",
         "sw": "Wachezaji wanafanya mazoezi wakiwa na vilinda-muundi janja vya INSAIT JOY huku kocha akiangalia programu",
         "pt": "Jogadores treinam com as caneleiras inteligentes INSAIT JOY enquanto o treinador confere o aplicativo"
+      }
+    },
+    {
+      "file": "technology_soccerbee-vest-and-app.webp",
+      "alt": {
+        "en": "Soccerbee GPS vest with the app open on a phone",
+        "fr": "Gilet GPS Soccerbee avec l’application ouverte sur un téléphone",
+        "sw": "Fulana ya GPS ya Soccerbee na programu ikiwa wazi kwenye simu",
+        "pt": "Colete GPS Soccerbee com o aplicativo aberto no celular"
+      }
+    },
+    {
+      "file": "technology_insait-joy-kit.webp",
+      "alt": {
+        "en": "INSAIT JOY kit: smart shin guards, trackers, zipper case and charger",
+        "fr": "Kit INSAIT JOY : protège-tibias connectés, capteurs, étui et chargeur",
+        "sw": "Seti ya INSAIT JOY: vilinda-muundi janja, vifaa vya kufuatilia, mfuko na chaja",
+        "pt": "Kit INSAIT JOY: caneleiras inteligentes, sensores, estojo e carregador"
       }
     }
   ],
