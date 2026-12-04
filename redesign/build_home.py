@@ -407,6 +407,10 @@ PILLARS = [
   ('Live tournament desks, workshops and our podcast, in four languages.', 'Desks de tournoi en direct, ateliers et podcast, en quatre langues.', 'Madawati ya mashindano, warsha na podikasti, kwa lugha nne.', 'Mesas de torneio ao vivo, workshops e podcast, em quatro idiomas.')),
 ]
 pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
+# Course chip on the Innovation card (2 Dec 2026): the course is the first section on innovation/ (#course)
+_chip = f'<span class="pc-chip">{t("Course · January", "Formation · janvier", "Kozi · Januari", "Curso · Janeiro")}</span>'
+pcards = pcards.replace('<a class="pc rv" href="innovation/">', '<a class="pc rv" href="innovation/#course">', 1)
+pcards = pcards.replace('<span class="pc-n">03</span>', '<span class="pc-n">03</span>' + _chip, 1)
 pillars = f'''<section class="sx pillars-sec" id="pillars"><div class="in">
 <div class="shead"><h2>{t('Three ways we work', 'Trois façons de travailler', 'Njia tatu tunazofanya kazi', 'Três formas de trabalhar')}</h2></div>
 <div class="pillars">{pcards}</div></div></section>'''
