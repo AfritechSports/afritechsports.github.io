@@ -1,6 +1,8 @@
 # Shared header + full-screen menu for every page (v4). Run: python3 tools/site_chrome.py
 import re, pathlib
-import os
+import os, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from htmlblocks import elem_end
 R = pathlib.Path(os.environ.get("SITE_OUT", str(pathlib.Path(__file__).resolve().parent.parent)))
 L = ['en', 'fr', 'sw', 'pt']
 def t(*a, tag='span'):
@@ -17,38 +19,97 @@ DESKS = [('https://afritech-advisory.github.io/afritech-matchiq/', 'MatchIQ'),
          (DESK, ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio')),
          ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'))]
 
+# v7 (4 Dec 2026, gate 6D): one menu bar on every page. Home · What we do ▾ · Our desks ▾ · News · About · language ▾ · Talk to us.
+# Phones get the same groups in the Menu panel. Services link straight to their section on the pillar page.
+SERVICES = [
+ ('technology/', ('Sports Technology', 'Technologie sportive', 'Teknolojia ya Michezo', 'Tecnologia Esportiva'),
+  ('Kit set up and working for your squad', 'Du matériel installé et opérationnel', 'Vifaa vimesimikwa na vinafanya kazi', 'Equipamento instalado e funcionando'),
+  [('#insait-joy', ('Smart shin guards', 'Protège-tibias connectés', 'Vilinda-muundi janja', 'Caneleiras inteligentes')),
+   ('#soccerbee', ('GPS vests', 'Gilets GPS', 'Fulana za GPS', 'Coletes GPS')),
+   ('#pilot', ('Kenya Police pilot', 'Pilote avec la Police du Kenya', 'Majaribio na Polisi wa Kenya', 'Piloto com a Polícia do Quênia'))]),
+ ('advisory/', ('Advisory Services', 'Services de conseil', 'Huduma za Ushauri', 'Consultoria'),
+  ('Evidence for every football decision', 'Des preuves pour chaque décision', 'Ushahidi kwa kila uamuzi wa soka', 'Evidências para cada decisão'),
+  [('#analytics', ('Match analysis and MatchIQ', 'Analyse de match et MatchIQ', 'Uchambuzi wa mechi na MatchIQ', 'Análise de jogo e MatchIQ')),
+   ('#scouting', ('Scouting dossiers', 'Dossiers de recrutement', 'Ripoti za uskauti', 'Dossiês de scouting')),
+   ('#cv', ('Football CVs', 'CV football', 'CV za soka', 'Currículos de futebol')),
+   ('#legal', ('Contracts and transfers', 'Contrats et transferts', 'Mikataba na uhamisho', 'Contratos e transferências')),
+   ('#education', ('Workshops and webinars', 'Ateliers et webinaires', 'Warsha na semina za mtandaoni', 'Workshops e webinars'))]),
+ ('innovation/', ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
+  ('What we build and run ourselves', 'Ce que nous construisons et faisons vivre', 'Tunachojenga na kuendesha wenyewe', 'O que criamos e operamos'),
+  [('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Mesas de torneio')),
+   ('#nations', ('Africa’s ten at the U-17 World Cup', 'Les dix d’Afrique au Mondial U-17', 'Kumi wa Afrika Kombe la Dunia U-17', 'As dez da África na Copa Sub-17')),
+   ('#podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'))]),
+]
+DESK_LIST = [
+ (DESK + 'qatar-u17-2026/', ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio'),
+  ('Live: the U-17 World Cup, match by match', 'En direct : le Mondial U-17, match par match', 'Hewani: Kombe la Dunia U-17, mechi kwa mechi', 'Ao vivo: a Copa Sub-17, jogo a jogo')),
+ ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'),
+  ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
+ ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
+  ('Match analysis you can open on a phone', 'Analyse de match à ouvrir sur téléphone', 'Uchambuzi wa mechi unaofunguka kwenye simu', 'Análise de jogo para abrir no celular')),
+]
+LANG_NAMES = [('en', 'English'), ('fr', 'Français'), ('sw', 'Kiswahili'), ('pt', 'Português')]
+W_HOME = ('Home', 'Accueil', 'Nyumbani', 'Início')
+W_WHAT = ('What we do', 'Ce que nous faisons', 'Tunachofanya', 'O que fazemos')
+W_DESKS = ('Our desks', 'Nos desks', 'Madawati yetu', 'Nossas mesas')
+W_NEWS = ('News', 'Actualités', 'Habari', 'Notícias')
+W_ABOUT = ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')
+W_TALK = ('Talk to us', 'Parlons-en', 'Ongea nasi', 'Fale com a gente')
+W_LANG = ('Language', 'Langue', 'Lugha', 'Idioma')
+CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254715551506">+254 715 551 506</a> · '
+           '<a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">LinkedIn ↗</a>')
+
 def header(base, active):
-    li = ''
-    for i, (href, names) in enumerate(ITEMS, 1):
-        on = ' aria-current="page" class="on"' if href == active else ''
-        li += f'<li><a href="{base}{href}"{on}><span class="mn">0{i}</span><span class="ml">{t(*names)}</span></a></li>'
-    li += f'<li><button type="button" data-pick=""><span class="mn">0{len(ITEMS)+1}</span><span class="ml">{t("Contact", "Contact", "Wasiliana", "Contato")}</span></button></li>'
-    dk = ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n if isinstance(n, str) else t(*n)} ↗</a>' for u, n in DESKS)
-    return f'''<header class="top"><div class="top-in"><a class="brand" href="{base or './'}"><img src="{base}assets/img/logo.jpg" alt="Afritech Sports logo" width="44" height="44"><b>Afritech Sports<small>Technology &amp; Innovation Group · Nairobi</small></b></a>
-<a class="live" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t('Live: U-17 Tournament Desk', 'En direct : Desk U-17', 'Moja kwa moja: Dawati la U-17', 'Ao vivo: Mesa Sub-17')}</a>
-<div class="langs" role="group" aria-label="Language"><label for="l-en" title="English">EN</label><label for="l-fr" title="Français">FR</label><label for="l-sw" title="Kiswahili">SW</label><label for="l-pt" title="Português">PT</label></div>
-<button type="button" class="talk-link" data-pick="">{t("Let’s talk", "Parlons-en", "Tuongee", "Vamos conversar")}</button>
-<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><i class="mdot" aria-hidden="true"></i><span class="mb-l">{t('Menu', 'Menu', 'Menyu', 'Menu')}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div>
-<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t('Live', 'En direct', 'Moja kwa moja', 'Ao vivo')}<b>{t('U-17 World Cup · Qatar 2026', 'Coupe du monde U-17 · Qatar 2026', 'Kombe la Dunia U-17 · Qatar 2026', 'Copa Sub-17 · Catar 2026')}</b></a>
-<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk"><div class="lb-run"></div></div>
-<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t('Open the desk', 'Ouvrir le desk', 'Fungua dawati', 'Abrir a mesa')} →</a></div></div></header>
-<nav class="menu" id="menu" aria-label="Main" aria-hidden="true"><div class="menu-in"><ol class="mlist">{li}</ol>
-<aside class="maside"><p class="mk">{t('Our live desks', 'Nos desks en ligne', 'Madawati yetu hewani', 'Nossas mesas no ar')}</p><div class="mdesks">{dk}</div>
-<p class="mk">{t('Language', 'Langue', 'Lugha', 'Idioma')}</p><div class="mlangs"><label for="l-en">English</label><label for="l-fr">Français</label><label for="l-sw">Kiswahili</label><label for="l-pt">Português</label></div>
-<p class="mk">{t('Talk to us', 'Contact', 'Wasiliana nasi', 'Fale com a gente')}</p><a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a><a href="tel:+254715551506">+254 715 551 506</a>
-<p class="mk">{t('Follow', 'Suivre', 'Fuatilia', 'Siga')}</p><a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">LinkedIn ↗</a></aside></div></nav>
-<div class="mbar"><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t("Let’s talk", "Parlons-en", "Tuongee", "Vamos conversar")}</button><a href="{base}advisory/#first-move">{t('Free match read', 'Analyse gratuite', 'Uchambuzi bure', 'Análise grátis')}</a></div>'''
+    def cur(href):
+        return ' aria-current="page" class="on"' if href == active else ''
+    home = base or './'
+    cols = ''
+    for href, name, line, items in SERVICES:
+        sub = ''.join(f'<li><a href="{base}{href}{h}">{t(*n)}</a></li>' for h, n in items)
+        cols += f'<div class="dd7-col"><a class="dd7-h" href="{base}{href}"{cur(href)}>{t(*name)}<small>{t(*line)}</small></a><ul>{sub}</ul></div>'
+    desks = ''.join(f'<a class="dd7-desk" href="{u}" target="_blank" rel="noopener"><b>{t(*n)} <span aria-hidden="true">↗</span></b><small>{t(*d)}</small></a>' for u, n, d in DESK_LIST)
+    what_on = ' data-on' if active in ('technology/', 'advisory/', 'innovation/') else ''
+    nav = (f'<nav class="nav7" aria-label="Main"><a class="n7" href="{home}"{cur("")}>{t(*W_HOME)}</a>'
+           f'<details class="dd7"{what_on}><summary class="n7">{t(*W_WHAT)}<i aria-hidden="true"></i></summary><div class="dd7-panel dd7-what">{cols}</div></details>'
+           f'<details class="dd7"><summary class="n7">{t(*W_DESKS)}<i aria-hidden="true"></i></summary><div class="dd7-panel dd7-desks">{desks}</div></details>'
+           f'<a class="n7" href="{base}news/"{cur("news/")}>{t(*W_NEWS)}</a><a class="n7" href="{base}about/"{cur("about/")}>{t(*W_ABOUT)}</a></nav>')
+    lang = ('<details class="lang7"><summary aria-label="Language">' + ''.join(f'<span class="t t-{k}" lang="{k}">{k.upper()}</span>' for k, _ in LANG_NAMES)
+            + '<i aria-hidden="true"></i></summary><div class="lang7-panel">' + ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_NAMES) + '</div></details>')
+    mcols = ''
+    for href, name, line, items in SERVICES:
+        mcols += f'<li><a class="m7-h" href="{base}{href}"{cur(href)}>{t(*name)}</a><ul>' + ''.join(f'<li><a href="{base}{href}{h}">{t(*n)}</a></li>' for h, n in items) + '</ul></li>'
+    mdesks = ''.join(f'<li><a class="m7-h" href="{u}" target="_blank" rel="noopener">{t(*n)} ↗</a><small>{t(*d)}</small></li>' for u, n, d in DESK_LIST)
+    mlangs = ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_NAMES)
+    menu = (f'<nav class="menu menu7" id="menu" aria-label="Menu" aria-hidden="true"><div class="menu-in">'
+            f'<a class="m7-top" href="{home}"{cur("")}>{t(*W_HOME)}</a>'
+            f'<details class="m7" open><summary>{t(*W_WHAT)}</summary><ul class="m7-list">{mcols}</ul></details>'
+            f'<details class="m7"><summary>{t(*W_DESKS)}</summary><ul class="m7-list">{mdesks}</ul></details>'
+            f'<a class="m7-top" href="{base}news/"{cur("news/")}>{t(*W_NEWS)}</a>'
+            f'<a class="m7-top" href="{base}about/"{cur("about/")}>{t(*W_ABOUT)}</a>'
+            f'<p class="mk">{t(*W_LANG)}</p><div class="mlangs">{mlangs}</div>'
+            f'<button type="button" class="btn go1 m7-talk" data-pick="">{t(*W_TALK)}</button>'
+            f'<p class="m7-contact">{CONTACT}</p></div></nav>')
+    top = (f'<header class="top top7"><div class="top-in"><a class="brand" href="{home}" aria-label="Afritech Sports home"><img src="{base}assets/img/logo.jpg" alt="Afritech Sports logo" width="44" height="44"><b>Afritech Sports<small>Technology &amp; Innovation Group · Nairobi</small></b></a>\n'
+           f'{nav}{lang}<button type="button" class="talk7" data-pick="">{t(*W_TALK)}</button>\n'
+           f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-l">{t("Menu", "Menu", "Menyu", "Menu")}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div>\n'
+           f'<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t("Live", "En direct", "Moja kwa moja", "Ao vivo")}<b>{t("U-17 World Cup · Qatar 2026", "Coupe du monde U-17 · Qatar 2026", "Kombe la Dunia U-17 · Qatar 2026", "Copa Sub-17 · Catar 2026")}</b></a>\n'
+           f'<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk" tabindex="0"><div class="lb-run"></div></div>\n'
+           f'<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t("Open the desk", "Ouvrir le desk", "Fungua dawati", "Abrir a mesa")} →</a></div></div></header>\n')
+    mbar = (f'<div class="mbar"><a href="{home}" class="mb-home">{t(*W_HOME)}</a><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t(*W_TALK)}</button></div>')
+    return top + menu + '\n' + mbar
 
 PAGES = {'index.html': ('', ''), 'technology/index.html': ('../', 'technology/'), 'advisory/index.html': ('../', 'advisory/'),
-         'innovation/index.html': ('../', 'innovation/'), 'privacy/index.html': ('../', ''), 'about/index.html': ('../', 'about/')}
+         'innovation/index.html': ('../', 'innovation/'), 'privacy/index.html': ('../', ''), 'about/index.html': ('../', 'about/'), 'news/index.html': ('../', 'news/')}
 if __name__ == '__main__':
     for f, (base, act) in PAGES.items():
         p = R / f
         if not p.exists(): continue
         s = p.read_text(encoding='utf-8')
-        a = s.index('<header class="top">')
-        b = s.index('</nav>', a) + 6
-        if s[b:].lstrip().startswith('<div class="mbar">'):
-            b = s.index('</div>', s.index('<div class="mbar">', b)) + 6
+        a = s.index('<header class="top')
+        b = elem_end(s, a)
+        for tag in ('<nav class="menu', '<div class="mbar">'):
+            k = len(s[b:]) - len(s[b:].lstrip())
+            if s[b + k:].startswith(tag):
+                b = elem_end(s, b + k)
         s = s[:a] + header(base, act) + s[b:]
         p.write_text(s, encoding='utf-8'); print('header ->', f)

@@ -104,23 +104,53 @@ function fmt(d,l){try{return new Date(d+'T12:00:00Z').toLocaleDateString(l==='sw
 function paint(){var l=L();
 document.querySelectorAll('[data-desk-ticker] .lb-run').forEach(function(run){run.textContent='';var list=items.slice(0,6);if(!list.length)return;
 for(var k=0;k<2;k++)list.forEach(function(n){var a=document.createElement('a');a.href=n.href;a.target='_blank';a.rel='noopener';var s=document.createElement('small');s.textContent=fmt(n.date,l);a.appendChild(s);a.appendChild(document.createTextNode(n.h[l]||n.h.en));run.appendChild(a)});
-run.style.animationDuration=Math.max(40,list.length*12)+'s'});
+run.style.setProperty('--lb-dur',Math.max(90,list.length*22)+'s')});
 document.querySelectorAll('[data-desk-cards]').forEach(function(box){box.textContent='';items.slice(0,3).forEach(function(n,i){var a=document.createElement('a');a.className='dl-card';a.href=n.href;a.target='_blank';a.rel='noopener';
 var s=document.createElement('small');s.textContent=(i===0?({en:'Latest',fr:'Dernier',sw:'Mpya kabisa',pt:'Mais recente'}[l])+' · ':'')+fmt(n.date,l);var b=document.createElement('b');b.textContent=n.h[l]||n.h.en;var p=document.createElement('span');p.textContent=n.p[l]||n.p.en;var e=document.createElement('em');e.textContent={en:'Read the match report →',fr:'Lire le rapport →',sw:'Soma ripoti ya mechi →',pt:'Ler o relatório →'}[l];
 a.appendChild(s);a.appendChild(b);a.appendChild(p);a.appendChild(e);box.appendChild(a)})});
 document.querySelectorAll('[data-days-to]').forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute('data-days-to')+'T20:00:00+03:00')-Date.now())/864e5);el.textContent=d>0?d:0})}
 paint();document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(paint,0)})})})();
 
-/* v6 hero: slow photo crossfade (7s), pause control, reduced motion respected; alt text follows the chosen language */
+/* v7 hero (4 Dec 2026): photos and news slides cross-fade every 7 s; a news slide leaves after its date + 7 days.
+   Stops while the pointer or keyboard focus is on it, and for prefers-reduced-motion. Alt text follows the chosen language. */
 (function(){try{var d=document,hx=d.querySelector('[data-hs]');
 function lang(){var c=d.querySelector('input[name="lang"]:checked')||d.querySelector('input[id^="l-"]:checked');return c?c.id.replace('l-',''):'en'}
 function alts(){var l=lang();d.querySelectorAll('img[data-alt-en]').forEach(function(i){var a=i.getAttribute('data-alt-'+l)||i.getAttribute('data-alt-en');if(a)i.alt=a})}
 alts();d.addEventListener('change',function(e){if(e.target&&/^l-/.test(e.target.id||''))alts()});
-if(!hx)return;var im=hx.querySelectorAll('.hx-media img');if(im.length<2)return;
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,i=0,paused=reduce,pp=hx.querySelector('[data-hs-pp]');
-function show(n){var x=im[n];if(x.dataset.src&&!x.src){x.src=x.dataset.src}im[i].classList.remove('on');x.classList.add('on');i=n}
-if(pp){if(reduce){pp.setAttribute('aria-pressed','true')}pp.addEventListener('click',function(){paused=!paused;pp.setAttribute('aria-pressed',paused?'true':'false')})}
-setInterval(function(){if(!paused&&!d.hidden)show((i+1)%im.length)},7000)}catch(e){}})();
+if(!hx)return;var media=hx.querySelector('.hx-media');if(!media)return;
+var today=new Date().toISOString().slice(0,10);
+[].slice.call(media.querySelectorAll('.hs[data-until]')).forEach(function(x){if(x.getAttribute('data-until')<=today)x.parentNode.removeChild(x)});
+var im=[].slice.call(media.querySelectorAll('.hs')),dots=media.querySelector('.hs-dots');
+if(dots){dots.innerHTML='';im.forEach(function(){dots.appendChild(d.createElement('i'))})}
+var dl=dots?dots.querySelectorAll('i'):[];
+function load(x){var g=x.querySelector('img')||x;if(g.dataset&&g.dataset.src&&!g.getAttribute('src')){g.src=g.dataset.src}}
+var i=0;im.forEach(function(x,k){x.classList.toggle('on',k===0)});if(im[0])load(im[0]);if(dl[0])dl[0].classList.add('on');
+var pp=hx.querySelector('[data-hs-pp]');if(im.length<2){if(pp)pp.hidden=true;if(dots)dots.hidden=true;return}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,paused=reduce,hover=false;
+function show(n){load(im[n]);im[i].classList.remove('on');im[n].classList.add('on');if(dl[i])dl[i].classList.remove('on');if(dl[n])dl[n].classList.add('on');i=n;load(im[(n+1)%im.length])}
+if(pp){if(reduce)pp.setAttribute('aria-pressed','true');pp.addEventListener('click',function(){paused=!paused;pp.setAttribute('aria-pressed',paused?'true':'false')})}
+media.addEventListener('mouseenter',function(){hover=true});media.addEventListener('mouseleave',function(){hover=false});
+media.addEventListener('focusin',function(){hover=true});media.addEventListener('focusout',function(){hover=false});
+load(im[1]);setInterval(function(){if(!paused&&!hover&&!d.hidden)show((i+1)%im.length)},7000)}catch(e){}})();
+
+/* v7 menu bar: one dropdown open at a time, close on outside tap or Escape; language picker closes once a language is chosen */
+(function(){var d=document;var dds=[].slice.call(d.querySelectorAll('.dd7,.lang7'));if(!dds.length)return;
+dds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open)dds.forEach(function(o){if(o!==x)o.open=false})})});
+d.addEventListener('click',function(e){dds.forEach(function(o){if(o.open&&!o.contains(e.target))o.open=false})});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(o){if(o.open){o.open=false;var s=o.querySelector('summary');if(s)s.focus()}})});
+d.querySelectorAll('.lang7 label').forEach(function(l){l.addEventListener('click',function(){setTimeout(function(){dds.forEach(function(o){if(o.classList.contains('lang7'))o.open=false})},0)})});
+d.querySelectorAll('.dd7-panel a').forEach(function(a){a.addEventListener('click',function(){dds.forEach(function(o){o.open=false})})})})();
+
+/* v7: a link to a section that sits inside a folded block opens the fold first (menu links, old links like advisory/#cv) */
+(function(){var d=document;function go(){var h=location.hash.slice(1);if(!h)return;var t=d.getElementById(decodeURIComponent(h));if(!t)return;
+var p=t,opened=false;while(p&&p!==d.body){if(p.tagName==='DETAILS'&&!p.open){p.open=true;opened=true}p=p.parentNode}
+if(opened)setTimeout(function(){t.scrollIntoView({block:'start'})},30)}
+go();window.addEventListener('hashchange',go);
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;var u=new URL(a.href,location.href);if(u.pathname===location.pathname&&u.hash){setTimeout(go,0)}})})();
+
+/* v7 live bar: slower, and a finger on it holds it still while you read */
+(function(){var d=document;d.querySelectorAll('.lb-tick').forEach(function(t){var r;t.addEventListener('touchstart',function(){clearTimeout(r);t.classList.add('hold')},{passive:true});
+t.addEventListener('touchend',function(){r=setTimeout(function(){t.classList.remove('hold')},4000)},{passive:true})})})();
 
 // Beyond the Scoreboard motion: plays once in view, then Replay
 (function(){var b=document.querySelectorAll('.sb');if(!b.length)return;

@@ -9,18 +9,26 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Why believe us: a Nairobi-based team doing live work you can open today (the U-17 World Cup Tournament Desk, the CV Desk and MatchIQ).
 - One action: Talk to us on WhatsApp.
 
-## Brand rules (set 29 Nov 2026; the rule book is the "BRAND SYSTEM v6" block at the end of redesign/site.css)
+## Brand rules (settled by Andrew on 3 Dec 2026, applied to this site 4 Dec 2026; no further palette changes. The rule book is the "BRAND SYSTEM v7" and "v7" blocks in redesign/site.css)
 ### Colour
-- One main colour and one accent, both from the logo: Afritech navy #1B2C55 (main) and Afritech green #16843D (accent).
-- NEVER plain white or plain black backgrounds, anywhere, in any Afritech work. Light areas are soft tints: #EEF1F7 (page), #E4EAF3 (cards), #EAF4EE (green band). Dark areas use deep navy #0E1B3F (footer #0A1638), never black.
-- Green as text on light tints is #106A30; green as text on deep navy is #7FD39B. Button text on green is white.
-- All text passes WCAG AA (4.5:1 body, 3:1 large). No blue, cyan, lime, orange or red accents.
-- The shared top bar (Home, pillars, "Our desks", green "Talk to us", live bar) uses the same two colours on all four sites: this site, the Tournament Desk, the CV Desk and MatchIQ.
+- One main colour, Afritech logo navy #041448, and one accent, Afritech blue #006CD2. The Afritech logo on every page. No orange, teal, gold or green accents.
+- NEVER plain white or plain black backgrounds, anywhere, in any Afritech work. Light areas are tints: #EEF1F7 (page), #E4EAF3 (cards), #E6F0FA (blue band). Dark areas use logo navy #041448 (footer too), with surfaces on navy as white at 6 to 10 % opacity.
+- Blue text on light tints is #0059AD (6.1:1); blue text on navy is #7DB8F2 (8.4:1); never #006CD2 as text on navy (3.4:1). Button text on blue is white.
+- All text passes WCAG AA (4.5:1 body, 3:1 large). Kept for meaning only: chart series colours, the red error and loss state, and colours inside screenshots of our own work.
+- The shared top bar uses the same two colours on all four sites: this site, the Tournament Desk, the CV Desk and MatchIQ.
 
 ### Type
-- Two families only: Anton (titles, uppercase) and Montserrat (everything else).
-- Scale, phone first: display clamp(40px, 8vw, 84px); h2 clamp(30px, 4.8vw, 56px); h3 19-23px bold; lead 18-21px; body 17px on phones and 18px from 900px, line height 1.65; labels 13px bold caps; buttons 15px bold.
+- Montserrat only (self-hosted woff2 in redesign/assets/fonts, SIL OFL 1.1). Never Inter, Anton or any other family.
+- Titles in Montserrat 800, sentence case. Scale, phone first: h1 clamp(34px, 5.6vw, 64px); h2 clamp(26px, 3.6vw, 42px); h3 19-23px bold; lead 18-21px; body 17px on phones and 18px from 900px, line height 1.65; labels 13px bold caps; buttons 15px bold.
 - Body text is never under 16px on a phone.
+
+### Navigation (4 Dec 2026, gate 6D)
+- One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Tournament Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home and Talk to us.
+- A link to a section inside a folded block opens the fold (site_extra.js), so old links such as advisory/#cv keep working.
+
+### Pillar pages (4 Dec 2026, gate 7D)
+- Six blocks, in this order (redesign/declutter.py): hero; What we do (one line per service, opened for the detail); Proof (3 to 6 pieces, more folded under "More of our work"); four steps; "Who are you?" shortcut; one "Talk to us".
+- News items, scores and podcast episodes live on the News page (/news/, built by build_news() in build.py): the latest five in full, older items folded by month. Nothing is deleted, only moved or folded.
 
 ### Layout and buttons
 - Buttons in one list are the same size and share one edge. On phones they stack full width; from 900px they sit on an equal-width grid.
@@ -32,12 +40,14 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - No AI-generated or fake-looking faces. No scene that puts a real league, club or federation's name on something that did not happen.
 - No identifiable under-18 players unless Andrew confirms consent; prefer wide shots, action from a distance, equipment, coaches, adults and training scenes.
 - WebP, about 1000px wide, under 250KB each (GitHub storage is limited). Alt text in all four languages (data-alt-en/fr/sw/pt; the page script swaps it with the language).
-- Hero photo slot: redesign/hero_photos.json. Add a hero-N_*.webp to redesign/assets/photos/ and, ideally, one entry with four-language alt text. No code changes. "hold" lists photos kept off the site.
+- Hero photo slot: redesign/hero_photos.json. Add a hero-N_*.webp (or list any approved photo already in redesign/assets/photos/) with four-language alt text. No code changes. "hold" lists photos kept off the site.
+- The home hero rotates several approved photos plus one slide for each news item from the last 7 days (gate 9D): a news slide, such as a new CV or a match report, stays only as long as its news item, then drops out on its own.
 - Parked (29 Nov 2026, look AI-generated): hero-1, hero-2, hero-3, advisory_analysts-pitchside-review, tournament-desk_match-filming_KWPL, technology_soccerbee-club-player. Removed: technology_soccerbee-youth-academy-player. hero-4 held until ownership is confirmed. They stay in Andrew's Drive folder "Afritech Sports site photos".
 - No stock photo is licensed or bought without Andrew's yes in the chat.
 
-### Animation
-- Subtle only: soft fade-and-rise on scroll (once), stat numbers count up once, hero crossfade every 7 seconds with a pause button, the live bar keeps scrolling.
+### Animation (calm, 4 Dec 2026, gate 9D)
+- Subtle only: soft fade-and-rise on scroll (once), stat numbers count up once, hero crossfade every 7 seconds with a pause button, which also stops while the pointer or focus is on it.
+- The live bar scrolls slowly (about 22 seconds per item) and stops while someone reads it (hover, keyboard focus, or a finger on it).
 - Nothing flashes, bounces, pulses or loops for attention. Respect prefers-reduced-motion (no crossfade, no ticker scroll; the live bar can be swiped instead).
 - Keep pages fast on a phone over mobile data.
 
@@ -46,5 +56,5 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Four languages on every new or changed text: English, Français, Kiswahili, Português (BR).
 - Keep: the "Who are you?" picker and its WhatsApp messages, the private Google Sheet tracking, GoatCounter, the Privacy page, robots.txt, sitemap.xml and google8651b71c765154ef.html.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
-- Every page keeps the Home button and the menu.
+- Every page keeps the Home link, the menu bar and the phone bottom bar with Home.
 - Whatever Afritech is running live (now the U-17 Tournament Desk, until 14 Dec 2026) stands out at the top of every page through the header live bar.

@@ -25,7 +25,7 @@ def write(path, s, mode="w"):
 
 # ---------------------------------------------------------------- CSS
 CSS = FONTS + """
-:root{--navy:#1A365D;--navy2:#0F2442;--teal:#0D9488;--teal2:#14B8A6;--cta:#E8701A;--wa:#1F8F4E;--ink:#1A365D;--text:#24324a;--muted:#55627a;--bg:#F4F7FA;--card:#fff;--line:#D6DEE8;--tint:#E7F5F3}
+:root{--navy:#041448;--navy2:#041448;--teal:#006CD2;--teal2:#006CD2;--cta:#006CD2;--wa:#006CD2;--ink:#041448;--text:#24324a;--muted:#55627a;--bg:#EEF1F7;--card:#fff;--line:#D6DEE8;--tint:#E6F0FA}
 @media (prefers-color-scheme:dark){:root{--ink:#E6EEF7;--text:#D5DEEA;--muted:#A3B1C4;--bg:#0E1726;--card:#16223A;--line:#2A3A55;--tint:#123A3A}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 "Source Sans 3",-apple-system,sans-serif}
@@ -88,7 +88,7 @@ a.card:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
 .card ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
 .go{color:var(--cta);font-weight:700;margin-top:4px;text-decoration:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.news{display:grid;gap:12px}.nsc{display:grid;gap:6px;margin:10px 0 2px}.nsr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;font-size:16px;color:#1B2C55}.nsr span:first-child{text-align:right}.nsr b{background:#1B2C55;color:#EEF1F7;border-radius:8px;padding:3px 10px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.nsr .af{color:#106A30;font-weight:700}
+.news{display:grid;gap:12px}.nsc{display:grid;gap:6px;margin:10px 0 2px}.nsr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;font-size:16px;color:#041448}.nsr span:first-child{text-align:right}.nsr b{background:#041448;color:#EEF1F7;border-radius:8px;padding:3px 10px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}.nsr .af{color:#0059AD;font-weight:700}
 .ni{display:block;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--cta);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text)}
 .ni .m{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
 .ni b{display:block;color:var(--ink);font-size:18px}
@@ -393,6 +393,75 @@ def build_privacy():
     b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
     write("privacy/index.html", page("privacy/", PRIV["title"], "How Afritech Sports handles visitor details.", b, "../"))
 
+# ---------------------------------------------------------------- News (gate 7D, 4 Dec 2026): one page for every news item, score and podcast episode.
+# The latest five show in full; older items fold away by month. Nothing is dropped: NEWS keeps every item.
+MONTHS = {"en": "January February March April May June July August September October November December",
+          "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+          "sw": "Januari Februari Machi Aprili Mei Juni Julai Agosti Septemba Oktoba Novemba Desemba",
+          "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro"}
+MONTHS = {k: v.split() for k, v in MONTHS.items()}
+NEWS_UI = {
+ "title": "News | Afritech Sports",
+ "desc": "Every Afritech Sports news item in one place: U-17 World Cup match reports and scores, podcast episodes and new work, in English, French, Kiswahili and Portuguese.",
+ "eyebrow": {"en": "News", "fr": "Actualités", "sw": "Habari", "pt": "Notícias"},
+ "h1": {"en": "News from Afritech Sports", "fr": "Les actualités d’Afritech Sports", "sw": "Habari za Afritech Sports", "pt": "Notícias da Afritech Sports"},
+ "lead": {"en": "Match reports, scores, podcast episodes and new work, newest first. Each item links to the full story.",
+          "fr": "Comptes rendus, scores, épisodes du podcast et nouveaux travaux, du plus récent au plus ancien. Chaque article mène au récit complet.",
+          "sw": "Ripoti za mechi, matokeo, vipindi vya podikasti na kazi mpya, za karibuni kwanza. Kila habari inakupeleka kwenye taarifa kamili.",
+          "pt": "Relatórios de jogo, placares, episódios do podcast e novos trabalhos, do mais recente ao mais antigo. Cada item leva à matéria completa."},
+ "latest": {"en": "Latest", "fr": "Les plus récentes", "sw": "Mpya kabisa", "pt": "Mais recentes"},
+ "older": {"en": "Earlier news", "fr": "Actualités précédentes", "sw": "Habari za awali", "pt": "Notícias anteriores"},
+ "items": {"en": "items", "fr": "articles", "sw": "habari", "pt": "itens"},
+ "eps": {"en": "Podcast episodes", "fr": "Épisodes du podcast", "sw": "Vipindi vya podikasti", "pt": "Episódios do podcast"},
+ "eps_p": {"en": "Deep Dive Into Soccer, newest first. Each episode opens on Spotify in your language where we have one.",
+           "fr": "Deep Dive Into Soccer, du plus récent au plus ancien. Chaque épisode s’ouvre sur Spotify, dans votre langue quand il existe.",
+           "sw": "Deep Dive Into Soccer, vipya kwanza. Kila kipindi kinafunguka Spotify kwa lugha yako pale kilipo.",
+           "pt": "Deep Dive Into Soccer, do mais recente ao mais antigo. Cada episódio abre no Spotify, no seu idioma quando houver."},
+ "read": {"en": "Read more →", "fr": "Lire la suite →", "sw": "Soma zaidi →", "pt": "Leia mais →"},
+}
+def _ndate(d, l):
+    import datetime
+    d = datetime.date.fromisoformat(d)
+    return f"{d.day} {MONTHS[l][d.month - 1]} {d.year}"
+def _scores(it):
+    key = it["h"]["en"].split(":")[0]
+    rows = NEWS_SCORES.get(key)
+    if not rows:
+        return ""
+    out = ""
+    for l, _ in LANGS:
+        r = "".join(f'<div class="nsr"><span{" class=af" if x["af"] == "h" else ""}>{E(x["h"].get(l, x["h"]["en"]))}</span><b data-to="{x["hs"]}-{x["as"]}">{x["hs"]}-{x["as"]}</b><span{" class=af" if x["af"] == "a" else ""}>{E(x["a"].get(l, x["a"]["en"]))}</span></div>' for x in rows)
+        out += f'<div class="nsc t t-{l}" lang="{l}">{r}</div>'
+    return out
+def news_item(it):
+    h = it.get("href")
+    body = "".join(f'<span class="t t-{l}" lang="{l}"><span class="m">{_ndate(it["date"], l)}</span><b>{E(it["h"][l])}</b><span class="np">{E(it["p"][l])}</span></span>' for l, _ in LANGS) + _scores(it)
+    if not h:
+        return f'<div class="ni">{body}</div>'
+    if isinstance(h, dict):
+        links = "".join(f'<a class="ngo t t-{l}" lang="{l}" href="{E(h.get(l, h["en"]))}" target="_blank" rel="noopener">{NEWS_UI["read"][l]}</a>' for l, _ in LANGS)
+    else:
+        ext = h.startswith("http")
+        links = f'<a class="ngo" href="{E(h if ext else "../" + h)}"{" target=_blank rel=noopener" if ext else ""}>{tri(NEWS_UI["read"])}</a>'
+    return f'<article class="ni" data-pillar="{it.get("pillar", "")}">{body}{links}</article>'
+def build_news():
+    items = sorted(NEWS, key=lambda x: x["date"], reverse=True)
+    latest, older = items[:5], items[5:]
+    months = {}
+    for it in older:
+        months.setdefault(it["date"][:7], []).append(it)
+    fold = ""
+    for ym, its in months.items():
+        y, m = int(ym[:4]), int(ym[5:])
+        lab = "".join(f'<span class="t t-{l}" lang="{l}">{MONTHS[l][m - 1].capitalize()} {y} · {len(its)} {NEWS_UI["items"][l]}</span>' for l, _ in LANGS)
+        fold += f'<details class="nmonth"><summary>{lab}</summary><div class="news">{"".join(news_item(x) for x in its)}</div></details>'
+    b = [hero(NEWS_UI["eyebrow"], NEWS_UI["h1"], NEWS_UI["lead"]), '<div class="wrap">',
+         f'<section class="newsp" id="latest"><h2>{tri(NEWS_UI["latest"])}</h2><div class="news">{"".join(news_item(x) for x in latest)}</div></section>',
+         (f'<section class="newsp" id="earlier"><h2>{tri(NEWS_UI["older"])}</h2>{fold}</section>' if fold else ''),
+         f'<section class="newsp" id="podcast-episodes"><h2>{tri(NEWS_UI["eps"])}</h2><p>{tri(NEWS_UI["eps_p"])}</p>{episodes()}</section>',
+         band() + f'<a class="back" href="../">{tri(UI["home"])}</a></div>']
+    write("news/index.html", page("news/", NEWS_UI["title"], NEWS_UI["desc"], "".join(b), "../", "news"))
+
 REDIRECTS = {"clubs/": "advisory/", "talent/": "advisory/#cv", "agents/": "advisory/#scouting", "federations/": "advisory/#analytics"}
 def build_redirects():
     for old, new in REDIRECTS.items():
@@ -407,9 +476,9 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "privacy/"]) + "</urlset>\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
     write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: andrewrukidi@gmail.com\n")
     write(".nojekyll", "")
     # Google Search Console ownership file (Andrew, 27 Nov 2026): must stay, or the property loses verification
