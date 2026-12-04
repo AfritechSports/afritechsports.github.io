@@ -349,7 +349,11 @@ def build_adv():
                 cards.append(f'<div class="evc"><div class="m">{tri(ev["date"])} · {tri(ev["kind"])}</div><span class="s {ev["status"]}">{tri(st)}</span><h3>{tri(ev["h"])}</h3><div class="m" style="text-transform:none;letter-spacing:0">{ev["with"]}</div><p style="margin:8px 0">{tri(ev["p"])}</p>{act}</div>')
             extra = f'<div class="ev">{"".join(cards)}</div><p class="note">{tri(CONF)}</p>'
         inner = f'<span class="tag">{tri(s["tag"])}</span><h3 style="font-size:28px;margin-top:6px">{tri(s["h"])}</h3><p style="margin:6px 0 0">{tri(s["p"])}</p>{extra}<div class="acts">{link}{pickbtn("wa sm", UI["msg"], "", s["topic"])}</div>'
-        if s.get("img"):
+        if s.get("video"):
+            v, poster, alt = s["video"]
+            cred = f'<p class="film-credit">{tri(s["credit"])}</p>' if s.get("credit") else ""
+            b.append(f'<section class="sec media" id="{s["id"]}"><div><video controls playsinline preload="none" poster="../assets/media/{poster}" aria-label="{E(alt)}" style="width:100%;border-radius:12px;display:block"><source src="../assets/media/{v}" type="video/mp4"></video>{cred}</div><div>{inner}</div></section>')
+        elif s.get("img"):
             b.append(f'<section class="sec media" id="{s["id"]}"><img src="../assets/img/{s["img"][0]}" alt="{E(s["img"][1])}" loading="lazy"><div>{inner}</div></section>')
         else:
             b.append(f'<section class="sec" id="{s["id"]}">{inner}</section>')

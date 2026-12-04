@@ -384,6 +384,7 @@ except Exception:
 def _news_img(it):
     h = it.get('href')
     h = h.get('en', '') if isinstance(h, dict) else (h or '')
+    if '#u19' in h: return 'assets/media/matchiq-u19-comeback-en-square.webp'
     if 'spotify.com' in h: return 'assets/img/podcast.jpg'
     if 'cv-desk' in h: return 'assets/work/cv-desktop.webp'
     if 'matchiq' in h: return 'assets/work/miq-desktop.webp'
