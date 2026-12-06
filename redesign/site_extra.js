@@ -169,3 +169,8 @@ bs.forEach(function(b){var v=b.getAttribute('data-to').split('-');b.textContent=
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);run(e.target)}})},{threshold:.4});
 function arm(){document.querySelectorAll('.nsc:not([data-mo])').forEach(function(g){g.setAttribute('data-mo','1');io.observe(g)})}
 arm();setTimeout(arm,500)}catch(e){}})();
+/* Sports Technology card: this week's photo (changes every Monday, Doha time), even if the site was not rebuilt (Andrew, 6 Dec 2026) */
+(function(){try{var i=document.querySelector('img[data-rot]');if(!i)return;var r=JSON.parse(i.getAttribute('data-rot'));
+var now=new Date(Date.now()+3*36e5),s=new Date(r.start+'T00:00:00Z'),w=Math.floor((now-s)/6048e5),n=r.photos.length,p=r.photos[((w%n)+n)%n];
+var pre=(i.getAttribute('src')||'').split('assets/')[0];if(i.getAttribute('src')!==pre+p[0]){i.src=pre+p[0];['en','fr','sw','pt'].forEach(function(k,j){i.setAttribute('data-alt-'+k,p[j+1])});
+var l=(document.documentElement.lang||'en').slice(0,2);i.alt=i.getAttribute('data-alt-'+l)||p[1];i.classList.remove('tall')}}catch(e){}})();

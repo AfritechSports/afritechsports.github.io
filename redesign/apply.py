@@ -1,6 +1,6 @@
 # Applies the Nov 2026 visual redesign on top of build.py's output (out/).
 # Run automatically at the end of build.py. Order matters: assets, technology galleries, header/menu, homepage, About page.
-import os, shutil, re, runpy, pathlib
+import os, shutil, re, runpy, pathlib, json
 HERE = pathlib.Path(__file__).resolve().parent
 
 def apply(out):
@@ -27,12 +27,13 @@ def apply(out):
         "technology_soccerbee-pro2-kit.webp": ("Kit Soccerbee Bee Pro : traceur GPS, gilet et application de relecture", "Seti ya Soccerbee Bee Pro: kifaa cha GPS, fulana na programu ya marudio", "Kit Soccerbee Bee Pro: rastreador GPS, colete e app de replay"),
     }
     def a4(src, en):
-        o = ALT4.get(src.rsplit("/", 1)[-1])
+        _tp = json.loads((HERE / "tech_photos.json").read_text(encoding="utf-8"))["alts"]
+        o = ALT4.get(src.rsplit("/", 1)[-1]) or (tuple(_tp[src.rsplit("/", 1)[-1]][1:]) if src.rsplit("/", 1)[-1] in _tp else None)
         return f' data-alt-en="{en}"' + (''.join(f' data-alt-{k}="{v}"' for k, v in zip(("fr", "sw", "pt"), o)) if o else '')
     def gal(imgs):
         return '<div class="gal prodgal" data-gal>' + ''.join(f'<img class="g{" on" if n==0 else ""}" src="../{a}" alt="{b}"{a4(a, b)} loading="lazy">' for n, (a, b) in enumerate(imgs)) + '<div class="gdots">' + ''.join(f'<i{" class=on" if n==0 else ""}></i>' for n in range(len(imgs))) + '</div></div>'
     p = out / "technology/index.html"; s = p.read_text(encoding="utf-8")
-    s = re.sub(r'<img src="\.\./assets/img/insait\.jpg"[^>]*>', gal([("assets/work/g-insait-pitch.webp", "INSAIT JOY smart shin guards and the app, with young players training"), ("assets/photos/technology_insait-joy-kit.webp", "INSAIT JOY kit: smart shin guards, trackers, zipper case and charger"), ("assets/work/g-insait-report.webp", "INSAIT JOY session report on a phone")]), s, count=1)
+    s = re.sub(r'<img src="\.\./assets/img/insait\.jpg"[^>]*>', gal([("assets/work/g-insait-pitch.webp", "INSAIT JOY smart shin guards and the app, with young players training"), ("assets/photos/technology_insait-joy-kit.webp", "INSAIT JOY kit: smart shin guards, trackers, zipper case and charger"), ("assets/photos/technology_insait-joy-guard-and-app.webp", "INSAIT JOY smart shin guard next to the session report on a phone"), ("assets/photos/technology_insait-joy-kit-on-grass.webp", "INSAIT JOY case, shin guards and trackers on an artificial pitch"), ("assets/photos/technology_insait-joy-fitting-and-balance.webp", "A player fits an INSAIT JOY shin guard while the app shows the balance score"), ("assets/photos/technology_insait-joy-training.webp", "Training in INSAIT JOY smart shin guards: every touch and kick recorded"), ("assets/photos/technology_insait-joy-case-and-guards.webp", "INSAIT JOY zipper case with a pair of smart shin guards"), ("assets/photos/technology_insait-joy-app-on-grass.webp", "INSAIT JOY app on a phone: sprints, top speed and distance"), ("assets/work/g-insait-report.webp", "INSAIT JOY session report on a phone")]), s, count=1)
     s = re.sub(r'<img src="\.\./assets/img/soccerbee\.jpg"[^>]*>', gal([("assets/photos/technology_soccerbee-vest-and-app.webp", "Soccerbee GPS vest with the app open on a phone"), ("assets/work/g-soccerbee-set.webp", "Soccerbee GPS vest, pod and app"), ("assets/photos/technology_soccerbee-pro2-kit.webp", "Soccerbee Bee Pro kit: GPS tracker, vest and replay app")]), s, count=1)
     p.write_text(s, encoding="utf-8")
     # 3. header + full-screen menu everywhere, then the new homepage, then About (built from the technology shell), then its header
