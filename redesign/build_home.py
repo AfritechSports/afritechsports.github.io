@@ -405,9 +405,9 @@ def _news_slide(it, first):
     else:
         ext = ' target="_blank" rel="noopener"' if h.startswith('http') else ''
         caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
-    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
+    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}" style="--bg:url(\'{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
 def _photo_slide(p, a, first):
-    return f'<figure class="hs{" on" if first else ""}"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
+    return f'<figure class="hs{" on" if first else ""}" style="--bg:url(\'{p}\')"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
 _order = []
 _ph = list(HERO_PHOTOS)
 _nw = list(_fresh)
@@ -447,7 +447,21 @@ PILLARS = [
   ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
   ('Live tournament desks, workshops and our podcast, in four languages.', 'Desks de tournoi en direct, ateliers et podcast, en quatre langues.', 'Madawati ya mashindano, warsha na podikasti, kwa lugha nne.', 'Mesas de torneio ao vivo, workshops e podcast, em quatro idiomas.')),
 ]
-pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
+
+def _tall(img):
+    """Portrait photos in the 3:2 pillar cards crop from near the top (faces), not the middle (photo fit v1)."""
+    import os
+    try:
+        from PIL import Image
+        for base in ('redesign', '.', 'out'):
+            f = os.path.join(base, img)
+            if os.path.exists(f):
+                w, h = Image.open(f).size
+                return ' class="tall"' if h > w else ''
+    except Exception:
+        pass
+    return ''
+pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img{_tall(img)} src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
 pillars = f'''<section class="sx pillars-sec" id="pillars"><div class="in">
 <div class="shead"><h2>{t('Three ways we work', 'Trois façons de travailler', 'Njia tatu tunazofanya kazi', 'Três formas de trabalhar')}</h2></div>
 <div class="pillars">{pcards}</div></div></section>'''

@@ -1342,3 +1342,19 @@ header.top7{position:sticky;top:0;z-index:30;background:rgba(238,241,247,.97)!im
 .svc summary{min-width:0}.svc summary>*{min-width:0;overflow-wrap:anywhere}.svc summary .pl{flex:none}
 .menu.menu7{padding-top:132px!important}
 .hs-cap{padding-top:56px;background:linear-gradient(180deg,rgba(4,20,72,0) 0%,rgba(4,20,72,.92) 38%,#041448 100%)!important}
+
+/* ---------- photo fit v1 (Andrew, 6 Dec 2026): whole photo shown, never cropped ----------
+   Hero: the full photo sits in the frame (contain) over a soft, darkened copy of itself,
+   so portrait and square photos and podcast covers fit without losing heads or titles.
+   The backdrop loads only for the slide on screen. Cards: crop from the top, where faces are. */
+.hx-media .hs{overflow:hidden;background:#0E1B3F}
+.hx-media .hs::before{content:"";position:absolute;inset:-24px;background:var(--bg) center/cover no-repeat;filter:blur(22px) brightness(.5) saturate(1.1)}
+.hx-media .hs:not(.on)::before{display:none}
+.hx-media .hs img{object-fit:contain!important;object-position:50% 50%!important;background:transparent!important}
+@media (max-width:899px){.hx-media{aspect-ratio:1/1}}
+.hx-media .hs.hs-news img{object-position:50% 0!important;height:calc(100% - 96px)}
+.pc-img{background:#E4EAF3}
+.pc-img img.tall{object-position:50% 22%}
+/* Technology page galleries: whole product photo on the card tint, no cropping of kits, cases or app screens */
+.gal{background:#E4EAF3!important}
+.gal .g{object-fit:contain!important;object-position:50% 50%!important}
