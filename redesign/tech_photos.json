@@ -4,10 +4,18 @@
  "photos": [
   "assets/photos/technology_soccerbee-vest-and-app.webp",
   "assets/photos/technology_insait-joy-guard-and-app.webp",
-  "assets/work/g-soccerbee-set.webp",
+  "assets/photos/technology_soccerbee-pod-and-app.webp",
   "assets/photos/technology_insait-joy-kit-on-grass.webp",
-  "assets/work/g-soccerbee-vest.webp",
-  "assets/photos/technology_insait-joy-case-and-guards.webp"
+  "assets/photos/technology_soccerbee-vests-at-training.webp",
+  "assets/photos/technology_insait-joy-case-and-guards.webp",
+  "assets/photos/technology_soccerbee-app-in-hand.webp",
+  "assets/photos/technology_insait-joy-fitting-and-balance.webp",
+  "assets/work/g-soccerbee-set.webp",
+  "assets/photos/technology_insait-joy-app-on-grass.webp",
+  "assets/photos/technology_soccerbee-training.webp",
+  "assets/photos/technology_insait-joy-training.webp",
+  "assets/photos/technology_soccerbee-pod.webp",
+  "assets/photos/technology_insait-joy-tracker.webp"
  ],
  "alts": {
   "technology_insait-joy-guard-and-app.webp": [
@@ -75,6 +83,42 @@
    "Gilet GPS Soccerbee",
    "Fulana ya GPS ya Soccerbee",
    "Colete GPS Soccerbee"
+  ],
+  "technology_soccerbee-pod-and-app.webp": [
+   "A Soccerbee BEE PRO pod in one hand and the session report on a phone in the other",
+   "Un capteur Soccerbee BEE PRO dans une main et le rapport de séance sur téléphone dans l’autre",
+   "Kifaa cha Soccerbee BEE PRO mkono mmoja na ripoti ya zoezi kwenye simu mkono mwingine",
+   "Um sensor Soccerbee BEE PRO numa mão e o relatório da sessão no celular na outra"
+  ],
+  "technology_soccerbee-pod.webp": [
+   "The Soccerbee BEE PRO GPS pod that slips into the vest",
+   "Le capteur GPS Soccerbee BEE PRO qui se glisse dans le gilet",
+   "Kifaa cha GPS cha Soccerbee BEE PRO kinachowekwa ndani ya fulana",
+   "O sensor GPS Soccerbee BEE PRO que vai dentro do colete"
+  ],
+  "technology_soccerbee-app-in-hand.webp": [
+   "Soccerbee app after a session: top speed, distance and sprints rated against peers",
+   "Application Soccerbee après la séance : vitesse max, distance et sprints comparés aux pairs",
+   "Programu ya Soccerbee baada ya zoezi: kasi ya juu, umbali na mbio fupi ikilinganishwa na wenzao",
+   "App Soccerbee após a sessão: velocidade máxima, distância e sprints comparados com os pares"
+  ],
+  "technology_soccerbee-team-dashboard.webp": [
+   "Soccerbee team view on laptop, tablet and phone: the whole squad side by side",
+   "Vue équipe Soccerbee sur ordinateur, tablette et téléphone : tout l’effectif côte à côte",
+   "Mwonekano wa timu wa Soccerbee kwenye kompyuta, tabiti na simu: kikosi kizima pamoja",
+   "Visão de equipe Soccerbee no notebook, tablet e celular: todo o elenco lado a lado"
+  ],
+  "technology_soccerbee-vests-at-training.webp": [
+   "Players walk out to training in Soccerbee GPS vests",
+   "Des joueurs partent à l’entraînement en gilets GPS Soccerbee",
+   "Wachezaji wakielekea mazoezini wakiwa wamevaa fulana za GPS za Soccerbee",
+   "Jogadores entram para o treino com coletes GPS Soccerbee"
+  ],
+  "technology_soccerbee-training.webp": [
+   "A training game tracked by Soccerbee: every run and sprint recorded",
+   "Un match d’entraînement suivi par Soccerbee : chaque course et chaque sprint enregistrés",
+   "Mechi ya mazoezi inayofuatiliwa na Soccerbee: kila mbio na kila mbio fupi zinarekodiwa",
+   "Um jogo-treino monitorado pelo Soccerbee: cada corrida e cada sprint registrados"
   ]
  }
 }
