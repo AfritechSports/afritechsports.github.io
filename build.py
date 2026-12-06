@@ -8,7 +8,7 @@ OUT = os.path.join(ROOT, "out")
 SITE = "https://afritechsports.github.io/"
 FONTS = open(os.path.join(ROOT, "fonts.css")).read()
 EMAIL = "andrewrukidi@gmail.com"
-WA = "254715551506"
+WA = "254723859787"
 LI_CO = "https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/"
 LI_AR = "https://www.linkedin.com/in/andrew-r-b1b514"
 LANGS = [("en", "English"), ("fr", "Français"), ("sw", "Kiswahili"), ("pt", "Português")]
@@ -234,7 +234,7 @@ import json as _json
 LD = "".join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii=False) + "</script>" for x in (
     {"@context": "https://schema.org", "@type": "WebSite", "name": "Afritech Sports", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Limited", "afritechsports"], "url": "https://afritechsports.github.io/"},
     {"@context": "https://schema.org", "@type": "Organization", "name": "Afritech Sports", "legalName": "Afritech Sports Technology and Innovation Group Limited", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Ltd"],
-     "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254715551506",
+     "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254723859787",
      "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
      "sameAs": ["https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"]}))
 
@@ -298,7 +298,7 @@ def hero(eyebrow, h1, lead, preset="", topic=None):
 def band(preset="", topic=None):
     return f"""<section class="band" id="contact"><h2>{tri(UI['cta_h'])}</h2><p style="margin:0">{tri(UI['reply'])}</p>
 <div class="acts">{pickbtn("wa", UI['talk'], preset, topic)}<a class="btn ghost" href="mailto:{EMAIL}">{tri(UI['email'])}</a></div>
-<p class="contact">{tri(UI['addr'])}<br>{EMAIL} · {tri(UI['phone'])}: +254 715 551 506<br><a href="{LI_CO}" target="_blank" rel="noopener">Afritech Sports on LinkedIn</a> · <a href="{LI_AR}" target="_blank" rel="noopener">Andrew Rukidi on LinkedIn</a></p></section>"""
+<p class="contact">{tri(UI['addr'])}<br>{EMAIL} · {tri(UI['phone'])}: +254 723 859 787<br><a href="{LI_CO}" target="_blank" rel="noopener">Afritech Sports on LinkedIn</a> · <a href="{LI_AR}" target="_blank" rel="noopener">Andrew Rukidi on LinkedIn</a></p></section>"""
 
 def newsbox(mode, heading):
     return f'<section data-news="{mode}" hidden><h2>{tri(heading)}</h2><div class="news"></div></section>'
