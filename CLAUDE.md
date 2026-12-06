@@ -44,6 +44,8 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - The home hero rotates several approved photos plus one slide for each news item from the last 7 days (gate 9D): a news slide, such as a new CV or a match report, stays only as long as its news item, then drops out on its own.
 - Parked (29 Nov 2026, look AI-generated): hero-1, hero-2, hero-3, advisory_analysts-pitchside-review, tournament-desk_match-filming_KWPL, technology_soccerbee-club-player. Removed: technology_soccerbee-youth-academy-player. hero-4 held until ownership is confirmed. They stay in Andrew's Drive folder "Afritech Sports site photos".
 - No stock photo is licensed or bought without Andrew's yes in the chat.
+- Supplier product photos (Andrew, 6 Dec 2026): photos from the makers' own sites (soccerbee.me, insaitjoy.com) may be used for Sports Technology. No identifiable under-18 faces, no other club or league logos.
+- The home page Sports Technology card photo rotates every Monday (Doha time), Soccerbee and INSAIT JOY in turn, so each photo stays a full week: redesign/tech_photos.json (order, start date, alt text in four languages). The build picks the week's photo and the page script moves it on if the site is not rebuilt.
 
 ### Animation (calm, 4 Dec 2026, gate 9D)
 - Subtle only: soft fade-and-rise on scroll (once), stat numbers count up once, hero crossfade every 7 seconds with a pause button, which also stops while the pointer or focus is on it.

@@ -326,16 +326,19 @@ video = f"""<section class="sx band-sky" id="video-analysis"><div class="in">
 <button type="button" class="btn go1" data-pick="federation" data-topic='{topic("Video analysis","Analyse vidéo","Uchambuzi wa video","Análise de vídeo")}'>{t('Get your match analysed like this', 'Faites analyser votre match ainsi', 'Chambuliwa mechi yako hivi', 'Analise sua partida assim')} {arrow}</button></div></div>
 </div></section>"""
 
+_TP = json.loads((pathlib.Path(__file__).resolve().parent / 'tech_photos.json').read_text(encoding='utf-8'))
+def _talt(src):
+    return tuple(_TP['alts'].get(src.rsplit('/', 1)[-1], ['']*4))
 def gal(key, imgs):
-    return f'<div class="gal" data-gal>' + ''.join(f'<img class="g{" on" if n==0 else ""}" src="{src}" alt="{alt}" loading="lazy">' for n,(src,alt) in enumerate(imgs)) + '<div class="gdots">' + ''.join(f'<i{" class=on" if n==0 else ""}></i>' for n in range(len(imgs))) + '</div></div>'
+    return f'<div class="gal" data-gal>' + ''.join(f'<img class="g{" on" if n==0 else ""}" src="{src}" alt="{alt}"{"".join(f' data-alt-{k}="{H.escape(v, quote=True)}"' for k, v in zip(('en', 'fr', 'sw', 'pt'), _talt(src))) if _talt(src)[0] else ""} loading="lazy">' for n,(src,alt) in enumerate(imgs)) + '<div class="gdots">' + ''.join(f'<i{" class=on" if n==0 else ""}></i>' for n in range(len(imgs))) + '</div></div>'
 kit = f"""<section class="sx kit" id="kit"><div class="in">
 <div class="shead"><div><p class="kick">{t('Sports technology', 'Technologie sportive', 'Teknolojia ya michezo', 'Tecnologia esportiva')}</p><h2>{t('The kit. Set up and <em>working.</em>', 'Le matériel. Installé et <em>opérationnel.</em>', 'Vifaa. Vimesimikwa na <em>vinafanya kazi.</em>', 'O equipamento. Instalado e <em>funcionando.</em>')}</h2></div>{tp('We choose it with you, set it up at your ground and train your staff to read the numbers. Available in Kenya, Tanzania, Uganda and Rwanda, and across Africa on request.', 'Nous le choisissons avec vous, l’installons sur votre terrain et formons votre staff. Disponible au Kenya, en Tanzanie, en Ouganda et au Rwanda, et ailleurs en Afrique sur demande.', 'Tunavichagua pamoja nawe, tunavisimika uwanjani kwako na kuwafunza wafanyakazi wako. Vinapatikana Kenya, Tanzania, Uganda na Rwanda, na kwingineko Afrika kwa ombi.', 'Escolhemos com você, instalamos no seu campo e treinamos sua equipe. Disponível no Quênia, Tanzânia, Uganda e Ruanda, e em toda a África sob consulta.')}</div>
 <div class="kits">
-<div class="kp rv">{gal('insait', [('assets/work/g-insait-pitch.webp','INSAIT JOY smart shin guards and the app, with young players training'),('assets/work/g-insait-kit.webp','INSAIT JOY kit: shin guards, trackers, case and charger'),('assets/work/g-insait-report.webp','INSAIT JOY session report on a phone: score, stamina, speed')])}
+<div class="kp rv">{gal('insait', [('assets/work/g-insait-pitch.webp','INSAIT JOY smart shin guards and the app, with young players training'),('assets/work/g-insait-kit.webp','INSAIT JOY kit: shin guards, trackers, case and charger'),('assets/photos/technology_insait-joy-guard-and-app.webp','INSAIT JOY smart shin guard next to the session report on a phone'),('assets/photos/technology_insait-joy-kit-on-grass.webp','INSAIT JOY case, shin guards and trackers on an artificial pitch'),('assets/photos/technology_insait-joy-fitting-and-balance.webp','A player fits an INSAIT JOY shin guard while the app shows the balance score'),('assets/photos/technology_insait-joy-training.webp','Training in INSAIT JOY smart shin guards: every touch and kick recorded'),('assets/photos/technology_insait-joy-tracker.webp','INSAIT JOY tracker switched on, ready to slot into the shin guard'),('assets/work/g-insait-report.webp','INSAIT JOY session report on a phone: score, stamina, speed')])}
 <div class="kb"><span class="lbl"><i></i>INSAIT JOY</span><h3>{t('Smart shin guards', 'Protège-tibias connectés', 'Vilinda-muundi janja', 'Caneleiras inteligentes')}</h3>{tp('A sensor in each shin guard records every run, touch and kick. The report is on the coach’s phone after the session.', 'Un capteur dans chaque protège-tibia enregistre chaque course, touche et frappe. Le rapport est sur le téléphone du coach après la séance.', 'Kihisi ndani ya kila kilinda-muundi kinarekodi kila mbio, mguso na teke. Ripoti iko kwenye simu ya kocha baada ya mazoezi.', 'Um sensor em cada caneleira registra cada corrida, toque e chute. O relatório fica no celular do treinador após o treino.')}
 <ul class="ks"><li><b>18</b>{t('metrics per session', 'indicateurs par séance', 'vipimo kwa kila kipindi', 'métricas por sessão')}</li><li><b>8h</b>{t('of tracking per charge', 'de suivi par charge', 'za ufuatiliaji kwa chaji moja', 'de monitoramento por carga')}</li><li><b>L/R</b>{t('foot use and kick power', 'pied utilisé et puissance de frappe', 'mguu unaotumika na nguvu ya teke', 'pé usado e força do chute')}</li></ul>
 <div class="acts"><button type="button" class="btn go1" data-pick="club" data-topic='{topic("INSAIT JOY","INSAIT JOY","INSAIT JOY","INSAIT JOY")}'>{t('Get a kit quote', 'Demander un devis', 'Pata bei ya vifaa', 'Peça um orçamento')} {arrow}</button></div></div></div>
-<div class="kp rv">{gal('soccerbee', [('assets/work/g-soccerbee-set.webp','Soccerbee GPS vest, pod and app'),('assets/work/g-soccerbee-app.webp','Soccerbee vest with the app open on a phone'),('assets/work/g-soccerbee-vest.webp','Soccerbee GPS vest')])}
+<div class="kp rv">{gal('soccerbee', [('assets/work/g-soccerbee-set.webp','Soccerbee GPS vest, pod and app'),('assets/work/g-soccerbee-app.webp','Soccerbee vest with the app open on a phone'),('assets/work/g-soccerbee-vest.webp','Soccerbee GPS vest'),('assets/photos/technology_soccerbee-pod-and-app.webp','A Soccerbee BEE PRO pod in one hand and the session report on a phone in the other'),('assets/photos/technology_soccerbee-pod.webp','The Soccerbee BEE PRO GPS pod that slips into the vest'),('assets/photos/technology_soccerbee-app-in-hand.webp','Soccerbee app after a session: top speed, distance and sprints rated against peers'),('assets/photos/technology_soccerbee-team-dashboard.webp','Soccerbee team view on laptop, tablet and phone: the whole squad side by side'),('assets/photos/technology_soccerbee-vests-at-training.webp','Players walk out to training in Soccerbee GPS vests'),('assets/photos/technology_soccerbee-training.webp','A training game tracked by Soccerbee: every run and sprint recorded')])}
 <div class="kb"><span class="lbl"><i></i>Soccerbee</span><h3>{t('GPS vests', 'Gilets GPS', 'Fulana za GPS', 'Coletes GPS')}</h3>{tp('A GPS pod in a light vest tracks each player’s running and benchmarks it against players of the same age and level.', 'Un boîtier GPS dans un gilet léger suit la course de chaque joueur et la compare aux joueurs du même âge et niveau.', 'Kifaa cha GPS ndani ya fulana nyepesi kinafuatilia mbio za kila mchezaji na kulinganisha na wa umri na kiwango sawa.', 'Um sensor GPS num colete leve monitora a corrida de cada jogador e compara com jogadores da mesma idade e nível.')}
 <ul class="ks"><li><b>{t('Top', 'Max', 'Juu', 'Máx')}</b>{t('speed, every session', 'vitesse, à chaque séance', 'kasi, kila kipindi', 'velocidade, toda sessão')}</li><li><b>HSR</b>{t('high-speed running', 'course à haute intensité', 'mbio za kasi ya juu', 'corrida em alta velocidade')}</li><li><b>{t('Peers', 'Pairs', 'Wenzao', 'Pares')}</b>{t('benchmarked by age', 'comparés par âge', 'kulinganishwa kwa umri', 'comparação por idade')}</li></ul>
 <div class="acts"><button type="button" class="btn go1" data-pick="club" data-topic='{topic("Soccerbee GPS","Soccerbee GPS","Soccerbee GPS","Soccerbee GPS")}'>{t('Get a kit quote', 'Demander un devis', 'Pata bei ya vifaa', 'Peça um orçamento')} {arrow}</button></div></div></div>
@@ -405,9 +408,9 @@ def _news_slide(it, first):
     else:
         ext = ' target="_blank" rel="noopener"' if h.startswith('http') else ''
         caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
-    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
+    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}" style="--bg:url(\'{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
 def _photo_slide(p, a, first):
-    return f'<figure class="hs{" on" if first else ""}"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
+    return f'<figure class="hs{" on" if first else ""}" style="--bg:url(\'{p}\')"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
 _order = []
 _ph = list(HERO_PHOTOS)
 _nw = list(_fresh)
@@ -447,7 +450,28 @@ PILLARS = [
   ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
   ('Live tournament desks, workshops and our podcast, in four languages.', 'Desks de tournoi en direct, ateliers et podcast, en quatre langues.', 'Madawati ya mashindano, warsha na podikasti, kwa lugha nne.', 'Mesas de torneio ao vivo, workshops e podcast, em quatro idiomas.')),
 ]
-pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
+
+def _tall(img):
+    """Portrait photos in the 3:2 pillar cards crop from near the top (faces), not the middle (photo fit v1)."""
+    import os
+    try:
+        from PIL import Image
+        for base in ('redesign', '.', 'out'):
+            f = os.path.join(base, img)
+            if os.path.exists(f):
+                w, h = Image.open(f).size
+                return ' class="tall"' if h > w else ''
+    except Exception:
+        pass
+    return ''
+def _tech_week():
+    """Index of this week's Sports Technology card photo (weeks start Monday, Doha time)."""
+    today = (_dt.datetime.utcnow() + _dt.timedelta(hours=3)).date()
+    return ((today - _dt.date.fromisoformat(_TP['start'])).days // 7) % len(_TP['photos'])
+_tw = _TP['photos'][_tech_week()]
+PILLARS[0] = (PILLARS[0][0], _tw, _talt(_tw)) + tuple(PILLARS[0][3:])
+_ROT = H.escape(json.dumps({'start': _TP['start'], 'photos': [[p, *_talt(p)] for p in _TP['photos']]}, ensure_ascii=False), quote=True)
+pcards = ''.join(f'''<a class="pc rv" href="{href}"><span class="pc-img"><img{_tall(img)}{(' data-rot="' + _ROT + '"') if n == 1 else ''} src="{img}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} loading="lazy" width="1100" height="740"></span><span class="pc-body"><span class="pc-n">0{n}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Explore', 'Découvrir', 'Gundua', 'Explorar')} {arrow}</span></span></a>''' for n, (href, img, a, h, d) in enumerate(PILLARS, 1))
 pillars = f'''<section class="sx pillars-sec" id="pillars"><div class="in">
 <div class="shead"><h2>{t('Three ways we work', 'Trois façons de travailler', 'Njia tatu tunazofanya kazi', 'Três formas de trabalhar')}</h2></div>
 <div class="pillars">{pcards}</div></div></section>'''
