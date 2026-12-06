@@ -56,7 +56,7 @@ W_NEWS = ('News', 'Actualités', 'Habari', 'Notícias')
 W_ABOUT = ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')
 W_TALK = ('Talk to us', 'Parlons-en', 'Ongea nasi', 'Fale com a gente')
 W_LANG = ('Language', 'Langue', 'Lugha', 'Idioma')
-CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254715551506">+254 715 551 506</a> · '
+CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254723859787">+254 723 859 787</a> · '
            '<a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">LinkedIn ↗</a>')
 
 def header(base, active):
