@@ -364,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-09", "pillar": "innovation",
+  "href": {"en": DESK + "intercontinental-cup-2026/pal-tol/", "fr": DESK + "fr/intercontinental-cup-2026/pal-tol/",
+           "sw": DESK + "sw/intercontinental-cup-2026/pal-tol/", "pt": DESK + "pt/intercontinental-cup-2026/pal-tol/"},
+  "h": L("Intercontinental Cup desk: Palmeiras beat Toluca 2-1 and meet Mamelodi Sundowns on Saturday",
+         "Desk de la Coupe intercontinentale : Palmeiras bat Toluca 2-1 et affronte Mamelodi Sundowns samedi",
+         "Dawati la Kombe la Intercontinental: Palmeiras yaifunga Toluca 2-1 na itakutana na Mamelodi Sundowns Jumamosi",
+         "Mesa da Copa Intercontinental: o Palmeiras vence o Toluca por 2 a 1 e enfrenta o Mamelodi Sundowns no sábado"),
+  "p": L("Ramón Sosa's late goal settled the FIFA Derby of the Americas in Doha. Palmeiras had 48% of the ball but 28 touches in the Toluca box to 11, and each of their goals came from a single pass. The full match report, with the numbers, the shapes and what it means for Mamelodi Sundowns on Saturday 12 December (20:00 Doha time), is on our Tournament Desk in four languages.",
+         "Le but tardif de Ramón Sosa a décidé le Derby des Amériques de la FIFA à Doha. Palmeiras a eu 48 % du ballon, mais 28 touches dans la surface de Toluca contre 11, et chacun de ses buts est venu d'une seule passe. Le compte rendu complet, avec les chiffres, les systèmes et ce que cela signifie pour Mamelodi Sundowns le samedi 12 décembre (20 h, heure de Doha), est sur notre Desk Tournoi, en quatre langues.",
+         "Bao la dakika za mwisho la Ramón Sosa liliamua Derby ya Amerika ya FIFA mjini Doha. Palmeiras ilikuwa na mpira kwa asilimia 48, lakini iligusa mpira mara 28 ndani ya eneo la hatari la Toluca dhidi ya 11, na kila bao lake lilitokana na pasi moja. Ripoti kamili ya mechi, pamoja na takwimu, mifumo na maana yake kwa Mamelodi Sundowns Jumamosi 12 Desemba (saa 20:00 kwa saa za Doha), iko kwenye Dawati letu la Mashindano kwa lugha nne.",
+         "O gol de Ramón Sosa no fim do jogo decidiu o Dérbi das Américas da FIFA, em Doha. O Palmeiras teve 48% da posse, mas 28 toques na área do Toluca contra 11, e cada um dos seus gols saiu de um único passe. O relatório completo da partida, com os números, os esquemas e o que isso significa para o Mamelodi Sundowns no sábado, 12 de dezembro (20h no horário de Doha), está na nossa Mesa do Torneio, em quatro idiomas.")},
  {"date": "2026-12-09", "pillar": "innovation", 
   "href": {"en": DESK + "intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "fr": DESK + "fr/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1",
            "sw": DESK + "sw/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "pt": DESK + "pt/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1"},
