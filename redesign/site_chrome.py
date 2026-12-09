@@ -41,6 +41,8 @@ SERVICES = [
    ('#podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'))]),
 ]
 DESK_LIST = [
+ (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Mesa da Copa Intercontinental'),
+  ('Every goal as an analysis film, in four languages', 'Chaque but en film d’analyse, en quatre langues', 'Kila bao kama filamu ya uchambuzi, kwa lugha nne', 'Cada gol em filme de análise, em quatro idiomas')),
  (DESK + 'qatar-u17-2026/', ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio'),
   ('Live: the U-17 World Cup, match by match', 'En direct : le Mondial U-17, match par match', 'Hewani: Kombe la Dunia U-17, mechi kwa mechi', 'Ao vivo: a Copa Sub-17, jogo a jogo')),
  ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'),
