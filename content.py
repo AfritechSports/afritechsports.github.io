@@ -348,6 +348,7 @@ INN = {
              "Kuanzia 19 Novemba hadi 13 Desemba 2026, Dawati letu la Mashindano linafuatilia mataifa ya Afrika mechi kwa mechi, likiwekea alama matukio muhimu na kuwapa wachezaji alama ili kupata vipaji bora vya mashindano. Manane kati ya kumi yamefika hatua ya 32 bora tarehe 30 Novemba na 1 Desemba, na dawati linaendelea nayo hadi fainali.",
              "De 19 de novembro a 13 de dezembro de 2026, nossa Mesa do Torneio acompanha as seleções africanas jogo a jogo, marcando os lances decisivos e dando notas aos jogadores para encontrar os destaques do torneio. Oito das dez chegaram à fase de 32, em 30 de novembro e 1º de dezembro, e a mesa segue com elas até a final."),
  "desk_open": L("Open the Tournament Desk", "Ouvrir le Desk Tournoi", "Fungua Dawati la Mashindano"),
+ "desk_icc": L("Open the Intercontinental Cup desk", "Ouvrir le desk de la Coupe intercontinentale", "Fungua dawati la Kombe la Intercontinental", "Abrir a central da Copa Intercontinental"),
  "desk_comm": L("Commission a desk for your tournament", "Commandez un desk pour votre tournoi", "Agiza dawati kwa mashindano yako", "Contrate uma central para o seu torneio"),
  "desk_topic": L("the U-17 World Cup Tournament Desk", "le Desk Tournoi de la Coupe du monde U-17", "Dawati la Mashindano la Kombe la Dunia U-17"),
  "pod_tag": L("Podcast", "Podcast", "Podikasti"),
@@ -363,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-09", "pillar": "innovation", 
+  "href": {"en": DESK + "intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "fr": DESK + "fr/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1",
+           "sw": DESK + "sw/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "pt": DESK + "pt/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1"},
+  "h": L("New on the Intercontinental Cup desk: goal breakdown films in four languages",
+         "Nouveau sur le desk de la Coupe intercontinentale : des films de décryptage des buts en quatre langues",
+         "Mpya kwenye dawati la Kombe la Intercontinental: filamu za uchambuzi wa mabao kwa lugha nne",
+         "Novo na central da Copa Intercontinental: filmes de análise dos gols em quatro idiomas"),
+  "p": L("Nuno Santos's two headers for Mamelodi Sundowns against Al-Ahli, and Saleh Abu Al-Shamat's goal for Al-Ahli against Auckland FC, each drawn on the footage with player rings, ball lines and slow motion, and voiced in English, French, Kiswahili and Portuguese.",
+         "Les deux têtes de Nuno Santos pour Mamelodi Sundowns face à Al-Ahli, et le but de Saleh Abu Al-Shamat pour Al-Ahli face à Auckland FC, dessinés sur les images avec des cercles autour des joueurs, la trajectoire du ballon et des ralentis, et commentés en anglais, en français, en kiswahili et en portugais.",
+         "Vichwa viwili vya Nuno Santos kwa Mamelodi Sundowns dhidi ya Al-Ahli, na bao la Saleh Abu Al-Shamat kwa Al-Ahli dhidi ya Auckland FC, kila kimoja kimechorwa juu ya picha kwa duara kuzunguka wachezaji, mistari ya mpira na mwendo wa polepole, kwa sauti ya Kiingereza, Kifaransa, Kiswahili na Kireno.",
+         "Os dois gols de cabeça de Nuno Santos pelo Mamelodi Sundowns contra o Al-Ahli, e o gol de Saleh Abu Al-Shamat pelo Al-Ahli contra o Auckland FC, desenhados sobre as imagens com círculos nos jogadores, linhas da bola e câmera lenta, com narração em inglês, francês, suaíli e português.")},
  {"date": "2026-12-09", "pillar": "innovation",
   "href": {"en": DESK + "intercontinental-cup-2026/sun-ahl/#film", "fr": DESK + "fr/intercontinental-cup-2026/sun-ahl/#film",
            "sw": DESK + "sw/intercontinental-cup-2026/sun-ahl/#film", "pt": DESK + "pt/intercontinental-cup-2026/sun-ahl/#film"},
