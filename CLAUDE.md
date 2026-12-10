@@ -54,6 +54,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Keep pages fast on a phone over mobile data.
 
 ## Content rules
+- Third parties only in source lines (Andrew, 10 Dec 2026, Gatekeeper 1D): data providers, broadcasters and outlets used as a source are named only in a `<p class="src">` source line or a Sources section, never in body text. Competition names, rules (training rewards, the Clearing House paying clubs), news about FIFA itself and the "Not affiliated" disclaimer are fine. `scripts/source_names_check.py` (same file as the desk's `tools/source_names_check.py`) runs at the end of `build.py` and stops the build otherwise.
 - Homepage holds only: hero, compact live desk (while a live event runs), the three pillars, "Who are you?" and one "Talk to us". Everything else lives on its pillar page (redesign/build_home.py, MOVES). Nothing is deleted, only moved.
 - Four languages on every new or changed text: English, Français, Kiswahili, Português (BR).
 - Keep: the "Who are you?" picker and its WhatsApp messages, the private Google Sheet tracking, GoatCounter, the Privacy page, robots.txt, sitemap.xml and google8651b71c765154ef.html.
