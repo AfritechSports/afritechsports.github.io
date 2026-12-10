@@ -364,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-09", "pillar": "innovation",
+  "href": {"en": DESK + "intercontinental-cup-2026/pal-tol/", "fr": DESK + "fr/intercontinental-cup-2026/pal-tol/",
+           "sw": DESK + "sw/intercontinental-cup-2026/pal-tol/", "pt": DESK + "pt/intercontinental-cup-2026/pal-tol/"},
+  "h": L("Intercontinental Cup, Derby of the Americas: Palmeiras beat Toluca 2-1 and meet Mamelodi Sundowns on Saturday",
+         "Coupe intercontinentale, Derby des Amériques : Palmeiras bat Toluca 2-1 et affronte Mamelodi Sundowns samedi",
+         "Kombe la Intercontinental, Derby ya Amerika: Palmeiras yaifunga Toluca 2-1 na itakutana na Mamelodi Sundowns Jumamosi",
+         "Copa Intercontinental, Dérbi das Américas: o Palmeiras vence o Toluca por 2 a 1 e enfrenta o Mamelodi Sundowns no sábado"),
+  "p": L("José Manuel López put Palmeiras ahead after 13 minutes from Gustavo Gómez's pass, and Nicolás Castro equalised for Toluca five minutes later. Ramón Sosa won it after 81 minutes, sent through by substitute Andreas Pereira. Palmeiras meet Mamelodi Sundowns in Doha on Saturday 12 December at 20:00 Doha time, and the winner plays Paris Saint-Germain in the final on Wednesday 16 December. The match report, key numbers and players to follow are on our Tournament Desk.",
+         "José Manuel López a ouvert le score pour Palmeiras à la 13e minute sur une passe de Gustavo Gómez, et Nicolás Castro a égalisé pour Toluca cinq minutes plus tard. Ramón Sosa a donné la victoire à la 81e minute, lancé par Andreas Pereira, entré en jeu. Palmeiras affrontera Mamelodi Sundowns à Doha le samedi 12 décembre à 20 h, heure de Doha, et le vainqueur jouera la finale contre le Paris Saint-Germain le mercredi 16 décembre. Compte rendu, chiffres clés et joueurs à suivre sur notre Desk Tournoi.",
+         "José Manuel López aliipa Palmeiras uongozi baada ya dakika 13 kutokana na pasi ya Gustavo Gómez, na Nicolás Castro akaisawazishia Toluca dakika tano baadaye. Ramón Sosa alifunga bao la ushindi baada ya dakika 81, akipenyezewa pasi na mchezaji wa akiba Andreas Pereira. Palmeiras itakutana na Mamelodi Sundowns mjini Doha Jumamosi 12 Desemba saa 20:00 kwa saa za Doha, na mshindi atacheza na Paris Saint-Germain katika fainali Jumatano 16 Desemba. Ripoti ya mechi, takwimu muhimu na wachezaji wa kufuatilia kwenye Dawati letu la Mashindano.",
+         "José Manuel López abriu o placar para o Palmeiras aos 13 minutos, após passe de Gustavo Gómez, e Nicolás Castro empatou para o Toluca cinco minutos depois. Ramón Sosa marcou o gol da vitória aos 81 minutos, lançado pelo reserva Andreas Pereira. O Palmeiras enfrenta o Mamelodi Sundowns em Doha no sábado, 12 de dezembro, às 20h no horário de Doha, e o vencedor enfrenta o Paris Saint-Germain na final na quarta-feira, 16 de dezembro. Relatório do jogo, números principais e jogadores para acompanhar na nossa Mesa do Torneio.")},
  {"date": "2026-12-09", "pillar": "innovation", 
   "href": {"en": DESK + "intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "fr": DESK + "fr/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1",
            "sw": DESK + "sw/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1", "pt": DESK + "pt/intercontinental-cup-2026/sun-ahl/#tele-sun-ahl-g1"},
@@ -606,6 +617,9 @@ PRIV = {
 
 # Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
 NEWS_SCORES = {
+"Intercontinental Cup, Derby of the Americas": [
+{"h": {"en": "Palmeiras", "fr": "Palmeiras", "sw": "Palmeiras", "pt": "Palmeiras"}, "a": {"en": "Toluca", "fr": "Toluca", "sw": "Toluca", "pt": "Toluca"}, "hs": 2, "as": 1, "af": ""}
+],
 "Quarter-finals": [
 {"h": {"en": "Mali", "fr": "Mali", "sw": "Mali", "pt": "Mali"}, "a": {"en": "Senegal", "fr": "Sénégal", "sw": "Senegal", "pt": "Senegal"}, "hs": 2, "as": 2, "af": "a"}
 ],
