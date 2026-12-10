@@ -489,4 +489,8 @@ if __name__ == "__main__":
     write("google8651b71c765154ef.html", "google-site-verification: google8651b71c765154ef.html")
     # Visual redesign (Nov 2026): must run last, or the site goes back to the old design
     import sys; sys.path.insert(0, os.path.join(ROOT, "redesign")); from apply import apply; apply(OUT)
+    # Sources-only check (Andrew, 10 Dec 2026, Gatekeeper 1D): third parties named only in a source line or Sources section
+    import subprocess
+    if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/source_names_check.py"), OUT]).returncode:
+        sys.exit("Build stopped: a third-party name appears outside a source line.")
     print("built")
