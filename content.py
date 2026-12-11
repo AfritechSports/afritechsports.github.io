@@ -364,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-11", "pillar": "innovation",
+  "href": {"en": DESK + "intercontinental-cup-2026/pal-tol/#film", "fr": DESK + "fr/intercontinental-cup-2026/pal-tol/#film",
+           "sw": DESK + "sw/intercontinental-cup-2026/pal-tol/#film", "pt": DESK + "pt/intercontinental-cup-2026/pal-tol/#film"},
+  "h": L("New on the Intercontinental Cup desk: a coach film of Palmeiras 2-1 Toluca in four languages",
+         "Nouveau sur le desk de la Coupe intercontinentale : un film pour les coachs sur Palmeiras 2-1 Toluca, en quatre langues",
+         "Mpya kwenye dawati la Kombe la Intercontinental: filamu ya makocha ya Palmeiras 2-1 Toluca kwa lugha nne",
+         "Novo na central da Copa Intercontinental: um filme para treinadores de Palmeiras 2 x 1 Toluca em quatro idiomas"),
+  "p": L("The whole match for coaches, in English, French, Kiswahili and Portuguese: each moment plays first, then the analysis board, measured from the video, with a coaching point. It takes in José Manuel López's opener, Nicolás Castro's equaliser and Ramón Sosa's winner, and each goal on the match report jumps straight to its moment in the film.",
+         "Tout le match pour les coachs, en anglais, français, kiswahili et portugais : chaque action d'abord en vidéo, puis le tableau d'analyse mesuré sur la vidéo, avec un point de coaching. On y retrouve l'ouverture du score de José Manuel López, l'égalisation de Nicolás Castro et le but de la victoire de Ramón Sosa, et chaque but du compte rendu renvoie directement à son moment dans le film.",
+         "Mechi nzima kwa makocha, kwa Kiingereza, Kifaransa, Kiswahili na Kireno: kila tukio kwanza kwenye video, kisha ubao wa uchambuzi uliopimwa kutoka video, pamoja na somo kwa kocha. Inaonyesha bao la kwanza la José Manuel López, bao la kusawazisha la Nicolás Castro na bao la ushindi la Ramón Sosa, na kila bao kwenye ripoti ya mechi linakupeleka moja kwa moja kwenye wakati wake ndani ya filamu.",
+         "O jogo inteiro para treinadores, em inglês, francês, suaíli e português: cada lance primeiro no vídeo, depois o quadro de análise medido no vídeo, com um ponto de treino. Mostra o gol de abertura de José Manuel López, o empate de Nicolás Castro e o gol da vitória de Ramón Sosa, e cada gol do relatório leva direto ao seu momento no filme.")},
  {"date": "2026-12-09", "pillar": "innovation",
   "href": {"en": DESK + "intercontinental-cup-2026/pal-tol/", "fr": DESK + "fr/intercontinental-cup-2026/pal-tol/",
            "sw": DESK + "sw/intercontinental-cup-2026/pal-tol/", "pt": DESK + "pt/intercontinental-cup-2026/pal-tol/"},
