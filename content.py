@@ -365,6 +365,17 @@ PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked 
 
 NEWS = [
  {"date": "2026-12-11", "pillar": "innovation",
+  "href": {"en": DESK + "intercontinental-cup-2026/#results", "fr": DESK + "fr/intercontinental-cup-2026/#results",
+           "sw": DESK + "sw/intercontinental-cup-2026/#results", "pt": DESK + "pt/intercontinental-cup-2026/#results"},
+  "h": L("Before Saturday in Doha: how Mamelodi Sundowns and Palmeiras score",
+         "Avant samedi à Doha : comment marquent Mamelodi Sundowns et Palmeiras",
+         "Kabla ya Jumamosi Doha: jinsi Mamelodi Sundowns na Palmeiras wanavyofunga",
+         "Antes de sábado em Doha: como o Mamelodi Sundowns e o Palmeiras fazem gols"),
+  "p": L("Mamelodi Sundowns meet Palmeiras in the FIFA Challenger Cup on Saturday 12 December at 20:00 Doha time, and the winner plays Paris Saint-Germain in the final. Sundowns beat Al-Ahli with two crosses and two Nuno Santos headers. Palmeiras beat Toluca with 48% of the ball but 28 touches in the Toluca box to 11, each goal from a single pass. Both match reports are on the Intercontinental Cup desk in four languages.",
+         "Mamelodi Sundowns affrontent Palmeiras en FIFA Challenger Cup le samedi 12 décembre à 20 h, heure de Doha, et le vainqueur jouera la finale contre le Paris Saint-Germain. Sundowns ont battu Al-Ahli sur deux centres et deux têtes de Nuno Santos. Palmeiras ont battu Toluca avec 48 % du ballon mais 28 touches dans la surface de Toluca contre 11, chaque but venant d'une seule passe. Les deux comptes rendus sont sur le desk de la Coupe intercontinentale, en quatre langues.",
+         "Mamelodi Sundowns watakutana na Palmeiras katika FIFA Challenger Cup Jumamosi tarehe 12 Desemba saa 2:00 usiku kwa saa za Doha, na mshindi atacheza fainali dhidi ya Paris Saint-Germain. Sundowns waliifunga Al-Ahli kwa krosi mbili na vichwa viwili vya Nuno Santos. Palmeiras waliifunga Toluca wakiwa na asilimia 48 ya mpira, lakini waligusa mpira mara 28 ndani ya eneo la hatari la Toluca dhidi ya 11, na kila bao lilitokana na pasi moja. Ripoti za mechi zote mbili ziko kwenye dawati la Kombe la Intercontinental kwa lugha nne.",
+         "O Mamelodi Sundowns enfrenta o Palmeiras na FIFA Challenger Cup no sábado, 12 de dezembro, às 20h no horário de Doha, e o vencedor joga a final contra o Paris Saint-Germain. O Sundowns venceu o Al-Ahli com dois cruzamentos e duas cabeçadas de Nuno Santos. O Palmeiras venceu o Toluca com 48% de posse, mas 28 toques na área do Toluca contra 11, cada gol a partir de um único passe. Os dois relatórios estão na central da Copa Intercontinental, em quatro idiomas.")},
+ {"date": "2026-12-11", "pillar": "innovation",
   "href": {"en": DESK + "intercontinental-cup-2026/pal-tol/#film", "fr": DESK + "fr/intercontinental-cup-2026/pal-tol/#film",
            "sw": DESK + "sw/intercontinental-cup-2026/pal-tol/#film", "pt": DESK + "pt/intercontinental-cup-2026/pal-tol/#film"},
   "h": L("New on the Intercontinental Cup desk: a coach film of Palmeiras 2-1 Toluca in four languages",
