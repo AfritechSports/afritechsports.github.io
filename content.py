@@ -364,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-12", "pillar": "innovation",
+  "href": {"en": DESK + "intercontinental-cup-2026/sundowns/#pal-sun", "fr": DESK + "fr/intercontinental-cup-2026/sundowns/#pal-sun",
+           "sw": DESK + "sw/intercontinental-cup-2026/sundowns/#pal-sun", "pt": DESK + "pt/intercontinental-cup-2026/sundowns/#pal-sun"},
+  "h": L("FIFA Challenger Cup: Mamelodi Sundowns beat Palmeiras 5-4 on penalties and reach the Intercontinental Cup final",
+         "FIFA Challenger Cup : Mamelodi Sundowns battent Palmeiras 5-4 aux tirs au but et filent en finale de la Coupe intercontinentale",
+         "FIFA Challenger Cup: Mamelodi Sundowns yaifunga Palmeiras 5-4 kwa penalti na kufika fainali ya Kombe la Intercontinental",
+         "FIFA Challenger Cup: o Mamelodi Sundowns vence o Palmeiras por 5 a 4 nos pênaltis e chega à final da Copa Intercontinental"),
+  "p": L("Mamelodi Sundowns and Palmeiras were still 0-0 after 120 minutes in Doha, and Sundowns won the shoot-out 5-4. Ronwen Williams made seven saves in the match and saved penalties from Gustavo Gómez and Felipe Anderson, and Marcelo Allende scored the decisive kick. Palmeiras had a goal ruled out for offside and hit the post twice. Sundowns are the first African club to reach the FIFA Intercontinental Cup final and meet Paris Saint-Germain on Wednesday 16 December at 19:00 Doha time, at Ahmad Bin Ali Stadium, Al Rayyan. Match report and players to follow on our Tournament Desk.",
+         "Mamelodi Sundowns et Palmeiras étaient toujours à 0-0 après 120 minutes à Doha, et Sundowns ont remporté la séance de tirs au but 5-4. Ronwen Williams a réalisé sept arrêts pendant le match et a arrêté les tirs au but de Gustavo Gómez et de Felipe Anderson, et Marcelo Allende a marqué le tir décisif. Palmeiras ont vu un but refusé pour hors-jeu et ont touché le poteau à deux reprises. Sundowns sont le premier club africain à atteindre la finale de la Coupe intercontinentale de la FIFA et affrontent le Paris Saint-Germain le mercredi 16 décembre à 19 h, heure de Doha, au stade Ahmad Bin Ali d'Al Rayyan. Compte rendu et joueurs à suivre sur notre Desk Tournoi.",
+         "Mamelodi Sundowns na Palmeiras walikuwa bado 0-0 baada ya dakika 120 mjini Doha, na Sundowns wakashinda mikwaju ya penalti 5-4. Ronwen Williams aliokoa mara saba katika mechi na akaokoa penalti za Gustavo Gómez na Felipe Anderson, na Marcelo Allende akafunga penalti ya ushindi. Palmeiras walikataliwa bao moja kwa kuotea na waligonga nguzo mara mbili. Sundowns ni klabu ya kwanza ya Afrika kufika fainali ya Kombe la Intercontinental la FIFA na watakutana na Paris Saint-Germain Jumatano 16 Desemba saa 1:00 usiku kwa saa za Doha, katika Uwanja wa Ahmad Bin Ali, Al Rayyan. Ripoti ya mechi na wachezaji wa kufuatilia kwenye Dawati letu la Mashindano.",
+         "Mamelodi Sundowns e Palmeiras seguiam no 0 a 0 depois de 120 minutos em Doha, e o Sundowns venceu a disputa de pênaltis por 5 a 4. Ronwen Williams fez sete defesas no jogo e defendeu as cobranças de Gustavo Gómez e Felipe Anderson, e Marcelo Allende converteu o pênalti decisivo. O Palmeiras teve um gol anulado por impedimento e acertou a trave duas vezes. O Sundowns é o primeiro clube africano a chegar à final da Copa Intercontinental da FIFA e enfrenta o Paris Saint-Germain na quarta-feira, 16 de dezembro, às 19h no horário de Doha, no Estádio Ahmad Bin Ali, em Al Rayyan. Relatório do jogo e jogadores para acompanhar na nossa Mesa do Torneio.")},
  {"date": "2026-12-11", "pillar": "innovation",
   "href": {"en": DESK + "intercontinental-cup-2026/#results", "fr": DESK + "fr/intercontinental-cup-2026/#results",
            "sw": DESK + "sw/intercontinental-cup-2026/#results", "pt": DESK + "pt/intercontinental-cup-2026/#results"},
@@ -650,6 +661,9 @@ PRIV = {
 
 # Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
 NEWS_SCORES = {
+"FIFA Challenger Cup": [
+{"h": {"en": "Palmeiras", "fr": "Palmeiras", "sw": "Palmeiras", "pt": "Palmeiras"}, "a": {"en": "Mamelodi Sundowns", "fr": "Mamelodi Sundowns", "sw": "Mamelodi Sundowns", "pt": "Mamelodi Sundowns"}, "hs": 0, "as": 0, "af": "a"}
+],
 "Semi-finals": [
 {"h": {"en": "Spain", "fr": "Espagne", "sw": "Hispania", "pt": "Espanha"}, "a": {"en": "Senegal", "fr": "Sénégal", "sw": "Senegal", "pt": "Senegal"}, "hs": 0, "as": 0, "af": "a"},
 {"h": {"en": "France", "fr": "France", "sw": "Ufaransa", "pt": "França"}, "a": {"en": "Italy", "fr": "Italie", "sw": "Italia", "pt": "Itália"}, "hs": 0, "as": 3, "af": ""}
