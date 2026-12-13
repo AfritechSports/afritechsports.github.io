@@ -48,3 +48,14 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
 - Every page keeps the Home button and the menu.
 - Whatever Afritech is running live (now the U-17 Tournament Desk, until 14 Dec 2026) stands out at the top of every page through the header live bar.
+
+## Andrew decides (Andrew, 13 Dec 2026, "I am the boss")
+- Andrew makes the calls on content, tools, order of work and what goes live. Where a choice is open, ask him a Gatekeeper question; don't decide it yourself.
+- A template he shares is there to take its ideas, its thought process and its visualisation. Build on them; don't replace them with your own approach.
+- Nothing goes on LinkedIn while the work behind it isn't ready. New published content waits in a pull request until he has seen it and merged it.
+
+## Professional standard, no shortcuts (Andrew, 13 Dec 2026, applies to every Afritech repo)
+In his words: "we're running a professional outfit here and not a unit in the hood so the standards that have been set and systems that we have developed cannot be ignored, sidestepped or can hallucinations etc be allowed out ... if Claude can't make it then ask Gemini or ChatGPT to do it and send it rather than doing a 3/10 pdf carousel for my LinkedIn pages."
+- **Standards and systems are followed, never sidestepped:** every rule, skill, template and check already set applies in full. If one can't be met, stop and say so; don't ship around it.
+- **No hallucinations go out:** every fact, number, name and claim comes from a checked source. Anything unconfirmed stays out.
+- **Below standard never ships:** if Claude can't make a deliverable to the set standard (for example a LinkedIn PDF carousel to Andrew's template), the work goes to Gemini or ChatGPT and their result is sent instead of a weak one.
