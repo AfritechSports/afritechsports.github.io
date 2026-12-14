@@ -364,6 +364,17 @@ INN = {
 PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
 
 NEWS = [
+ {"date": "2026-12-13", "pillar": "innovation",
+  "href": {"en": DESK + "qatar-u17-2026/senegal/#sen-fra", "fr": DESK + "fr/qatar-u17-2026/senegal/#sen-fra",
+           "sw": DESK + "sw/qatar-u17-2026/senegal/#sen-fra", "pt": DESK + "pt/qatar-u17-2026/senegal/#sen-fra"},
+  "h": L("Final day: Senegal beat France 1-0 for bronze, and Italy beat Spain 3-1 in the final",
+         "Dernier jour : le Sénégal bat la France 1-0 et prend le bronze, l'Italie bat l'Espagne 3-1 en finale",
+         "Siku ya mwisho: Senegal yaifunga Ufaransa 1-0 na kutwaa shaba, Italia yaifunga Hispania 3-1 katika fainali",
+         "Último dia: o Senegal vence a França por 1 a 0 e fica com o bronze, e a Itália vence a Espanha por 3 a 1 na final"),
+  "p": L("Sega Mbodji scored the only goal after 50 minutes, his eighth in eight matches, and Senegal beat France 1-0 in the third-place match. France's Loan Merrifield hit the crossbar, and Pape Gueye put a Senegal penalty over the bar in added time. It is Senegal's first medal at a U-17 World Cup, and Mbodji was named Player of the Match. In the final, Italy beat Spain 3-1: Jacopo Landi scored after two minutes, Ebrima Tunkara equalised from the penalty spot after six, and Diego Perillo after 40 minutes and Tommaso Casagrande after 88 won it for Italy. Match report and players to follow on our Tournament Desk.",
+         "Sega Mbodji a marqué le seul but à la 50e minute, son huitième en huit matchs, et le Sénégal a battu la France 1-0 dans le match pour la troisième place. Loan Merrifield a touché la barre transversale pour la France, et Pape Gueye a envoyé un penalty sénégalais au-dessus de la barre dans le temps additionnel. C'est la première médaille du Sénégal en Coupe du monde U-17, et Mbodji a été élu joueur du match. En finale, l'Italie a battu l'Espagne 3-1 : Jacopo Landi a marqué dès la 2e minute, Ebrima Tunkara a égalisé sur penalty à la 6e, puis Diego Perillo à la 40e et Tommaso Casagrande à la 88e ont offert le titre à l'Italie. Compte rendu et joueurs à suivre sur notre Desk Tournoi.",
+         "Sega Mbodji alifunga bao pekee baada ya dakika 50, bao lake la nane katika mechi nane, na Senegal ikaifunga Ufaransa 1-0 katika mechi ya kuwania nafasi ya tatu. Loan Merrifield wa Ufaransa aligonga mwamba wa juu, na Pape Gueye alipiga penalti ya Senegal juu ya lango katika muda wa nyongeza. Hii ni medali ya kwanza ya Senegal katika Kombe la Dunia U-17, na Mbodji alitajwa Mchezaji Bora wa Mechi. Katika fainali, Italia iliifunga Hispania 3-1: Jacopo Landi alifunga baada ya dakika mbili, Ebrima Tunkara akasawazisha kwa penalti baada ya dakika sita, na Diego Perillo baada ya dakika 40 na Tommaso Casagrande baada ya dakika 88 wakaipa Italia ushindi. Ripoti ya mechi na wachezaji wa kufuatilia kwenye Dawati letu la Mashindano.",
+         "Sega Mbodji marcou o único gol aos 50 minutos, o seu oitavo em oito jogos, e o Senegal venceu a França por 1 a 0 na disputa do terceiro lugar. Loan Merrifield, da França, acertou o travessão, e Pape Gueye mandou por cima um pênalti do Senegal nos acréscimos. É a primeira medalha do Senegal em uma Copa do Mundo Sub-17, e Mbodji foi eleito o melhor em campo. Na final, a Itália venceu a Espanha por 3 a 1: Jacopo Landi marcou aos dois minutos, Ebrima Tunkara empatou de pênalti aos seis, e Diego Perillo aos 40 e Tommaso Casagrande aos 88 garantiram a vitória da Itália. Relatório do jogo e jogadores para acompanhar na nossa Mesa do Torneio.")},
  {"date": "2026-12-12", "pillar": "innovation",
   "href": {"en": DESK + "intercontinental-cup-2026/sundowns/#pal-sun", "fr": DESK + "fr/intercontinental-cup-2026/sundowns/#pal-sun",
            "sw": DESK + "sw/intercontinental-cup-2026/sundowns/#pal-sun", "pt": DESK + "pt/intercontinental-cup-2026/sundowns/#pal-sun"},
@@ -661,6 +672,10 @@ PRIV = {
 
 # Final scores for each Matchday news item (motion cards: the scores count up once in view). Built from the Tournament Desk data.
 NEWS_SCORES = {
+"Final day": [
+{"h": {"en": "Senegal", "fr": "Sénégal", "sw": "Senegal", "pt": "Senegal"}, "a": {"en": "France", "fr": "France", "sw": "Ufaransa", "pt": "França"}, "hs": 1, "as": 0, "af": "h"},
+{"h": {"en": "Spain", "fr": "Espagne", "sw": "Hispania", "pt": "Espanha"}, "a": {"en": "Italy", "fr": "Italie", "sw": "Italia", "pt": "Itália"}, "hs": 1, "as": 3, "af": ""}
+],
 "FIFA Challenger Cup": [
 {"h": {"en": "Palmeiras", "fr": "Palmeiras", "sw": "Palmeiras", "pt": "Palmeiras"}, "a": {"en": "Mamelodi Sundowns", "fr": "Mamelodi Sundowns", "sw": "Mamelodi Sundowns", "pt": "Mamelodi Sundowns"}, "hs": 0, "as": 0, "af": "a"}
 ],
