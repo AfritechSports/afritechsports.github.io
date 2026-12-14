@@ -317,6 +317,18 @@ EVENTS = [
   "p": L("How clubs that train players get paid when those players move (FIFA training rewards), a live tagging session on a real Kenyan match, and a preview of the FootLab platform.",
          "Comment les clubs formateurs sont rémunérés quand leurs joueurs sont transférés (indemnités de formation de la FIFA), une séance d'annotation en direct sur un vrai match kényan et un aperçu de la plateforme FootLab.",
          "Jinsi klabu zinazofunza wachezaji zinavyolipwa wachezaji hao wanapohama (fidia ya mafunzo ya FIFA), kipindi cha kuwekea alama mechi halisi ya Kenya moja kwa moja, na muhtasari wa jukwaa la FootLab."),
+  "videos": [
+   ("fifa-ghana-training-rewards.mp4",
+    L("Story shown in the webinar: Ghana, Tamale Zaytuna FC, a grassroots club paid for training (1:39)",
+      "Histoire présentée au webinaire : Ghana, Tamale Zaytuna FC, un club de base payé pour la formation (1:39)",
+      "Hadithi iliyoonyeshwa kwenye semina: Ghana, Tamale Zaytuna FC, klabu ya mashinani iliyolipwa kwa mafunzo (1:39)",
+      "História mostrada no webinar: Gana, Tamale Zaytuna FC, um clube de base pago pela formação (1:39)")),
+   ("fifa-sarcelles-training-rewards.mp4",
+    L("Story shown in the webinar: France, AAS Sarcelles, money the club didn't know it was owed (2:34)",
+      "Histoire présentée au webinaire : France, AAS Sarcelles, un argent que le club ignorait (2:34)",
+      "Hadithi iliyoonyeshwa kwenye semina: Ufaransa, AAS Sarcelles, pesa ambazo klabu haikujua inadaiwa (2:34)",
+      "História mostrada no webinar: França, AAS Sarcelles, dinheiro que o clube não sabia que tinha a receber (2:34)")),
+  ],
   "status": "past"},
  {"date": L("January 2027 · date to be confirmed", "Janvier 2027 · date à confirmer", "Januari 2027 · tarehe itathibitishwa"), "kind": L("Training programme", "Programme de formation", "Programu ya mafunzo"),
   "h": L("Joint FootLab and Afritech Sports training programme", "Programme de formation commun FootLab et Afritech Sports", "Programu ya pamoja ya mafunzo ya FootLab na Afritech Sports"), "with": "Afritech Sports × FootLab",
@@ -326,6 +338,7 @@ EVENTS = [
   "status": "next"},
 ]
 PAST = L("Held", "Terminé", "Ilifanyika")
+VCRED = L("Video: FIFA.", "Vidéo : FIFA.", "Video: FIFA.", "Vídeo: FIFA.")
 NEXT = L("Coming up", "À venir", "Inakuja")
 CONF = L("Conference talks and meetings are listed here as they are confirmed.",
          "Les conférences et rencontres sont ajoutées ici dès qu'elles sont confirmées.",
