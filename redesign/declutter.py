@@ -151,6 +151,9 @@ def strip_head(sec):
     return sec if i < 0 else sec[:i] + sec[elem_end(sec, i):]
 
 INN_ROWS = [
+ ('svc-course', ('From Footage to Analyst course', 'Formation De la vidéo à l’analyste', 'Kozi ya Kutoka Video Hadi Mchambuzi', 'Curso Do vídeo ao analista'),
+  ('Eight weeks online with FootLab: film a match, tag it and turn it into a coaching report.', 'Huit semaines en ligne avec FootLab : filmer un match, le taguer et en faire un rapport pour le staff.', 'Wiki nane mtandaoni pamoja na FootLab: rekodi mechi, iwekee alama na uigeuze kuwa ripoti ya kocha.', 'Oito semanas online com a FootLab: filmar um jogo, marcar os lances e transformar tudo em relatório para o treinador.'),
+  ['course'], True),
  ('svc-desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Mesas de torneio'),
   ('Results, goal clips, match reports and scout cards for a whole competition, in four languages.', 'Résultats, buts en vidéo, comptes rendus et fiches de recrutement pour toute une compétition, en quatre langues.', 'Matokeo, klipu za mabao, ripoti za mechi na kadi za wachezaji kwa mashindano yote, kwa lugha nne.', 'Resultados, gols em vídeo, relatórios e fichas de scouting para uma competição inteira, em quatro idiomas.'),
   ['desk', 'nations'], True),
