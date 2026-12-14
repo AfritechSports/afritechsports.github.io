@@ -153,7 +153,7 @@ def strip_head(sec):
 INN_ROWS = [
  ('svc-desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Mesas de torneio'),
   ('Results, goal clips, match reports and scout cards for a whole competition, in four languages.', 'Résultats, buts en vidéo, comptes rendus et fiches de recrutement pour toute une compétition, en quatre langues.', 'Matokeo, klipu za mabao, ripoti za mechi na kadi za wachezaji kwa mashindano yote, kwa lugha nne.', 'Resultados, gols em vídeo, relatórios e fichas de scouting para uma competição inteira, em quatro idiomas.'),
-  ['desk', 'nations'], True),
+  ['desk', 'app', 'nations'], True),
  ('svc-podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'),
   ('African football taken apart, a separate episode in each of four languages.', 'Le football africain décortiqué, un épisode distinct dans chacune des quatre langues.', 'Soka la Afrika likichambuliwa, kipindi tofauti kwa kila lugha kati ya nne.', 'O futebol africano destrinchado, um episódio próprio em cada um dos quatro idiomas.'),
   ['podcast', 'listen'], False),
