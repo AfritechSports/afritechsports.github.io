@@ -61,3 +61,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
 - Every page keeps the Home link, the menu bar and the phone bottom bar with Home.
 - Whatever Afritech is running live (now the U-17 Tournament Desk, until 14 Dec 2026) stands out at the top of every page through the header live bar.
+
+## Blocked items in one section (Andrew, 23 Nov 2026, applies to every chat, project and task)
+- Anything that did not open or work (a file, PDF, page, tool, login, connector, permission) and everything left undone because of it goes in **one section** of the reply, headed **"Blocked: for you to deal with"**. One line each: what it is, why it failed, what it holds up, and the fix or next step. Never scatter these through the rest of the reply.
+- Place it after the notes and before the Gatekeeper questions, which stay last. If nothing was blocked, leave the section out.
