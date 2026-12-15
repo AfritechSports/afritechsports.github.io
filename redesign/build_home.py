@@ -409,9 +409,9 @@ def _news_slide(it, first):
     else:
         ext = ' target="_blank" rel="noopener"' if h.startswith('http') else ''
         caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
-    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}" style="--bg:url(\'{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
+    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}" style="--bg:url(\'/{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
 def _photo_slide(p, a, first):
-    return f'<figure class="hs{" on" if first else ""}" style="--bg:url(\'{p}\')"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
+    return f'<figure class="hs{" on" if first else ""}" style="--bg:url(\'/{p}\')"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
 _order = []
 _ph = list(HERO_PHOTOS)
 _nw = list(_fresh)
