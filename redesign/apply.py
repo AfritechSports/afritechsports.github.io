@@ -13,7 +13,7 @@ def apply(out):
     for d in ("fonts", "media", "work", "photos"):  # fonts: Montserrat only (SIL OFL 1.1)
         shutil.copytree(HERE / "assets" / d, out / "assets" / d, dirs_exist_ok=True)
     # 2. inner pages: theme colour + font preload, technology slideshows
-    for f in ["technology/index.html", "advisory/index.html", "innovation/index.html", "news/index.html", "privacy/index.html"]:
+    for f in ["technology/index.html", "advisory/index.html", "innovation/index.html", "news/index.html", "pitch-3d/index.html", "privacy/index.html"]:
         p = out / f; s = p.read_text(encoding="utf-8")
         if "theme-color" not in s: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="theme-color" content="#041448">', 1)
         if "mont-800.woff2" not in s: s = s.replace("</head>", '<link rel="preload" href="../assets/fonts/mont-800.woff2" as="font" type="font/woff2" crossorigin>\n</head>', 1)

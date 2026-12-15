@@ -340,6 +340,8 @@ def build_adv():
     b = [hero(EYEBROW, ADV["h1"], ADV["lead"]), '<div class="wrap">', newsbox("advisory", UI["latest"])]
     for s in ADV_SECTIONS:
         link = f'<a class="btn ghost sm" href="{s["link"][0]}" target="_blank" rel="noopener">{tri(s["link"][1])} →</a>' if s["link"] else ""
+        if s.get("more"):
+            link += f'<a class="btn ghost sm" href="{s["more"][0]}">{tri(s["more"][1])} →</a>'
         extra = ""
         if s["id"] == "education":
             cards = []
@@ -354,7 +356,8 @@ def build_adv():
             cred = f'<p class="film-credit">{tri(s["credit"])}</p>' if s.get("credit") else ""
             b.append(f'<section class="sec media" id="{s["id"]}"><div><video controls playsinline preload="none" poster="../assets/media/{poster}" aria-label="{E(alt)}" style="width:100%;border-radius:12px;display:block"><source src="../assets/media/{v}" type="video/mp4"></video>{cred}</div><div>{inner}</div></section>')
         elif s.get("img"):
-            b.append(f'<section class="sec media" id="{s["id"]}"><img src="../assets/img/{s["img"][0]}" alt="{E(s["img"][1])}" loading="lazy"><div>{inner}</div></section>')
+            alt4 = "".join(f' data-alt-{l}="{E(s["img"][2][l])}"' for l, _ in LANGS) if len(s["img"]) > 2 else ""
+            b.append(f'<section class="sec media" id="{s["id"]}"><img src="../assets/img/{s["img"][0]}" alt="{E(s["img"][1])}"{alt4} loading="lazy"><div>{inner}</div></section>')
         else:
             b.append(f'<section class="sec" id="{s["id"]}">{inner}</section>')
     b.append(band() + f'<a class="back" href="../">{tri(UI["home"])}</a></div>')
@@ -480,6 +483,64 @@ def build_news():
          band() + f'<a class="back" href="../">{tri(UI["home"])}</a></div>']
     write("news/index.html", page("news/", NEWS_UI["title"], NEWS_UI["desc"], "".join(b), "../", "news"))
 
+# 3D pitch analyses (move plan, 15 Dec 2026): one index built from MatchIQ's published list, so a new
+# analysis joins here on the next build. data/pitch3d.json is the copy used when the list cannot be read.
+P3_URL = MIQ + "pitch-3d/analyses.json"
+P3_UI = {
+ "title": "3D pitch analyses | Afritech Sports",
+ "desc": "Real African football matches rebuilt on a 3D pitch by Afritech Sports MatchIQ, with the threat each pass added and the coaching point each passage raises.",
+ "eyebrow": L("MatchIQ · 3D pitch analyses", "MatchIQ · analyses sur terrain 3D", "MatchIQ · uchambuzi kwenye uwanja wa 3D", "MatchIQ · análises em campo 3D"),
+ "h1": L("Matches rebuilt on a 3D pitch, for coaches and analysts",
+         "Des matchs reconstruits sur un terrain 3D, pour les entraîneurs et les analystes",
+         "Mechi zilizojengwa upya kwenye uwanja wa 3D, kwa makocha na wachambuzi",
+         "Partidas reconstruídas num campo 3D, para treinadores e analistas"),
+ "lead": L("Each analysis replays the key passages of a real match on a 3D pitch, with the threat each pass added and the coaching point it raises. Open one on your phone, then talk to us about your own matches.",
+           "Chaque analyse rejoue les séquences clés d’un vrai match sur un terrain 3D, avec la menace apportée par chaque passe et le point de coaching qu’elle soulève. Ouvrez-en une sur votre téléphone, puis parlez-nous de vos propres matchs.",
+           "Kila uchambuzi unarudia matukio muhimu ya mechi halisi kwenye uwanja wa 3D, ukionyesha tishio lililoongezwa na kila pasi na funzo la ukocha linalotokana nayo. Fungua mmoja kwenye simu yako, kisha zungumza nasi kuhusu mechi zako.",
+           "Cada análise reproduz os lances-chave de uma partida real num campo 3D, com a ameaça que cada passe acrescentou e o ponto de treino que ele levanta. Abra uma no celular e depois fale com a gente sobre as suas partidas."),
+ "list_h": L("Every 3D analysis, newest first", "Toutes les analyses 3D, de la plus récente à la plus ancienne", "Uchambuzi wote wa 3D, mpya kwanza", "Todas as análises 3D, da mais recente para a mais antiga"),
+ "open": L("Open the 3D analysis", "Ouvrir l’analyse 3D", "Fungua uchambuzi wa 3D", "Abrir a análise 3D"),
+ "passages": L("passages", "séquences", "matukio", "lances"),
+ "note": L("Analyses marked \"Tagged by eye\" were placed by hand from match highlights, accurate to about 5 metres. Our newer analyses are tagged automatically.",
+           "Les analyses marquées « Relevé à l’œil » ont été placées à la main à partir des résumés du match, avec une précision d’environ 5 mètres. Nos analyses plus récentes sont relevées automatiquement.",
+           "Uchambuzi ulioandikwa \"Alama kwa macho\" uliwekwa kwa mkono kutoka kwenye muhtasari wa mechi, kwa usahihi wa takriban mita 5. Uchambuzi wetu mpya zaidi huwekwa alama kiotomatiki.",
+           "As análises marcadas como \"Marcação a olho\" foram feitas à mão a partir dos melhores momentos da partida, com precisão de cerca de 5 metros. Nossas análises mais recentes são marcadas automaticamente."),
+ "topic": L("a 3D pitch analysis of our matches", "une analyse sur terrain 3D de nos matchs", "uchambuzi wa uwanja wa 3D wa mechi zetu", "uma análise em campo 3D das nossas partidas"),
+}
+def pitch3d_list():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(P3_URL, timeout=8) as r:
+            data = _json.loads(r.read().decode("utf-8"))
+        src = "MatchIQ"
+    except Exception:
+        data = _json.load(open(os.path.join(ROOT, "data/pitch3d.json"), encoding="utf-8"))
+        src = "data/pitch3d.json"
+    items = sorted(data["analyses"], key=lambda a: a["date"], reverse=True)
+    for a in items:
+        for k in ("fixture", "competition", "meta", "lead", "tag", "alt"):
+            if set(a[k]) != {"en", "fr", "sw", "pt"}:
+                raise SystemExit(f"3D analysis {a['url']}: '{k}' is not in all four languages")
+    print(f"3D analyses: {len(items)} from {src}")
+    return items
+def p3_href(url, l):
+    return url if l == "en" else url.replace(MIQ, MIQ + l + "/", 1)
+def build_pitch3d():
+    esc = lambda d: {l: E(v) for l, v in d.items()}
+    b = [hero(P3_UI["eyebrow"], P3_UI["h1"], P3_UI["lead"], "", P3_UI["topic"]), '<div class="wrap">', f'<h2>{tri(P3_UI["list_h"])}</h2>']
+    for a in pitch3d_list():
+        alt = a["alt"]
+        links = "".join(f'<span class="t t-{l}" lang="{l}"><a class="btn ghost sm" href="{E(p3_href(a["pitch"], l))}" target="_blank" rel="noopener">{P3_UI["open"][l]} →</a></span>' for l, _ in LANGS)
+        img = (f'<a href="{E(a["pitch"])}" target="_blank" rel="noopener" style="display:block;min-width:0"><img src="{E(a["poster"])}" alt="{E(alt["en"])}" style="width:100%;height:auto;aspect-ratio:16/10;display:block;border-radius:12px" '
+               + "".join(f'data-alt-{l}="{E(alt[l])}" ' for l, _ in LANGS) + 'loading="lazy" width="1000" height="625"></a>')
+        inner = (f'<span class="tag">{tri(esc(a["competition"]))}</span><h3 style="font-size:28px;margin-top:6px">{tri(esc(a["fixture"]))}</h3>'
+                 f'<p style="margin:6px 0 0">{tri(esc(a["lead"]))}</p>'
+                 f'<p class="note">{tri(esc(a["meta"]))} · {a["passages"]} {tri(P3_UI["passages"])} · {tri(esc(a["tag"]))}</p>'
+                 f'<div class="acts">{links}{pickbtn("wa sm", UI["msg"], "", P3_UI["topic"])}</div>')
+        b.append(f'<section class="sec media">{img}<div>{inner}</div></section>')
+    b.append(f'<p class="note">{tri(P3_UI["note"])}</p>' + band("", P3_UI["topic"]) + f'<a class="back" href="../">{tri(UI["home"])}</a></div>')
+    write("pitch-3d/index.html", page("pitch-3d/", P3_UI["title"], P3_UI["desc"], "".join(b), "../", "advisory"))
+
 REDIRECTS = {"clubs/": "advisory/", "talent/": "advisory/#cv", "agents/": "advisory/#scouting", "federations/": "advisory/#analytics"}
 def build_redirects():
     for old, new in REDIRECTS.items():
@@ -494,9 +555,9 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_news(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_news(); build_pitch3d(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "pitch-3d/", "privacy/"]) + "</urlset>\n")
     write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: andrewrukidi@gmail.com\n")
     write(".nojekyll", "")
     # Google Search Console ownership file (Andrew, 27 Nov 2026): must stay, or the property loses verification
