@@ -174,3 +174,8 @@ arm();setTimeout(arm,500)}catch(e){}})();
 var now=new Date(Date.now()+3*36e5),s=new Date(r.start+'T00:00:00Z'),w=Math.floor((now-s)/6048e5),n=r.photos.length,p=r.photos[((w%n)+n)%n];
 var pre=(i.getAttribute('src')||'').split('assets/')[0];if(i.getAttribute('src')!==pre+p[0]){i.src=pre+p[0];['en','fr','sw','pt'].forEach(function(k,j){i.setAttribute('data-alt-'+k,p[j+1])});
 var l=(document.documentElement.lang||'en').slice(0,2);i.alt=i.getAttribute('data-alt-'+l)||p[1];i.classList.remove('tall')}}catch(e){}})();
+// 3D pitch analyses: the list comes from the MatchIQ library's 3d/index.json, so new matches join on their own
+(function(){try{var d=document,u=d.querySelector('[data-p3d]');if(!u||!window.fetch)return;
+fetch(u.getAttribute('data-p3d')).then(function(r){return r.json()}).then(function(j){var L=['en','fr','sw','pt'];
+function t(o){return L.map(function(l){var s=d.createElement('span');s.className='t t-'+l;s.lang=l;s.textContent=o[l]||o.en;return s.outerHTML}).join('')}
+u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(function(l){return '<a class="t t-'+l+'" lang="'+l+'" target="_blank" rel="noopener" href="'+m.url[l]+'"><b>'+(m.title[l]||m.title.en)+'</b></a>'}).join('')+'<br><small>'+t(m.when)+'</small></li>'}).join('');u.hidden=false}).catch(function(){})}catch(e){}})();

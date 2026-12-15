@@ -348,6 +348,9 @@ def build_adv():
                 act = pickbtn("wa sm", UI["interest"], "", ev["h"] if isinstance(ev["h"], dict) else {l: ev["h"] for l, _ in LANGS}) if ev["status"] == "next" else ""
                 cards.append(f'<div class="evc"><div class="m">{tri(ev["date"])} · {tri(ev["kind"])}</div><span class="s {ev["status"]}">{tri(st)}</span><h3>{tri(ev["h"])}</h3><div class="m" style="text-transform:none;letter-spacing:0">{ev["with"]}</div><p style="margin:8px 0">{tri(ev["p"])}</p>{"".join(f'<figure class="evvid" style="margin:12px 0 0"><video controls playsinline preload="metadata" aria-label="{E(cap["en"])}" style="width:100%;border-radius:12px;display:block;background:#0E1B3F"><source src="../assets/media/{vf}" type="video/mp4"></video><figcaption class="film-credit">{tri(cap)}</figcaption><p class="src" style="font-size:13px;margin:4px 0 0;opacity:.8">{tri(VCRED)}</p></figure>' for vf, cap in ev.get("videos", []))}{act}</div>')
             extra = f'<div class="ev">{"".join(cards)}</div><p class="note">{tri(CONF)}</p>'
+        if s.get("feed"):  # list filled from another Afritech site's JSON feed; the link below is the fallback
+            fu, iu, il = s["feed"]
+            extra += f'<ul class="p3dfeed" data-p3d="{fu}" hidden></ul><p style="margin:10px 0 0"><a href="{iu}" target="_blank" rel="noopener">{tri(il)} →</a></p>'
         inner = f'<span class="tag">{tri(s["tag"])}</span><h3 style="font-size:28px;margin-top:6px">{tri(s["h"])}</h3><p style="margin:6px 0 0">{tri(s["p"])}</p>{extra}<div class="acts">{link}{pickbtn("wa sm", UI["msg"], "", s["topic"])}</div>'
         if s.get("video"):
             v, poster, alt = s["video"]
