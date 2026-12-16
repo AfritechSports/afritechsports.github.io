@@ -23,7 +23,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Body text is never under 16px on a phone.
 
 ### Navigation (4 Dec 2026, gate 6D)
-- One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Tournament Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home, Free match read and Talk to us (Andrew, 16 Dec 2026, Gatekeeper 1D; Free match read opens the WhatsApp picker with that topic).
+- One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Intercontinental Cup Desk, U-17 Tournament Desk, 1. HNL Juniori Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home, Free match read and Talk to us (Andrew, 16 Dec 2026, Gatekeeper 1D; Free match read opens the WhatsApp picker with that topic).
 - A link to a section inside a folded block opens the fold (site_extra.js), so old links such as advisory/#cv keep working.
 - The menu bar shows on every laptop and desktop from 900px wide (compact from 900 to 1079px); the Menu button with its word "Menu" is only for narrower screens (Andrew, 16 Dec 2026: "the desktop has no menu bar"). Check 900, 1000, 1080 and 1280px in all five languages after any change to the bar.
 
@@ -95,3 +95,9 @@ context and judge it on what it says.
 - Hype words stay out (tapestry, game-changer, unlock, leverage, seamless). Em
   dashes stay out unless Andrew lifts that rule.
 - Full rules: the afritech-anti-ai-writing-os and afritech-editor skills.
+
+## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
+In his words: "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section. All desks get equal treatment across board and should be easy to find and not buried somewhere in and on the website."
+- One desk list, same order and wording on every Afritech site and in every language: Intercontinental Cup Desk · U-17 Tournament Desk · 1. HNL Juniori Desk · CV Desk · MatchIQ. It lives in the home site's DESK_LIST (redesign/site_chrome.py) and in DESKS in each shared bar (Tournament Desk src/sitebar.py, CV Desk tools/sitebar.py, MatchIQ assets/sitebar.py). A new desk goes into all four in the same session.
+- A desk link on a page in another language opens that desk's copy in the same language where one exists (the CV Desk switches language in place).
+- Every desk exists in every language the site offers: the Juniori desk is in English, Croatian, French, Kiswahili and Brazilian Portuguese (hnl-juniori/<lang>/, dictionaries src/i18n/juniori_hr.py and juniori_tr.py; a missing word stops the build and is listed in src/i18n/missing-juniori-<lang>.txt).

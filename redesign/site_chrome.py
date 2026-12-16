@@ -38,13 +38,17 @@ SERVICES = [
   ('What we build and run ourselves', 'Ce que nous construisons et faisons vivre', 'Tunachojenga na kuendesha wenyewe', 'O que criamos e operamos'),
   [('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Mesas de torneio')),
    ('#nations', ('Africa’s ten at the U-17 World Cup', 'Les dix d’Afrique au Mondial U-17', 'Kumi wa Afrika Kombe la Dunia U-17', 'As dez da África na Copa Sub-17')),
+   ('#juniori', ('1. HNL Juniori desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Mesa da 1. HNL Juniori')),
    ('#podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'))]),
 ]
+import json as _json, html as _html
 DESK_LIST = [
  (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Mesa da Copa Intercontinental'),
   ('Every goal as an analysis film, in four languages', 'Chaque but en film d’analyse, en quatre langues', 'Kila bao kama filamu ya uchambuzi, kwa lugha nne', 'Cada gol em filme de análise, em quatro idiomas')),
- (DESK + 'qatar-u17-2026/', ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio'),
+ (DESK + 'qatar-u17-2026/', ('U-17 Tournament Desk', 'Desk Tournoi U-17', 'Dawati la Mashindano U-17', 'Mesa do Torneio Sub-17'),
   ('Every match of Africa’s ten at the U-17 World Cup', 'Chaque match des dix nations africaines au Mondial U-17', 'Kila mechi ya timu kumi za Afrika kwenye Kombe la Dunia U-17', 'Cada jogo das dez seleções africanas na Copa Sub-17')),
+ (DESK + 'hnl-juniori/', ('1. HNL Juniori Desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Mesa da 1. HNL Juniori'),
+  ('Croatia’s under-19 league: table, results and every club', 'Le championnat croate des moins de 19 ans : classement, résultats et chaque club', 'Ligi ya Kroatia ya chini ya miaka 19: msimamo, matokeo na kila klabu', 'A liga croata sub-19: classificação, resultados e todos os clubes')),
  ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'),
   ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
  ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
@@ -61,7 +65,6 @@ W_ABOUT = ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')
 W_TALK = ('Talk to us', 'Parlons-en', 'Ongea nasi', 'Fale com a gente')
 # phone bottom bar, third button (Andrew, 16 Dec 2026, Gatekeeper 1D): wording as the free match read offer on Advisory
 W_READ = ('Free match read', 'Lecture de match gratuite', 'Uchambuzi wa mechi bure', 'Leitura de partida grátis')
-import json as _json, html as _html
 MB_READ_TOPIC = _html.escape(_json.dumps(dict(zip(('en', 'fr', 'sw', 'pt'), ('a free match read',) + W_READ[1:])), ensure_ascii=False), quote=True)
 W_LANG = ('Language', 'Langue', 'Lugha', 'Idioma')
 CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254723859787">+254 723 859 787</a> · '
