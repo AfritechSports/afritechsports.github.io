@@ -16,8 +16,8 @@ ITEMS = [
  ('about/', ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')),
 ]
 DESKS = [('https://afritech-advisory.github.io/afritech-matchiq/', 'MatchIQ'),
-         (DESK, ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio')),
-         ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'))]
+         (DESK, ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Central do Torneio')),
+         ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'))]
 
 # v7 (4 Dec 2026, gate 6D): one menu bar on every page. Home · What we do ▾ · Our desks ▾ · News · About · language ▾ · Talk to us.
 # Phones get the same groups in the Menu panel. Services link straight to their section on the pillar page.
@@ -36,20 +36,20 @@ SERVICES = [
    ('#education', ('Workshops and webinars', 'Ateliers et webinaires', 'Warsha na semina za mtandaoni', 'Workshops e webinars'))]),
  ('innovation/', ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
   ('What we build and run ourselves', 'Ce que nous construisons et faisons vivre', 'Tunachojenga na kuendesha wenyewe', 'O que criamos e operamos'),
-  [('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Mesas de torneio')),
+  [('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Centrais de torneio')),
    ('#nations', ('Africa’s ten at the U-17 World Cup', 'Les dix d’Afrique au Mondial U-17', 'Kumi wa Afrika Kombe la Dunia U-17', 'As dez da África na Copa Sub-17')),
-   ('#juniori', ('1. HNL Juniori desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Mesa da 1. HNL Juniori')),
+   ('#juniori', ('1. HNL Juniori desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Central da 1. HNL Juniori')),
    ('#podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'))]),
 ]
 import json as _json, html as _html
 DESK_LIST = [
- (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Mesa da Copa Intercontinental'),
+ (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Central da Copa Intercontinental'),
   ('Every goal as an analysis film, in four languages', 'Chaque but en film d’analyse, en quatre langues', 'Kila bao kama filamu ya uchambuzi, kwa lugha nne', 'Cada gol em filme de análise, em quatro idiomas')),
- (DESK + 'qatar-u17-2026/', ('U-17 Tournament Desk', 'Desk Tournoi U-17', 'Dawati la Mashindano U-17', 'Mesa do Torneio Sub-17'),
+ (DESK + 'qatar-u17-2026/', ('U-17 Tournament Desk', 'Desk Tournoi U-17', 'Dawati la Mashindano U-17', 'Central de Análise do Mundial Sub-17'),
   ('Every match of Africa’s ten at the U-17 World Cup', 'Chaque match des dix nations africaines au Mondial U-17', 'Kila mechi ya timu kumi za Afrika kwenye Kombe la Dunia U-17', 'Cada jogo das dez seleções africanas na Copa Sub-17')),
- (DESK + 'hnl-juniori/', ('1. HNL Juniori Desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Mesa da 1. HNL Juniori'),
+ (DESK + 'hnl-juniori/', ('1. HNL Juniori Desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Central da 1. HNL Juniori'),
   ('Croatia’s under-19 league: table, results and every club', 'Le championnat croate des moins de 19 ans : classement, résultats et chaque club', 'Ligi ya Kroatia ya chini ya miaka 19: msimamo, matokeo na kila klabu', 'A liga croata sub-19: classificação, resultados e todos os clubes')),
- ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'),
+ ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'),
   ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
  ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
   ('Match analysis you can open on a phone', 'Analyse de match à ouvrir sur téléphone', 'Uchambuzi wa mechi unaofunguka kwenye simu', 'Análise de jogo para abrir no celular')),
@@ -59,7 +59,7 @@ LANG_NAMES = [('en', 'English'), ('fr', 'Français'), ('sw', 'Kiswahili'), ('pt'
 LANG_PICK = LANG_NAMES + [('hr', 'Hrvatski')]
 W_HOME = ('Home', 'Accueil', 'Nyumbani', 'Início')
 W_WHAT = ('What we do', 'Ce que nous faisons', 'Tunachofanya', 'O que fazemos')
-W_DESKS = ('Our desks', 'Nos desks', 'Madawati yetu', 'Nossas mesas')
+W_DESKS = ('Our desks', 'Nos desks', 'Madawati yetu', 'Nossas centrais de análise')
 W_NEWS = ('News', 'Actualités', 'Habari', 'Notícias')
 W_ABOUT = ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')
 W_TALK = ('Talk to us', 'Parlons-en', 'Ongea nasi', 'Fale com a gente')
@@ -105,7 +105,7 @@ def header(base, active):
            f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-l">{t("Menu", "Menu", "Menyu", "Menu")}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div>\n'
            f'<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t("Live", "En direct", "Moja kwa moja", "Ao vivo")}<b>{t("U-17 World Cup · Qatar 2026", "Coupe du monde U-17 · Qatar 2026", "Kombe la Dunia U-17 · Qatar 2026", "Copa Sub-17 · Catar 2026")}</b></a>\n'
            f'<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk" tabindex="0"><div class="lb-run"></div></div>\n'
-           f'<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t("Open the desk", "Ouvrir le desk", "Fungua dawati", "Abrir a mesa")} →</a></div></div></header>\n')
+           f'<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t("Open the desk", "Ouvrir le desk", "Fungua dawati", "Abrir a central")} →</a></div></div></header>\n')
     mbar = (f'<div class="mbar"><a href="{home}" class="mb-home">{t(*W_HOME)}</a><button type="button" class="mb-read" data-pick="club" data-topic=\'{MB_READ_TOPIC}\'>{t(*W_READ)}</button><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t(*W_TALK)}</button></div>')
     return top + menu + '\n' + mbar
 
