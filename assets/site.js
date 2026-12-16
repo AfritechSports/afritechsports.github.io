@@ -5,11 +5,12 @@ var A=window.AFTS,ok={en:1,fr:1,sw:1,pt:1,hr:1};
 function lang(){var c=document.querySelector('.lr:checked');return c?c.id.slice(2):'en'}
 function T(o){return o[lang()]||o.en}
 function src(){var m=/[?&]src=([a-z0-9_-]+)/i.exec(location.search);return m?m[1].toLowerCase():''}
-// language
+// language: every desk link opens that desk's copy in the reader's language (Andrew, 16 Dec 2026)
+function deskL(v){var T='https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/',M='https://afritech-advisory.github.io/afritech-matchiq/',J=T+'hnl-juniori/';document.querySelectorAll('a[href^="https://afritech-advisory.github.io/"]').forEach(function(a){var e=a.getAttribute('data-en')||a.getAttribute('href'),h=e,p=e.split(/[?#]/)[0],r;a.setAttribute('data-en',e);if(v!=='en'&&/\/$/.test(p)){if(e.indexOf(J)===0){r=e.slice(J.length);if(!/^(hr|fr|sw|pt)\//.test(r))h=J+v+'/'+r}else if(v!=='hr'&&e.indexOf(T)===0){r=e.slice(T.length);if(!/^(fr|sw|pt|app)\//.test(r))h=T+v+'/'+r}else if(v!=='hr'&&e.indexOf(M)===0){r=e.slice(M.length);if(!/^(fr|sw|pt)\//.test(r))h=M+v+'/'+r}}a.setAttribute('href',h)})}
 try{var k=null,m=/[?&]lang=(en|fr|sw|pt|hr)/.exec(location.search);if(m)k=m[1];var pl=document.body.getAttribute('data-lang'),own=document.referrer.indexOf(location.host)>0;if(!k&&pl&&!own)k=pl;if(!k){try{k=localStorage.getItem('afts-lang')}catch(e){}}if(!k&&pl)k=pl;
 if(!k||!ok[k]){var l=(navigator.language||'').toLowerCase();k=l.indexOf('fr')===0?'fr':l.indexOf('sw')===0?'sw':l.indexOf('pt')===0?'pt':(l.indexOf('hr')===0||l.indexOf('bs')===0)?'hr':'en'}
-var r=document.getElementById('l-'+k);if(r)r.checked=true;document.documentElement.lang=k;
-document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){var v=this.id.slice(2);document.documentElement.lang=v;try{localStorage.setItem('afts-lang',v)}catch(e){};try{if(document.body.hasAttribute('data-page'))history.replaceState(null,'',(v==='en'?'./':v+'.html')+location.search+location.hash)}catch(e){};fillPicker()})})}catch(e){}
+var r=document.getElementById('l-'+k);if(r)r.checked=true;document.documentElement.lang=k;deskL(k);
+document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){var v=this.id.slice(2);document.documentElement.lang=v;try{localStorage.setItem('afts-lang',v)}catch(e){};try{if(document.body.hasAttribute('data-page'))history.replaceState(null,'',(v==='en'?'./':v+'.html')+location.search+location.hash)}catch(e){};deskL(v);fillPicker()})})}catch(e){}
 // keep ?src on internal links
 try{var s=src();if(s)document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||/^(https?:|mailto:|tel:|#|data:)/i.test(h))return;var p=h.split('#');a.setAttribute('href',p[0]+(p[0].indexOf('?')<0?'?':'&')+'src='+s+(p.length>1?'#'+p[1]:''))})}catch(e){}
 // news: 7 days on the home page, all items on the pillar page
