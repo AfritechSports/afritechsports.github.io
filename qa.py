@@ -7,8 +7,8 @@ async def main():
     pg=await b.new_page(viewport={"width":375,"height":800})
     pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.on("popup",lambda pp:errs.append("POPUP "+pp.url))
-    for path in ["","technology/","advisory/","innovation/","privacy/"]:
-      for l in ["en","fr","sw","pt"]:
+    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/"]:
+      for l in ["en","fr","sw","pt","hr"]:
         await pg.goto(B+path+"?lang="+l);await pg.wait_for_timeout(150)
         ow=await pg.evaluate("document.documentElement.scrollWidth")
         # visible text in other languages?
@@ -16,6 +16,12 @@ async def main():
         hidden=await pg.evaluate("""(l)=>[...document.querySelectorAll('.t-'+l)].filter(e=>e.offsetParent===null&&!e.closest('.modal')&&!e.closest('[hidden]')).length""",l)
         news=await pg.evaluate("document.querySelectorAll('.ni').length")
         print(path or "home",l,"w",ow,"wrongLang",bad,"hiddenOwn",hidden,"news",news)
+    # one address per language (16 Dec 2026): each copy opens in its own language with no ?lang
+    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/"]:
+      for l in ["fr","sw","pt","hr"]:
+        await pg.goto(B+path+l+".html");await pg.wait_for_timeout(150)
+        st=await pg.evaluate("""(l)=>({on:document.querySelector('.lr:checked').id,lang:document.documentElement.lang,bad:[...document.querySelectorAll('.t')].filter(e=>(e instanceof SVGElement?getComputedStyle(e).display!=='none':e.offsetParent!==null)&&!e.classList.contains('t-'+l)).length,w:document.documentElement.scrollWidth})""",l)
+        print("url",path or "home",l,st)
     await pg.goto(B+"?lang=sw");await pg.screenshot(path="q-home-sw.png",full_page=True)
     await pg.goto(B+"technology/?lang=en");await pg.screenshot(path="q-tech.png",full_page=True)
     await pg.goto(B+"advisory/?lang=fr");await pg.screenshot(path="q-adv.png",full_page=True)

@@ -1379,3 +1379,18 @@ header.top7{position:sticky;top:0;z-index:30;background:rgba(238,241,247,.97)!im
 /* Technology page galleries: whole product photo on the card tint, no cropping of kits, cases or app screens */
 .gal{background:#E4EAF3!important}
 .gal .g{object-fit:contain!important;object-position:50% 50%!important}
+/* ---------- menu bar on every laptop and desktop (Andrew, 16 Dec 2026: "the desktop has no menu bar") ----------
+   The bar used to appear only from 1080px, so a laptop with display scaling, a zoomed or a half-width window
+   got a lone "+" button. Now the full bar shows from 900px (compact up to 1079px), and below that the button
+   always says "Menu", phones included. */
+@media (min-width:900px){.nav7{display:flex}.top7 .menu-btn{display:none}}
+@media (min-width:900px) and (max-width:1079px){
+.top7 .top-in{gap:4px;padding:8px 14px}
+.top7 .brand small{display:none}
+.top7 .brand b{font-size:18px!important}
+.n7,.dd7>summary{padding:0 8px;font-size:14px;gap:4px}
+.lang7>summary{padding:0 9px}
+.talk7{display:none!important}
+.dd7-what{width:min(720px,94vw)}}
+@media (max-width:899px){.top7 .mb-l{display:inline!important;font-size:17px!important;font-weight:800!important}}
+@media (max-width:370px){.top7 .mb-l{display:none!important}}
