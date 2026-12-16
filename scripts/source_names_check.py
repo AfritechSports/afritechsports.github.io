@@ -35,6 +35,9 @@ ALLOWED = [
     r"between UEFA and FIFA", r"UEFA (?:et|na|e) (?:la |a )?FIFA",
     r"Kombe la Dunia la Wanawake la FIFA(?: U-17)?", r"Coupe du monde féminine U-17 de la FIFA", r"Copa do Mundo Feminina Sub-17 da FIFA",
     r"FIFA U-17 Women's World Cup", r"FIFA [Pp]resident(?: Infantino)?", r"[Rr]ais wa FIFA", r"FIFA presidential",
+    # Croatian (16 Dec 2026): the same competition names and rules, as hr.py words them
+    r"FIFA Svjetsk\w* prvenstv\w*(?: za žene)?(?: U-17)?", r"FIFA Interkontinentaln\w* kup\w*",
+    r"FIFA naknad\w* za školovanje igrača", r"FIFA vašem klubu isplaćuje", r"FIFA Clearing House\w*",
     r"FIFA pays", r"la FIFA verse", r"FIFA inailipa", r"a FIFA paga", r"FIFA's Clearing House", r"Clearing House (?:de la|ya|da) FIFA",
     r"FIFA (?:code|codes)", r"code FIFA", r"código FIFA", r"msimbo wa FIFA",
 ]
