@@ -23,7 +23,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Body text is never under 16px on a phone.
 
 ### Navigation (4 Dec 2026, gate 6D)
-- One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Tournament Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home and Talk to us.
+- One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Tournament Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home, Free match read and Talk to us (Andrew, 16 Dec 2026, Gatekeeper 1D; Free match read opens the WhatsApp picker with that topic).
 - A link to a section inside a folded block opens the fold (site_extra.js), so old links such as advisory/#cv keep working.
 - The menu bar shows on every laptop and desktop from 900px wide (compact from 900 to 1079px); the Menu button with its word "Menu" is only for narrower screens (Andrew, 16 Dec 2026: "the desktop has no menu bar"). Check 900, 1000, 1080 and 1280px in all five languages after any change to the bar.
 

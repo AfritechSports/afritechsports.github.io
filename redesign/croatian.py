@@ -82,7 +82,23 @@ def strings_in(h):
     for m in re.finditer(r'\bdata-alt-en="([^"]*)"', h):
         if m.group(1).strip():
             found.append(html.unescape(m.group(1)))
+    for m in TOPIC.finditer(h):
+        d = _topic(m)
+        if d and d.get("en"):
+            found.append(d["en"])
     return found
+
+
+# WhatsApp topic on picker buttons: data-topic='{"en":..,"fr":..,"sw":..,"pt":..}' -> add "hr"
+TOPIC = re.compile(r"""data-topic=(['"])(.*?)\1""")
+
+
+def _topic(m):
+    try:
+        d = json.loads(html.unescape(m.group(2)))
+    except ValueError:
+        return None
+    return d if isinstance(d, dict) else None
 
 
 def add_hr_html(h, tr):
@@ -107,6 +123,13 @@ def add_hr_html(h, tr):
     # data-alt-en="..." -> also data-alt-hr="..."
     h = re.sub(r'\bdata-alt-en="([^"]*)"',
                lambda m: m.group(0) + (' data-alt-hr="%s"' % html.escape(tr(html.unescape(m.group(1))), quote=True) if m.group(1).strip() else ''), h)
+    def topic(m):
+        d = _topic(m)
+        if not d or not d.get("en") or "hr" in d:
+            return m.group(0)
+        d["hr"] = tr(d["en"])
+        return "data-topic='%s'" % html.escape(json.dumps(d, ensure_ascii=False), quote=True)
+    h = TOPIC.sub(topic, h)
     return h
 
 
