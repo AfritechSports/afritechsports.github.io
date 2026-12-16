@@ -100,6 +100,7 @@ a.card:hover{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,.2)}
 @media (min-width:820px){.prod{grid-template-columns:5fr 6fr}}
 .prod img{width:100%;height:100%;max-height:460px;object-fit:cover;background:#fff;min-height:220px}
 .prod .pb{padding:20px}
+.prod .pmatch{grid-column:1/-1;padding:20px;border-top:1px solid var(--line)}.pmatch h4{font-size:21px;margin:0 0 6px}.pm-grid{display:grid;gap:18px;margin-top:12px}@media (min-width:820px){.pm-grid{grid-template-columns:2fr 3fr}}.pm-shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.prod .pm-shots img{max-height:560px;min-height:0;height:auto;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line)}.pm-tw{overflow-x:auto}.pm-t{border-collapse:collapse;width:100%;font-size:16px}.pm-t th,.pm-t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.pm-t th.pm-rl,.pm-t thead th:first-child{text-align:left!important}.pm-t thead th{font-size:13px}.pm-note{font-size:16px}
 .prod dl{margin:10px 0 0}.prod dt{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin-top:12px}.prod dd{margin:4px 0 0}
 .steps{display:grid;gap:12px;grid-template-columns:1fr 1fr;counter-reset:s}
 @media (min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
@@ -323,6 +324,18 @@ def build_home():
     b.append("</div>" + band() + "</div>")
     write("index.html", page("", HOME["title"], HOME["desc"], "".join(b), ""))
 
+def match_block(m):
+    """A player's own sensor readings from real matches (Andrew, 16 Dec 2026), under the product it came from."""
+    if not m:
+        return ""
+    head = "".join(f'<th>{E(c)}</th>' for c in m["cols"])
+    rows = "".join(f'<tr><th scope="row" class="pm-rl" style="text-align:left">{tri(r[0])}</th>' + "".join(f"<td>{E(v)}</td>" for v in r[1:]) + "</tr>" for r in m["rows"])
+    imgs = "".join(f'<a href="../assets/work/{f}"><img src="../assets/work/{f}" alt="{E(a["en"])}" data-alt-en="{E(a["en"])}" data-alt-fr="{E(a["fr"])}" data-alt-sw="{E(a["sw"])}" data-alt-pt="{E(a["pt"])}" loading="lazy" width="540" height="2019"></a>' for f, a in m["imgs"])
+    return (f'<div class="pmatch" id="insait-joy-match"><h4>{tri(m["h"])}</h4><p>{tri(m["p"])}</p>'
+            f'<div class="pm-grid"><div class="pm-shots">{imgs}</div><div><div class="pm-tw"><table class="pm-t"><thead><tr><th></th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="pm-note">{tri(m["note"])}</p><div class="acts"><a class="btn ghost sm" href="{m["link"][0]}">{tri(m["link"][1])} →</a></div>'
+            f'<p class="src">{tri(m["src"])}</p></div></div></div>')
+
 def build_tech():
     b = [hero(EYEBROW, TECH["h1"], TECH["lead"], "club", L("sports technology", "la technologie sportive", "teknolojia ya michezo")), '<div class="wrap">', newsbox("technology", UI["latest"]), '<div style="height:22px"></div>']
     for p in PRODUCTS:
@@ -330,7 +343,7 @@ def build_tech():
         b.append(f"""<article class="prod" id="{p['id']}"><img src="../assets/img/{p['img']}" alt="{E(alt)}" loading="lazy" width="660" height="360"><div class="pb">
 <span class="tag">{tri(UI['nav_tech'])}</span><h3 style="font-size:28px">{p['name']}</h3><p style="margin:6px 0 0">{tri(p['what'])}</p>
 <dl><dt>{tri(p['sees_h'])}</dt><dd>{tri(p['sees'])}</dd><dt>{tri(p['suits_h'])}</dt><dd>{tri(p['suits'])}</dd></dl>
-<div class="acts">{pickbtn("wa sm", UI['quote'], "club", {l: p['name'] for l, _ in LANGS})}</div></div></article>""")
+<div class="acts">{pickbtn("wa sm", UI['quote'], "club", {l: p['name'] for l, _ in LANGS})}</div></div>{match_block(p.get("match"))}</article>""")
     b.append(f'<h2>{tri(TECH["how_h"])}</h2><div class="steps">')
     for t, p in TECH["how"]:
         b.append(f'<div class="st"><b>{tri(t)}</b>{tri(p)}</div>')
