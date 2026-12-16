@@ -834,7 +834,7 @@ HR = {
 "training, webinars or workshops": "obuci, webinarima ili radionicama",
 # Anwar Suljić shin guard readings on the INSAIT JOY section (16 Dec 2026)
 'In a real match: Anwar Suljić, NK Trnje U19': 'Na pravoj utakmici: Anwar Suljić, NK Trnje U19',
-"Anwar, a right winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.": 'Anwar, desno krilo u Prvoj HNL juniora, nosi ove štitnike na utakmicama. Ovo su očitanja senzora s dvije njegove utakmice, onako kako ih prikazuje aplikacija.',
+"Anwar, a winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.": 'Anwar, krilo u Prvoj HNL juniora, nosi ove štitnike na utakmicama. Ovo su očitanja senzora s dvije njegove utakmice, onako kako ih prikazuje aplikacija.',
 'Time recorded by the sensor': 'Vrijeme koje je senzor zabilježio',
 'Distance covered': 'Pretrčana udaljenost',
 'Distance per minute': 'Udaljenost u minuti',

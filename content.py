@@ -221,9 +221,9 @@ PRODUCTS = [
   # profile (GPS/EPTS tab). Numbers copied from the app screens he shared; the same record is in the CV Desk page.
   "match": {
    "h": L("In a real match: Anwar Suljić, NK Trnje U19", "En match : Anwar Suljić, NK Trnje U19", "Kwenye mechi halisi: Anwar Suljić, NK Trnje U19"),
-   "p": L("Anwar, a right winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.",
-          "Anwar, ailier droit dans le premier championnat croate des moins de 19 ans, porte ces protège-tibias en match. Voici les relevés du capteur sur deux de ses matchs, tels que l'application les donne.",
-          "Anwar, winga wa kulia katika ligi kuu ya vijana chini ya miaka 19 ya Croatia, huvaa vilinda-muundi hivi kwenye mechi zake. Hizi ni takwimu za kihisi kutoka mechi zake mbili, kama programu inavyoziripoti."),
+   "p": L("Anwar, a winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.",
+          "Anwar, ailier dans le premier championnat croate des moins de 19 ans, porte ces protège-tibias en match. Voici les relevés du capteur sur deux de ses matchs, tels que l'application les donne.",
+          "Anwar, winga katika ligi kuu ya vijana chini ya miaka 19 ya Croatia, huvaa vilinda-muundi hivi kwenye mechi zake. Hizi ni takwimu za kihisi kutoka mechi zake mbili, kama programu inavyoziripoti."),
    "cols": ["NK Trnje 2-1 NK Lokomotiva · 28.11.2026", "NK Trnje 2-0 NK Osijek · 6.12.2026"],
    "rows": [
     (L("Time recorded by the sensor", "Durée enregistrée par le capteur", "Muda uliorekodiwa na kihisi"), "100:14", "7:57"),

@@ -221,7 +221,7 @@ PT = {
 "https://open.spotify.com/episode/2ITDJfRSotz97EZWlkEEuF": "https://open.spotify.com/episode/5yOupUSWXYQ1j95IiS8hvU",
 # Anwar Suljić shin guard readings on the INSAIT JOY section (16 Dec 2026)
 'In a real match: Anwar Suljić, NK Trnje U19': 'Em jogo de verdade: Anwar Suljić, NK Trnje Sub-19',
-"Anwar, a right winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.": 'Anwar, ponta-direita da principal liga sub-19 da Croácia, usa as caneleiras nos jogos. Estas são as leituras do próprio sensor em duas partidas, como o aplicativo as mostra.',
+"Anwar, a winger in Croatia's top under-19 league, wears the shin guards in his matches. These are the sensor's own readings from two of them, as the app reports them.": 'Anwar, ponta da principal liga sub-19 da Croácia, usa as caneleiras nos jogos. Estas são as leituras do próprio sensor em duas partidas, como o aplicativo as mostra.',
 'Time recorded by the sensor': 'Tempo registrado pelo sensor',
 'Distance covered': 'Distância percorrida',
 'Distance per minute': 'Distância por minuto',
