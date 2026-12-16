@@ -45,7 +45,7 @@ import json as _json, html as _html
 DESK_LIST = [
  (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Central da Copa Intercontinental'),
   ('Every goal as an analysis film, in four languages', 'Chaque but en film d’analyse, en quatre langues', 'Kila bao kama filamu ya uchambuzi, kwa lugha nne', 'Cada gol em filme de análise, em quatro idiomas')),
- (DESK + 'qatar-u17-2026/', ('U-17 Tournament Desk', 'Desk Tournoi U-17', 'Dawati la Mashindano U-17', 'Central do Torneio Sub-17'),
+ (DESK + 'qatar-u17-2026/', ('U-17 Tournament Desk', 'Desk Tournoi U-17', 'Dawati la Mashindano U-17', 'Central de Análise do Mundial Sub-17'),
   ('Every match of Africa’s ten at the U-17 World Cup', 'Chaque match des dix nations africaines au Mondial U-17', 'Kila mechi ya timu kumi za Afrika kwenye Kombe la Dunia U-17', 'Cada jogo das dez seleções africanas na Copa Sub-17')),
  (DESK + 'hnl-juniori/', ('1. HNL Juniori Desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Central da 1. HNL Juniori'),
   ('Croatia’s under-19 league: table, results and every club', 'Le championnat croate des moins de 19 ans : classement, résultats et chaque club', 'Ligi ya Kroatia ya chini ya miaka 19: msimamo, matokeo na kila klabu', 'A liga croata sub-19: classificação, resultados e todos os clubes')),
