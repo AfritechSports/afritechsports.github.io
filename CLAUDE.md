@@ -25,6 +25,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 ### Navigation (4 Dec 2026, gate 6D)
 - One menu bar on every page (redesign/site_chrome.py): Home · What we do ▾ (the three pillars and their services, each linking to its section) · Our desks ▾ (Tournament Desk, CV Desk, MatchIQ) · News · About us · language ▾ · Talk to us. Phones get the same groups in the Menu panel, and the bottom bar holds Home and Talk to us.
 - A link to a section inside a folded block opens the fold (site_extra.js), so old links such as advisory/#cv keep working.
+- The menu bar shows on every laptop and desktop from 900px wide (compact from 900 to 1079px); the Menu button with its word "Menu" is only for narrower screens (Andrew, 16 Dec 2026: "the desktop has no menu bar"). Check 900, 1000, 1080 and 1280px in all five languages after any change to the bar.
 
 ### Pillar pages (4 Dec 2026, gate 7D)
 - Six blocks, in this order (redesign/declutter.py): hero; What we do (one line per service, opened for the detail); Proof (3 to 6 pieces, more folded under "More of our work"); four steps; "Who are you?" shortcut; one "Talk to us".
@@ -56,7 +57,8 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 ## Content rules
 - Third parties only in source lines (Andrew, 10 Dec 2026, Gatekeeper 1D): data providers, broadcasters and outlets used as a source are named only in a `<p class="src">` source line or a Sources section, never in body text. Competition names, rules (training rewards, the Clearing House paying clubs), news about FIFA itself and the "Not affiliated" disclaimer are fine. `scripts/source_names_check.py` (same file as the desk's `tools/source_names_check.py`) runs at the end of `build.py` and stops the build otherwise.
 - Homepage holds only: hero, compact live desk (while a live event runs), the three pillars, "Who are you?" and one "Talk to us". Everything else lives on its pillar page (redesign/build_home.py, MOVES). Nothing is deleted, only moved.
-- Four languages on every new or changed text: English, Français, Kiswahili, Português (BR).
+- Five languages on every new or changed text: English, Français, Kiswahili, Português (BR) and Hrvatski (Andrew, 16 Dec 2026). Croatian lives in hr.py (English text, whitespace collapsed, mapped to Croatian); redesign/croatian.py adds it to every page after the build, and the build stops with out/missing-hr.txt if any text has no Croatian. Natives point out errors and we fix them; no separate review pass.
+- One address per language for search engines (Andrew, 16 Dec 2026, G4): every page also exists as fr.html, sw.html, pt.html and hr.html in its folder, with its own title, description, canonical and hreflang (redesign/seo_langs.py, titles in META). The sitemap lists all of them. A new page goes into PAGES and META there.
 - Keep: the "Who are you?" picker and its WhatsApp messages, the private Google Sheet tracking, GoatCounter, the Privacy page, robots.txt, sitemap.xml and google8651b71c765154ef.html.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
 - Every page keeps the Home link, the menu bar and the phone bottom bar with Home.

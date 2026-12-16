@@ -100,13 +100,13 @@ if(!A||!A.news)return;
 var items=A.news.filter(function(n){var h=typeof n.href==='string'?n.href:'';return /tournament-desk\/qatar-u17-2026/.test(h)}).sort(function(a,b){return a.date<b.date?1:-1});
 var base=document.body.getAttribute('data-base')||'';
 function L(){return (root.lang||'en').slice(0,2)}
-function fmt(d,l){try{return new Date(d+'T12:00:00Z').toLocaleDateString(l==='sw'?'sw-KE':l==='pt'?'pt-BR':l,{day:'numeric',month:'short'})}catch(e){return d}}
+function fmt(d,l){try{return new Date(d+'T12:00:00Z').toLocaleDateString(l==='sw'?'sw-KE':l==='pt'?'pt-BR':l==='hr'?'hr-HR':l,{day:'numeric',month:'short'})}catch(e){return d}}
 function paint(){var l=L();
 document.querySelectorAll('[data-desk-ticker] .lb-run').forEach(function(run){run.textContent='';var list=items.slice(0,6);if(!list.length)return;
 for(var k=0;k<2;k++)list.forEach(function(n){var a=document.createElement('a');a.href=n.href;a.target='_blank';a.rel='noopener';var s=document.createElement('small');s.textContent=fmt(n.date,l);a.appendChild(s);a.appendChild(document.createTextNode(n.h[l]||n.h.en));run.appendChild(a)});
 run.style.setProperty('--lb-dur',Math.max(90,list.length*22)+'s')});
 document.querySelectorAll('[data-desk-cards]').forEach(function(box){box.textContent='';items.slice(0,3).forEach(function(n,i){var a=document.createElement('a');a.className='dl-card';a.href=n.href;a.target='_blank';a.rel='noopener';
-var s=document.createElement('small');s.textContent=(i===0?({en:'Latest',fr:'Dernier',sw:'Mpya kabisa',pt:'Mais recente'}[l])+' · ':'')+fmt(n.date,l);var b=document.createElement('b');b.textContent=n.h[l]||n.h.en;var p=document.createElement('span');p.textContent=n.p[l]||n.p.en;var e=document.createElement('em');e.textContent={en:'Read the match report →',fr:'Lire le rapport →',sw:'Soma ripoti ya mechi →',pt:'Ler o relatório →'}[l];
+var s=document.createElement('small');s.textContent=(i===0?({en:'Latest',fr:'Dernier',sw:'Mpya kabisa',pt:'Mais recente',hr:'Najnovije'}[l])+' · ':'')+fmt(n.date,l);var b=document.createElement('b');b.textContent=n.h[l]||n.h.en;var p=document.createElement('span');p.textContent=n.p[l]||n.p.en;var e=document.createElement('em');e.textContent={en:'Read the match report →',fr:'Lire le rapport →',sw:'Soma ripoti ya mechi →',pt:'Ler o relatório →',hr:'Pročitajte izvještaj →'}[l];
 a.appendChild(s);a.appendChild(b);a.appendChild(p);a.appendChild(e);box.appendChild(a)})});
 document.querySelectorAll('[data-days-to]').forEach(function(el){var d=Math.ceil((Date.parse(el.getAttribute('data-days-to')+'T20:00:00+03:00')-Date.now())/864e5);el.textContent=d>0?d:0})}
 paint();document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(paint,0)})})})();
@@ -172,10 +172,10 @@ arm();setTimeout(arm,500)}catch(e){}})();
 /* Sports Technology card: this week's photo (changes every Monday, Doha time), even if the site was not rebuilt (Andrew, 6 Dec 2026) */
 (function(){try{var i=document.querySelector('img[data-rot]');if(!i)return;var r=JSON.parse(i.getAttribute('data-rot'));
 var now=new Date(Date.now()+3*36e5),s=new Date(r.start+'T00:00:00Z'),w=Math.floor((now-s)/6048e5),n=r.photos.length,p=r.photos[((w%n)+n)%n];
-var pre=(i.getAttribute('src')||'').split('assets/')[0];if(i.getAttribute('src')!==pre+p[0]){i.src=pre+p[0];['en','fr','sw','pt'].forEach(function(k,j){i.setAttribute('data-alt-'+k,p[j+1])});
+var pre=(i.getAttribute('src')||'').split('assets/')[0];if(i.getAttribute('src')!==pre+p[0]){i.src=pre+p[0];['en','fr','sw','pt','hr'].forEach(function(k,j){i.setAttribute('data-alt-'+k,p[j+1]||p[1])});
 var l=(document.documentElement.lang||'en').slice(0,2);i.alt=i.getAttribute('data-alt-'+l)||p[1];i.classList.remove('tall')}}catch(e){}})();
 // 3D pitch analyses: the list comes from the MatchIQ library's 3d/index.json, so new matches join on their own
 (function(){try{var d=document,u=d.querySelector('[data-p3d]');if(!u||!window.fetch)return;
-fetch(u.getAttribute('data-p3d')).then(function(r){return r.json()}).then(function(j){var L=['en','fr','sw','pt'];
+fetch(u.getAttribute('data-p3d')).then(function(r){return r.json()}).then(function(j){var L=['en','fr','sw','pt','hr'];
 function t(o){return L.map(function(l){var s=d.createElement('span');s.className='t t-'+l;s.lang=l;s.textContent=o[l]||o.en;return s.outerHTML}).join('')}
-u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(function(l){return '<a class="t t-'+l+'" lang="'+l+'" target="_blank" rel="noopener" href="'+m.url[l]+'"><b>'+(m.title[l]||m.title.en)+'</b></a>'}).join('')+'<br><small>'+t(m.when)+'</small></li>'}).join('');u.hidden=false}).catch(function(){})}catch(e){}})();
+u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(function(l){return '<a class="t t-'+l+'" lang="'+l+'" target="_blank" rel="noopener" href="'+(m.url[l]||m.url.en)+'"><b>'+(m.title[l]||m.title.en)+'</b></a>'}).join('')+'<br><small>'+t(m.when)+'</small></li>'}).join('');u.hidden=false}).catch(function(){})}catch(e){}})();

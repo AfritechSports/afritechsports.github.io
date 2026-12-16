@@ -44,13 +44,15 @@ DESK_LIST = [
  (DESK + 'intercontinental-cup-2026/', ('Intercontinental Cup Desk', 'Desk Coupe intercontinentale', 'Dawati la Kombe la Intercontinental', 'Mesa da Copa Intercontinental'),
   ('Every goal as an analysis film, in four languages', 'Chaque but en film d’analyse, en quatre langues', 'Kila bao kama filamu ya uchambuzi, kwa lugha nne', 'Cada gol em filme de análise, em quatro idiomas')),
  (DESK + 'qatar-u17-2026/', ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Mesa do Torneio'),
-  ('Live: the U-17 World Cup, match by match', 'En direct : le Mondial U-17, match par match', 'Hewani: Kombe la Dunia U-17, mechi kwa mechi', 'Ao vivo: a Copa Sub-17, jogo a jogo')),
+  ('Every match of Africa’s ten at the U-17 World Cup', 'Chaque match des dix nations africaines au Mondial U-17', 'Kila mechi ya timu kumi za Afrika kwenye Kombe la Dunia U-17', 'Cada jogo das dez seleções africanas na Copa Sub-17')),
  ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Mesa de Currículos'),
   ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
  ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
   ('Match analysis you can open on a phone', 'Analyse de match à ouvrir sur téléphone', 'Uchambuzi wa mechi unaofunguka kwenye simu', 'Análise de jogo para abrir no celular')),
 ]
 LANG_NAMES = [('en', 'English'), ('fr', 'Français'), ('sw', 'Kiswahili'), ('pt', 'Português')]
+# Croatian joined 16 Dec 2026; its text is added by redesign/croatian.py at the end of the build
+LANG_PICK = LANG_NAMES + [('hr', 'Hrvatski')]
 W_HOME = ('Home', 'Accueil', 'Nyumbani', 'Início')
 W_WHAT = ('What we do', 'Ce que nous faisons', 'Tunachofanya', 'O que fazemos')
 W_DESKS = ('Our desks', 'Nos desks', 'Madawati yetu', 'Nossas mesas')
@@ -76,12 +78,12 @@ def header(base, active):
            f'<details class="dd7"><summary class="n7">{t(*W_DESKS)}<i aria-hidden="true"></i></summary><div class="dd7-panel dd7-desks">{desks}</div></details>'
            f'<a class="n7" href="{base}news/"{cur("news/")}>{t(*W_NEWS)}</a><a class="n7" href="{base}about/"{cur("about/")}>{t(*W_ABOUT)}</a></nav>')
     lang = ('<details class="lang7"><summary aria-label="Language">' + ''.join(f'<span class="t t-{k}" lang="{k}">{k.upper()}</span>' for k, _ in LANG_NAMES)
-            + '<i aria-hidden="true"></i></summary><div class="lang7-panel">' + ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_NAMES) + '</div></details>')
+            + '<i aria-hidden="true"></i></summary><div class="lang7-panel">' + ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_PICK) + '</div></details>')
     mcols = ''
     for href, name, line, items in SERVICES:
         mcols += f'<li><a class="m7-h" href="{base}{href}"{cur(href)}>{t(*name)}</a><ul>' + ''.join(f'<li><a href="{base}{href}{h}">{t(*n)}</a></li>' for h, n in items) + '</ul></li>'
     mdesks = ''.join(f'<li><a class="m7-h" href="{u}" target="_blank" rel="noopener">{t(*n)} ↗</a><small>{t(*d)}</small></li>' for u, n, d in DESK_LIST)
-    mlangs = ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_NAMES)
+    mlangs = ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_PICK)
     menu = (f'<nav class="menu menu7" id="menu" aria-label="Menu" aria-hidden="true"><div class="menu-in">'
             f'<a class="m7-top" href="{home}"{cur("")}>{t(*W_HOME)}</a>'
             f'<details class="m7" open><summary>{t(*W_WHAT)}</summary><ul class="m7-list">{mcols}</ul></details>'

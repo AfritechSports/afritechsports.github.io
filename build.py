@@ -152,15 +152,15 @@ def js():
               "news": [dict(it, scores=NEWS_SCORES[it["h"]["en"].split(":")[0]]) if it["h"]["en"].split(":")[0] in NEWS_SCORES else it for it in NEWS], "wa": WA, "email": EMAIL, "sheet": SHEET_URL}
     return "window.AFTS=" + json.dumps(picker, ensure_ascii=False) + ";\n" + r"""
 (function(){
-var A=window.AFTS,ok={en:1,fr:1,sw:1,pt:1};
+var A=window.AFTS,ok={en:1,fr:1,sw:1,pt:1,hr:1};
 function lang(){var c=document.querySelector('.lr:checked');return c?c.id.slice(2):'en'}
 function T(o){return o[lang()]||o.en}
 function src(){var m=/[?&]src=([a-z0-9_-]+)/i.exec(location.search);return m?m[1].toLowerCase():''}
 // language
-try{var k=null,m=/[?&]lang=(en|fr|sw|pt)/.exec(location.search);if(m)k=m[1];if(!k){try{k=localStorage.getItem('afts-lang')}catch(e){}}
-if(!k||!ok[k]){var l=(navigator.language||'').toLowerCase();k=l.indexOf('fr')===0?'fr':l.indexOf('sw')===0?'sw':l.indexOf('pt')===0?'pt':'en'}
+try{var k=null,m=/[?&]lang=(en|fr|sw|pt|hr)/.exec(location.search);if(m)k=m[1];var pl=document.body.getAttribute('data-lang'),own=document.referrer.indexOf(location.host)>0;if(!k&&pl&&!own)k=pl;if(!k){try{k=localStorage.getItem('afts-lang')}catch(e){}}if(!k&&pl)k=pl;
+if(!k||!ok[k]){var l=(navigator.language||'').toLowerCase();k=l.indexOf('fr')===0?'fr':l.indexOf('sw')===0?'sw':l.indexOf('pt')===0?'pt':(l.indexOf('hr')===0||l.indexOf('bs')===0)?'hr':'en'}
 var r=document.getElementById('l-'+k);if(r)r.checked=true;document.documentElement.lang=k;
-document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){var v=this.id.slice(2);document.documentElement.lang=v;try{localStorage.setItem('afts-lang',v)}catch(e){};fillPicker()})})}catch(e){}
+document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){var v=this.id.slice(2);document.documentElement.lang=v;try{localStorage.setItem('afts-lang',v)}catch(e){};try{if(document.body.hasAttribute('data-page'))history.replaceState(null,'',(v==='en'?'./':v+'.html')+location.search+location.hash)}catch(e){};fillPicker()})})}catch(e){}
 // keep ?src on internal links
 try{var s=src();if(s)document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(!h||/^(https?:|mailto:|tel:|#|data:)/i.test(h))return;var p=h.split('#');a.setAttribute('href',p[0]+(p[0].indexOf('?')<0?'?':'&')+'src='+s+(p.length>1?'#'+p[1]:''))})}catch(e){}
 // news: 7 days on the home page, all items on the pillar page
@@ -170,8 +170,8 @@ A.news.forEach(function(it){var age=(now-Date.parse(it.date+'T00:00:00Z'))/864e5
 if(mode==='home'&&age>=7)return;if(mode!=='home'&&it.pillar!==mode)return;
 var a=document.createElement(it.href?'a':'div');a.className='ni';if(it.href){var hr=typeof it.href==='string'?it.href:it.href.en;var ext=/^https?:/.test(hr);a.href=ext?hr:base+hr;if(ext){a.target='_blank';a.rel='noopener';}if(typeof it.href!=='string'){(function(a,m){a.addEventListener('click',function(){var k=(document.documentElement.lang||'en').slice(0,2);a.href=m[k]||m.en})})(a,it.href)}}
 var d=new Date(it.date+'T12:00:00Z');
-['en','fr','sw','pt'].forEach(function(L){var sp=document.createElement('span');sp.className='t t-'+L;sp.setAttribute('lang',L);
-var ds=d.toLocaleDateString(L==='sw'?'sw-KE':L==='pt'?'pt-BR':L,{day:'numeric',month:'long',year:'numeric'});
+['en','fr','sw','pt','hr'].forEach(function(L){var sp=document.createElement('span');sp.className='t t-'+L;sp.setAttribute('lang',L);
+var ds=d.toLocaleDateString(L==='sw'?'sw-KE':L==='pt'?'pt-BR':L==='hr'?'hr-HR':L,{day:'numeric',month:'long',year:'numeric'});
 sp.innerHTML='<div class="m"></div><b></b><span></span>';sp.querySelector('.m').textContent=ds;sp.querySelector('b').textContent=it.h[L];sp.querySelector('span').textContent=it.p[L];a.appendChild(sp)});
 if(it.scores){a.querySelectorAll('.t').forEach(function(sp){var L=sp.getAttribute('lang'),g=document.createElement('div');g.className='nsc';it.scores.forEach(function(r){var row=document.createElement('div');row.className='nsr';[['h',r.h[L]||r.h.en],['s',r.hs+'-'+r.as],['a',r.a[L]||r.a.en]].forEach(function(c){var e=document.createElement(c[0]==='s'?'b':'span');e.textContent=c[1];if(c[0]==='s')e.setAttribute('data-to',c[1]);if(c[0]===r.af)e.className='af';row.appendChild(e)});g.appendChild(row)});sp.appendChild(g)})}list.appendChild(a);n++});
 if(n)box.hidden=false})}catch(e){}
@@ -276,7 +276,7 @@ def page(path, title, desc, body, base, active=""):
 <link rel="alternate" hreflang="en" href="{url}?lang=en"><link rel="alternate" hreflang="fr" href="{url}?lang=fr"><link rel="alternate" hreflang="sw" href="{url}?lang=sw"><link rel="alternate" hreflang="pt-BR" href="{url}?lang=pt">
 {LD if path == "" else ""}<link rel="icon" href="{base}assets/img/logo.jpg"><link rel="stylesheet" href="{base}assets/site.css">
 </head><body data-base="{base}"><!-- Afritech Sports reference {r} --><span aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">Afritech Sports reference {r}</span>
-<input type="radio" name="lang" id="l-en" class="lr" checked><input type="radio" name="lang" id="l-fr" class="lr"><input type="radio" name="lang" id="l-sw" class="lr"><input type="radio" name="lang" id="l-pt" class="lr">
+<input type="radio" name="lang" id="l-en" class="lr" checked><input type="radio" name="lang" id="l-fr" class="lr"><input type="radio" name="lang" id="l-sw" class="lr"><input type="radio" name="lang" id="l-pt" class="lr"><input type="radio" name="lang" id="l-hr" class="lr">
 <header class="top"><div class="top-in"><a class="brand" href="{base or './'}"><img src="{base}assets/img/logo.jpg" alt="Afritech Sports emblem" width="40" height="40"><b>Afritech Sports<small>Technology and Innovation Group · Nairobi</small></b></a>
 <div class="langs" role="group" aria-label="Language">{langs}</div></div><nav class="nav" aria-label="Main"><div class="nav-in">{nav}</div></nav></header>
 <main>{body}</main>
@@ -507,6 +507,9 @@ if __name__ == "__main__":
     write("google8651b71c765154ef.html", "google-site-verification: google8651b71c765154ef.html")
     # Visual redesign (Nov 2026): must run last, or the site goes back to the old design
     import sys; sys.path.insert(0, os.path.join(ROOT, "redesign")); from apply import apply; apply(OUT)
+    # Croatian for every text (hr.py), then one address per language for search engines (16 Dec 2026)
+    from croatian import apply_hr; apply_hr(OUT)
+    from seo_langs import apply_langs; apply_langs(OUT)
     # Sources-only check (Andrew, 10 Dec 2026, Gatekeeper 1D): third parties named only in a source line or Sources section
     import subprocess
     if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/source_names_check.py"), OUT]).returncode:
