@@ -59,6 +59,10 @@ W_DESKS = ('Our desks', 'Nos desks', 'Madawati yetu', 'Nossas mesas')
 W_NEWS = ('News', 'Actualités', 'Habari', 'Notícias')
 W_ABOUT = ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')
 W_TALK = ('Talk to us', 'Parlons-en', 'Ongea nasi', 'Fale com a gente')
+# phone bottom bar, third button (Andrew, 16 Dec 2026, Gatekeeper 1D): wording as the free match read offer on Advisory
+W_READ = ('Free match read', 'Lecture de match gratuite', 'Uchambuzi wa mechi bure', 'Leitura de partida grátis')
+import json as _json, html as _html
+MB_READ_TOPIC = _html.escape(_json.dumps(dict(zip(('en', 'fr', 'sw', 'pt'), ('a free match read',) + W_READ[1:])), ensure_ascii=False), quote=True)
 W_LANG = ('Language', 'Langue', 'Lugha', 'Idioma')
 CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254723859787">+254 723 859 787</a> · '
            '<a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">LinkedIn ↗</a>')
@@ -99,7 +103,7 @@ def header(base, active):
            f'<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t("Live", "En direct", "Moja kwa moja", "Ao vivo")}<b>{t("U-17 World Cup · Qatar 2026", "Coupe du monde U-17 · Qatar 2026", "Kombe la Dunia U-17 · Qatar 2026", "Copa Sub-17 · Catar 2026")}</b></a>\n'
            f'<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk" tabindex="0"><div class="lb-run"></div></div>\n'
            f'<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t("Open the desk", "Ouvrir le desk", "Fungua dawati", "Abrir a mesa")} →</a></div></div></header>\n')
-    mbar = (f'<div class="mbar"><a href="{home}" class="mb-home">{t(*W_HOME)}</a><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t(*W_TALK)}</button></div>')
+    mbar = (f'<div class="mbar"><a href="{home}" class="mb-home">{t(*W_HOME)}</a><button type="button" class="mb-read" data-pick="club" data-topic=\'{MB_READ_TOPIC}\'>{t(*W_READ)}</button><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t(*W_TALK)}</button></div>')
     return top + menu + '\n' + mbar
 
 PAGES = {'index.html': ('', ''), 'technology/index.html': ('../', 'technology/'), 'advisory/index.html': ('../', 'advisory/'),
