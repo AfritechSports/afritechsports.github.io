@@ -238,7 +238,17 @@ LD = "".join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii
     {"@context": "https://schema.org", "@type": "Organization", "name": "Afritech Sports", "legalName": "Afritech Sports Technology and Innovation Group Limited", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Ltd"],
      "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254723859787",
      "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
-     "sameAs": ["https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"]}))
+     "sameAs": ["https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"]},
+    # Free website check, 17 Dec 2026: services and area served for search engines and AI assistants. Opening hours and street address wait for Andrew.
+    {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Afritech Sports", "url": "https://afritechsports.github.io/",
+     "parentOrganization": {"@type": "Organization", "name": "Afritech Sports Technology and Innovation Group Limited"},
+     "image": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254723859787",
+     "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
+     "areaServed": [{"@type": "Place", "name": "Africa"}, {"@type": "Place", "name": "Worldwide"}],
+     "knowsLanguage": ["en", "fr", "sw", "pt-BR", "hr"],
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Football services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in (
+         "Scouting dossiers", "Match analysis and MatchIQ", "Football CVs", "Contracts and transfers", "Workshops and webinars",
+         "Smart shin guards", "GPS vests", "Live tournament desks")]}}))
 
 def page(path, title, desc, body, base, active=""):
     r = ref()
@@ -264,9 +274,9 @@ def page(path, title, desc, body, base, active=""):
 <label class="f" data-l="country"> <input type="text" id="pk-country" autocomplete="country-name" list="pk-countries" maxlength="60"></label>
 <label class="f" data-l="city"> <input type="text" id="pk-city" autocomplete="address-level2" maxlength="60"></label>
 <label class="f" data-l="org"> <input type="text" id="pk-org" autocomplete="organization" maxlength="80"></label>
-<label class="ck"><input type="checkbox" id="pk-ok"><span data-p="consent"></span></label>
+<label class="ck"><input type="checkbox" id="pk-ok"><span data-p="consent"></span></label><p class="pk-priv"><a href="{base}privacy/">{tri(UI['privacy'])}</a></p>
 <p class="err" role="alert"></p>
-<div class="acts"><button class="btn wa" type="button" data-p="go_wa"></button><button class="btn ghost" type="button" data-p="go_mail"></button><button class="btn ghost sm" type="button" data-p="cancel"></button></div>
+<div class="acts"><button class="btn wa" type="button" data-p="go_wa">WhatsApp</button><button class="btn ghost" type="button" data-p="go_mail">Email</button><button class="btn ghost sm" type="button" data-p="cancel">Cancel</button></div>
 <datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist></div></div>"""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -278,7 +288,7 @@ def page(path, title, desc, body, base, active=""):
 <link rel="alternate" hreflang="en" href="{url}?lang=en"><link rel="alternate" hreflang="fr" href="{url}?lang=fr"><link rel="alternate" hreflang="sw" href="{url}?lang=sw"><link rel="alternate" hreflang="pt-BR" href="{url}?lang=pt">
 {LD if path == "" else ""}<link rel="icon" href="{base}assets/img/logo.jpg"><link rel="stylesheet" href="{base}assets/site.css">
 </head><body data-base="{base}"><!-- Afritech Sports reference {r} --><span aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">Afritech Sports reference {r}</span>
-<input type="radio" name="lang" id="l-en" class="lr" checked><input type="radio" name="lang" id="l-fr" class="lr"><input type="radio" name="lang" id="l-sw" class="lr"><input type="radio" name="lang" id="l-pt" class="lr"><input type="radio" name="lang" id="l-hr" class="lr">
+<input type="radio" name="lang" id="l-en" class="lr" aria-label="English" checked><input type="radio" name="lang" id="l-fr" class="lr" aria-label="Français"><input type="radio" name="lang" id="l-sw" class="lr" aria-label="Kiswahili"><input type="radio" name="lang" id="l-pt" class="lr" aria-label="Português"><input type="radio" name="lang" id="l-hr" class="lr" aria-label="Hrvatski">
 <header class="top"><div class="top-in"><a class="brand" href="{base or './'}"><img src="{base}assets/img/logo.jpg" alt="Afritech Sports emblem" width="40" height="40"><b>Afritech Sports<small>Technology and Innovation Group · Nairobi</small></b></a>
 <div class="langs" role="group" aria-label="Language">{langs}</div></div><nav class="nav" aria-label="Main"><div class="nav-in">{nav}</div></nav></header>
 <main>{body}</main>
