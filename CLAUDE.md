@@ -60,6 +60,12 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 - Five languages on every new or changed text: English, Français, Kiswahili, Português (BR) and Hrvatski (Andrew, 16 Dec 2026). Croatian lives in hr.py (English text, whitespace collapsed, mapped to Croatian); redesign/croatian.py adds it to every page after the build, and the build stops with out/missing-hr.txt if any text has no Croatian. Natives point out errors and we fix them; no separate review pass.
 - One address per language for search engines (Andrew, 16 Dec 2026, G4): every page also exists as fr.html, sw.html, pt.html and hr.html in its folder, with its own title, description, canonical and hreflang (redesign/seo_langs.py, titles in META). The sitemap lists all of them. A new page goes into PAGES and META there.
 - Keep: the "Who are you?" picker and its WhatsApp messages, the private Google Sheet tracking, GoatCounter, the Privacy page, robots.txt, sitemap.xml and google8651b71c765154ef.html.
+- Free website check decisions (Andrew, 17 Dec 2026, Gatekeepers 1 to 5):
+  - No client quotes, ratings or review links on the site: "our website speaks for itself", and we work with minors, so data privacy comes first.
+  - Contact facts: office at FCB Mihrab, Kilimani Rd, Nairobi, Kenya; "We reply within 24 hours." Both show in the home contact section, on every pillar page and in the business data.
+  - AI assistants: robots.txt lets ChatGPT-User and PerplexityBot open pages to answer questions; every crawler that trains AI models stays blocked ("no reverse engineering allowed"). llms.txt (written by build.py) summarises the site and says the same.
+  - The main heading stays "Talent found. Games read. Tech that works.", with "African football · Nairobi" inside the h1; each language address carries its heading in that language only.
+  - Privacy page names who handles details (WhatsApp, email, the private Google Sheet, GoatCounter), keeps details only as long as needed, creates nothing for an under-18 player without a parent or guardian's agreement, and follows FIFA's rules on safeguarding children.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
 - Every page keeps the Home link, the menu bar and the phone bottom bar with Home.
 - Whatever Afritech is running live (now the U-17 Tournament Desk, until 14 Dec 2026) stands out at the top of every page through the header live bar.
