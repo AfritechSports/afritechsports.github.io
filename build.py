@@ -237,13 +237,13 @@ LD = "".join('<script type="application/ld+json">' + _json.dumps(x, ensure_ascii
     {"@context": "https://schema.org", "@type": "WebSite", "name": "Afritech Sports", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Limited", "afritechsports"], "url": "https://afritechsports.github.io/"},
     {"@context": "https://schema.org", "@type": "Organization", "name": "Afritech Sports", "legalName": "Afritech Sports Technology and Innovation Group Limited", "alternateName": ["Afritech Sports Technology and Innovation Group", "Afritech Sports Technology and Innovation Group Ltd"],
      "url": "https://afritechsports.github.io/", "logo": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254723859787",
-     "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
+     "address": {"@type": "PostalAddress", "streetAddress": "FCB Mihrab, Kilimani Rd", "addressLocality": "Nairobi", "addressCountry": "KE"},
      "sameAs": ["https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/", "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"]},
-    # Free website check, 17 Dec 2026: services and area served for search engines and AI assistants. Opening hours and street address wait for Andrew.
+    # Free website check, 17 Dec 2026: services and area served for search engines and AI assistants. Street address and 24-hour reply from Andrew (17 Dec 2026).
     {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Afritech Sports", "url": "https://afritechsports.github.io/",
      "parentOrganization": {"@type": "Organization", "name": "Afritech Sports Technology and Innovation Group Limited"},
      "image": "https://afritechsports.github.io/assets/img/logo.jpg", "email": "andrewrukidi@gmail.com", "telephone": "+254723859787",
-     "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
+     "address": {"@type": "PostalAddress", "streetAddress": "FCB Mihrab, Kilimani Rd", "addressLocality": "Nairobi", "addressCountry": "KE"},
      "areaServed": [{"@type": "Place", "name": "Africa"}, {"@type": "Place", "name": "Worldwide"}],
      "knowsLanguage": ["en", "fr", "sw", "pt-BR", "hr"],
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Football services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}} for n in (
@@ -310,7 +310,7 @@ def hero(eyebrow, h1, lead, preset="", topic=None):
 def band(preset="", topic=None):
     return f"""<section class="band" id="contact"><h2>{tri(UI['cta_h'])}</h2><p style="margin:0">{tri(UI['reply'])}</p>
 <div class="acts">{pickbtn("wa", UI['talk'], preset, topic)}<a class="btn ghost" href="mailto:{EMAIL}">{tri(UI['email'])}</a></div>
-<p class="contact">{tri(UI['addr'])}<br>{EMAIL} · {tri(UI['phone'])}: +254 723 859 787<br><a href="{LI_CO}" target="_blank" rel="noopener">Afritech Sports on LinkedIn</a> · <a href="{LI_AR}" target="_blank" rel="noopener">Andrew Rukidi on LinkedIn</a></p></section>"""
+<p class="contact">{tri(UI['addr'])}<br>{tri(UI['reply'])}<br>{EMAIL} · {tri(UI['phone'])}: +254 723 859 787<br><a href="{LI_CO}" target="_blank" rel="noopener">Afritech Sports on LinkedIn</a> · <a href="{LI_AR}" target="_blank" rel="noopener">Andrew Rukidi on LinkedIn</a></p></section>"""
 
 def newsbox(mode, heading):
     return f'<section data-news="{mode}" hidden><h2>{tri(heading)}</h2><div class="news"></div></section>'
@@ -436,7 +436,7 @@ def build_inn():
     write("innovation/index.html", page("innovation/", INN["title"], INN["desc"], "".join(b), "../", "innovation"))
 
 def build_privacy():
-    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
+    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
     write("privacy/index.html", page("privacy/", PRIV["title"], "How Afritech Sports handles visitor details.", b, "../"))
 
 # ---------------------------------------------------------------- News (gate 7D, 4 Dec 2026): one page for every news item, score and podcast episode.
@@ -514,7 +514,35 @@ def build_redirects():
         to = SITE + new
         write(old + "index.html", f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0; url={to}"><script>location.replace("{to.split("#")[0]}"+location.search+"{("#"+to.split("#")[1]) if "#" in to else ""}")</script></head><body><a href="{to}">Afritech Sports</a></body></html>')
 
-ROBOTS = "# Afritech Sports. Content may not be used to train AI models.\n" + "".join(f"User-agent: {b}\nDisallow: /\n" for b in ["GPTBot","ChatGPT-User","CCBot","ClaudeBot","anthropic-ai","Google-Extended","Applebot-Extended","PerplexityBot","Bytespider","Meta-ExternalAgent","Amazonbot","cohere-ai","AhrefsBot","SemrushBot","MJ12bot","DotBot","PetalBot"]) + f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"
+# AI assistants (Andrew, 17 Dec 2026, free website check Gatekeeper 3C): ChatGPT and Perplexity may open pages to answer
+# someone's question; every crawler that trains AI models stays blocked ("no reverse engineering allowed").
+ROBOTS = "# Afritech Sports. Content may not be used to train AI models, copied or reverse engineered.\n" + "".join(f"User-agent: {b}\nDisallow: /\n" for b in ["GPTBot","CCBot","ClaudeBot","anthropic-ai","Google-Extended","Applebot-Extended","Bytespider","Meta-ExternalAgent","Amazonbot","cohere-ai","AhrefsBot","SemrushBot","MJ12bot","DotBot","PetalBot"]) + f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n"
+
+import sys as _sys; _sys.path.insert(0, os.path.join(ROOT, "redesign")); from site_chrome import DESK_LIST as _DESKS
+LLMS = """# Afritech Sports
+
+> Afritech Sports Technology and Innovation Group Limited, Nairobi, Kenya: talent found, games read and technology that works, for clubs, academies, players and parents, agents and federations, in Africa and worldwide.
+
+Pages on this site may be read to answer someone's question. They may not be used to train AI models, copied or reverse engineered.
+Every page is in English, French, Kiswahili, Brazilian Portuguese and Croatian (fr.html, sw.html, pt.html and hr.html in each folder).
+
+## Pages
+- [Home](https://afritechsports.github.io/)
+- [Sports Technology](https://afritechsports.github.io/technology/): smart shin guards and GPS vests, set up and working for your squad
+- [Advisory Services](https://afritechsports.github.io/advisory/): scouting dossiers, match analysis and MatchIQ, football CVs, contracts and transfers, workshops and webinars
+- [Innovation](https://afritechsports.github.io/innovation/): live tournament desks and the Deep Dive Into Soccer podcast
+- [News](https://afritechsports.github.io/news/)
+- [About us](https://afritechsports.github.io/about/)
+- [Privacy](https://afritechsports.github.io/privacy/)
+
+## Our desks
+""" + "".join(f"- [{n[0]}]({u}): {d[0]}\n" for u, n, d in _DESKS) + """
+## Contact
+- WhatsApp and phone: +254 723 859 787
+- Email: andrewrukidi@gmail.com
+- Office: FCB Mihrab, Kilimani Rd, Nairobi, Kenya
+- We reply within 24 hours.
+"""
 
 if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
@@ -524,6 +552,7 @@ if __name__ == "__main__":
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
     build_home(); build_tech(); build_adv(); build_inn(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
+    write("llms.txt", LLMS)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
     write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: andrewrukidi@gmail.com\n")
     write(".nojekyll", "")

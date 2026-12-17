@@ -182,4 +182,5 @@ u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(f
 /* one-language main heading (free website check, 17 Dec 2026): swap it in when the language changes on the page */
 (function(){var h=document.querySelector('h1[data-h1]');if(!h)return;var m;try{m=JSON.parse(h.getAttribute('data-h1'))}catch(e){return}
 function set(){var c=document.querySelector('.lr:checked');var l=c?c.id.slice(2):'en';if(m[l])h.innerHTML=m[l]}
-document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(set,0)})})})();
+document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(set,0)})});
+/* also when the page picks the language itself (a saved choice or ?lang=) */set();setTimeout(set,0);window.addEventListener('load',set)})();
