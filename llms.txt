@@ -1,0 +1,28 @@
+# Afritech Sports
+
+> Afritech Sports Technology and Innovation Group Limited, Nairobi, Kenya: talent found, games read and technology that works, for clubs, academies, players and parents, agents and federations, in Africa and worldwide.
+
+Pages on this site may be read to answer someone's question. They may not be used to train AI models, copied or reverse engineered.
+Every page is in English, French, Kiswahili, Brazilian Portuguese and Croatian (fr.html, sw.html, pt.html and hr.html in each folder).
+
+## Pages
+- [Home](https://afritechsports.github.io/)
+- [Sports Technology](https://afritechsports.github.io/technology/): smart shin guards and GPS vests, set up and working for your squad
+- [Advisory Services](https://afritechsports.github.io/advisory/): scouting dossiers, match analysis and MatchIQ, football CVs, contracts and transfers, workshops and webinars
+- [Innovation](https://afritechsports.github.io/innovation/): live tournament desks and the Deep Dive Into Soccer podcast
+- [News](https://afritechsports.github.io/news/)
+- [About us](https://afritechsports.github.io/about/)
+- [Privacy](https://afritechsports.github.io/privacy/)
+
+## Our desks
+- [Intercontinental Cup Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/): Every goal as an analysis film, in four languages
+- [U-17 Tournament Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/qatar-u17-2026/): Every match of Africa’s ten at the U-17 World Cup
+- [1. HNL Juniori Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/): Croatia’s under-19 league: table, results and every club
+- [CV Desk](https://afritech-advisory.github.io/afritech-sports-cv-desk/): Football CVs for players, coaches, scouts and analysts
+- [MatchIQ](https://afritech-advisory.github.io/afritech-matchiq/): Match analysis you can open on a phone
+
+## Contact
+- WhatsApp and phone: +254 723 859 787
+- Email: andrewrukidi@gmail.com
+- Office: FCB Mihrab, Kilimani Rd, Nairobi, Kenya
+- We reply within 24 hours.
