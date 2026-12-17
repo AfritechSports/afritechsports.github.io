@@ -251,3 +251,8 @@ var l=(document.documentElement.lang||'en').slice(0,2);i.alt=i.getAttribute('dat
 fetch(u.getAttribute('data-p3d')).then(function(r){return r.json()}).then(function(j){var L=['en','fr','sw','pt','hr'];
 function t(o){return L.map(function(l){var s=d.createElement('span');s.className='t t-'+l;s.lang=l;s.textContent=o[l]||o.en;return s.outerHTML}).join('')}
 u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(function(l){return '<a class="t t-'+l+'" lang="'+l+'" target="_blank" rel="noopener" href="'+(m.url[l]||m.url.en)+'"><b>'+(m.title[l]||m.title.en)+'</b></a>'}).join('')+'<br><small>'+t(m.when)+'</small></li>'}).join('');u.hidden=false}).catch(function(){})}catch(e){}})();
+/* one-language main heading (free website check, 17 Dec 2026): swap it in when the language changes on the page */
+(function(){var h=document.querySelector('h1[data-h1]');if(!h)return;var m;try{m=JSON.parse(h.getAttribute('data-h1'))}catch(e){return}
+function set(){var c=document.querySelector('.lr:checked');var l=c?c.id.slice(2):'en';if(m[l])h.innerHTML=m[l]}
+document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(set,0)})});
+/* also when the page picks the language itself (a saved choice or ?lang=) */set();setTimeout(set,0);window.addEventListener('load',set)})();
