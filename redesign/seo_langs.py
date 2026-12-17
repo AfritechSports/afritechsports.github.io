@@ -7,7 +7,7 @@ carries its own <html lang>, title, description and share text, and lists every 
 hreflang, so Google shows French searchers the French page, Croatian searchers the Croatian page, and so on.
 Links inside a language copy go to the same language copy of the other pages. Runs last in the build.
 """
-import os, re, html
+import os, re, html, json
 
 SITE = "https://afritechsports.github.io/"
 LANGS = ["en", "fr", "sw", "pt", "hr"]
@@ -147,6 +147,42 @@ def _head(h, page, lang):
     return h
 
 
+SPAN_T = re.compile(r'<span class="t t-(\w+)" lang="\w+">')
+H1 = re.compile(r'<h1([^>]*)>(.*?)</h1>', re.S)
+
+
+def _only(inner, lang):
+    """The heading's HTML with only one language's spans (t-xx spans are never nested inside each other)."""
+    out, i = [], 0
+    for m in SPAN_T.finditer(inner):
+        if m.start() < i:
+            continue
+        out.append(inner[i:m.start()])
+        depth, j = 1, m.end()
+        while depth:
+            a, b = inner.find('<span', j), inner.find('</span>', j)
+            if a != -1 and a < b:
+                depth, j = depth + 1, a + 5
+            else:
+                depth, j = depth - 1, b + 7
+        if m.group(1) == lang:
+            out.append(inner[m.start():j])
+        i = j
+    return ''.join(out) + inner[i:]
+
+
+def _one_h1(h, lang):
+    """Free website check, 17 Dec 2026: each language address carries its main heading in that language only,
+    so search engines read one clear heading. The other languages sit in data-h1 and the page script swaps
+    them in when a visitor changes language on the page."""
+    m = H1.search(h)
+    if not m or 'class="t t-' not in m.group(2):
+        return h
+    alts = {l: _only(m.group(2), l) for l in LANGS}
+    tag = f'<h1{m.group(1)} data-h1="{E(json.dumps(alts, ensure_ascii=False))}">{alts[lang]}</h1>'
+    return h[:m.start()] + tag + h[m.end():]
+
+
 def apply_langs(out):
     for page in PAGES:
         p = os.path.join(out, page, "index.html")
@@ -154,14 +190,14 @@ def apply_langs(out):
             continue
         h = open(p, encoding="utf-8").read()
         assert 'hreflang=' in h, page
-        en = _head(h, page, "en").replace("<body ", f'<body data-page="{page}" ', 1)
+        en = _one_h1(_head(h, page, "en"), "en").replace("<body ", f'<body data-page="{page}" ', 1)
         open(p, "w", encoding="utf-8").write(en)
         for lang in LANGS[1:]:
             v = _head(h, page, lang)
             v = v.replace('id="l-en" class="lr" checked', 'id="l-en" class="lr"', 1)
             v = v.replace(f'id="l-{lang}" class="lr"', f'id="l-{lang}" class="lr" checked', 1)
             v = v.replace("<body ", f'<body data-page="{page}" data-lang="{lang}" ', 1)
-            v = _local_links(v, page, lang)
+            v = _local_links(_one_h1(v, lang), page, lang)
             open(os.path.join(out, page, lang + ".html"), "w", encoding="utf-8").write(v)
     # sitemap: every language address, each listing its alternates
     xs = []

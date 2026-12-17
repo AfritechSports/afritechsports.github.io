@@ -84,7 +84,7 @@ def header(base, active):
            f'<details class="dd7"{what_on}><summary class="n7">{t(*W_WHAT)}<i aria-hidden="true"></i></summary><div class="dd7-panel dd7-what">{cols}</div></details>'
            f'<details class="dd7"><summary class="n7">{t(*W_DESKS)}<i aria-hidden="true"></i></summary><div class="dd7-panel dd7-desks">{desks}</div></details>'
            f'<a class="n7" href="{base}news/"{cur("news/")}>{t(*W_NEWS)}</a><a class="n7" href="{base}about/"{cur("about/")}>{t(*W_ABOUT)}</a></nav>')
-    lang = ('<details class="lang7"><summary aria-label="Language">' + ''.join(f'<span class="t t-{k}" lang="{k}">{k.upper()}</span>' for k, _ in LANG_NAMES)
+    lang = ('<details class="lang7"><summary><span class="sr7">' + t(*W_LANG) + ': </span>' + ''.join(f'<span class="t t-{k}" lang="{k}">{k.upper()}</span>' for k, _ in LANG_NAMES)
             + '<i aria-hidden="true"></i></summary><div class="lang7-panel">' + ''.join(f'<label for="l-{k}">{n}</label>' for k, n in LANG_PICK) + '</div></details>')
     mcols = ''
     for href, name, line, items in SERVICES:
