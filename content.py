@@ -472,9 +472,12 @@ COURSE = {
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
-PODCAST_LAST = {"date": "2026-12-08", "en": "Why Manchester United fans blocked Carrington", "id": "3UqgeerTijUqYEZSA0tBZX"}
+PODCAST_LAST = {"date": "2026-12-17", "en": "From Law Student to Head of Football", "id": "2dCsDMNTA7AVeZz2FkgMFC"}
 
 NEWS = [
+ {"date": "2026-12-17", "pillar": "innovation", "href": L("https://open.spotify.com/episode/2dCsDMNTA7AVeZz2FkgMFC", "https://open.spotify.com/episode/0kPy2TFbeojDuV5OzwJFCM", "https://open.spotify.com/episode/700j2k8CwcDKh3soOj1ZMq", "https://open.spotify.com/episode/2gALXlknrZhcYvjzA7Acx2"),
+  "h": L("New podcast episode: From Law Student to Head of Football", "Nouvel épisode du podcast : d'étudiant en droit à responsable du football", "Kipindi kipya cha podikasti: Kutoka Mwanafunzi wa Sheria hadi Mkuu wa Soka", "Novo episódio do podcast: de estudante de direito a chefe de futebol"),
+  "p": L("Deep Dive Into Soccer on the path from law student to head of football, out now in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur le parcours d'étudiant en droit à responsable du football, disponible dès maintenant en anglais, en français, en kiswahili et en portugais.", "Deep Dive Into Soccer kuhusu safari kutoka mwanafunzi wa sheria hadi mkuu wa soka, sasa kinapatikana kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre o caminho de estudante de direito a chefe de futebol, já disponível em inglês, francês, suaíli e português.")},
  {"date": "2026-12-15", "pillar": "innovation",
   "href": {"en": DESK + "hnl-juniori/", "fr": DESK + "hnl-juniori/", "sw": DESK + "hnl-juniori/", "pt": DESK + "hnl-juniori/"},
   "h": L("New league desk: Croatia's 1. HNL Juniori, counted from the official match reports",
