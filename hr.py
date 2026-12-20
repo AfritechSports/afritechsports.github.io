@@ -873,4 +873,10 @@ HR = {
 "December 2026 · 19 items": "Prosinac 2026. · 19 stavki",
 "New on the CV Desk: Anwar Suljić, winger at NK Trnje U19 in Croatia&#x27;s 1. HNL Juniori": "Novo na CV desku: Anwar Suljić, krilo NK Trnja U19 u hrvatskoj 1. HNL Juniori",
 "New on the CV Desk: Anwar Suljić, winger at NK Trnje U19 in Croatia's 1. HNL Juniori": "Novo na CV desku: Anwar Suljić, krilo NK Trnja U19 u hrvatskoj 1. HNL Juniori",
+"<small>New · 19/12</small><b>New podcast episode: Breaking Into Football Analytics in Africa</b><em>Read it →</em>": "<small>Novo · 19/12</small><b>Nova epizoda podcasta: Kako ući u nogometnu analitiku u Africi</b><em>Pročitajte →</em>",
+"<span class=\"m\">19 December 2026</span><b>New podcast episode: Breaking Into Football Analytics in Africa</b><span class=\"np\">Deep Dive Into Soccer on how to break into football analytics in Africa, out now in English.</span>": "<span class=\"m\">19. prosinca 2026.</span><b>Nova epizoda podcasta: Kako ući u nogometnu analitiku u Africi</b><span class=\"np\">Deep Dive Into Soccer o tome kako ući u nogometnu analitiku u Africi, sada dostupno na engleskom.</span>",
+"Breaking Into Football Analytics in Africa": "Kako ući u nogometnu analitiku u Africi",
+"December 2026 · 20 items": "Prosinac 2026. · 20 stavki",
+"Deep Dive Into Soccer on how to break into football analytics in Africa, out now in English.": "Deep Dive Into Soccer o tome kako ući u nogometnu analitiku u Africi, sada dostupno na engleskom.",
+"New podcast episode: Breaking Into Football Analytics in Africa": "Nova epizoda podcasta: Kako ući u nogometnu analitiku u Africi",
 }
