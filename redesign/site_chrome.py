@@ -110,7 +110,7 @@ def header(base, active):
     return top + menu + '\n' + mbar
 
 PAGES = {'index.html': ('', ''), 'technology/index.html': ('../', 'technology/'), 'advisory/index.html': ('../', 'advisory/'),
-         'innovation/index.html': ('../', 'innovation/'), 'privacy/index.html': ('../', ''), 'about/index.html': ('../', 'about/'), 'news/index.html': ('../', 'news/')}
+         'innovation/index.html': ('../', 'innovation/'), 'privacy/index.html': ('../', ''), 'about/index.html': ('../', 'about/'), 'news/index.html': ('../', 'news/'), 'course/index.html': ('../', 'innovation/')}
 if __name__ == '__main__':
     for f, (base, act) in PAGES.items():
         p = R / f

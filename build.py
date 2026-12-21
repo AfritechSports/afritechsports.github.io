@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds afritechsports.github.io: home, three pillar pages, privacy, redirects, shared assets."""
 import os, json, secrets, string, shutil, html
+from urllib.parse import quote
 from content import *
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -419,10 +420,61 @@ def course():
     facts = "".join(f'<span class="f">{tri(f)}</span>' for f in C["facts"])
     return f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
 <div class="crs-l"><p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="lead">{tri(C["who"])}</p>
-<p class="crs-facts">{facts}</p><p class="crs-soon">{tri(C["soon"])}</p>
-<div class="acts">{pickbtn("wa", C["cta"], "", C["topic"])}</div></div>
+<p class="crs-facts">{facts}</p><p class="crs-soon">{tri(CREG["inn_dates"])}</p>
+<div class="acts"><a class="btn wa" href="../course/">{tri(CREG["inn_reg"])} →</a>{pickbtn("wa", C["cta"], "", C["topic"])}</div></div>
 <div class="crs-r"><h3>{tri(C["mods_h"])}</h3><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div>
 </div></div></section>"""
+
+
+def build_course():
+    """/course/: From Footage to Analyst registration (Andrew, 21 Dec 2026). Posts to the Activepieces flow (COURSE_HOOK)."""
+    C, R = COURSE, CREG
+    facts = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in R["facts"])
+    fees = "".join(f"<div><dt>{tri(a)}</dt><dd>{b}</dd></div>" for a, b in R["fees"])
+    mods = "".join(f"<li>{tri(m)}</li>" for m in C["mods"])
+    def radios(name, items, first=True):
+        return "".join(f'<label class="rb"><input type="radio" name="{name}" value="{E(v)}"{" checked" if first and n == 0 else ""}><span>{tri(t)}</span></label>' for n, (v, t) in enumerate(items))
+    def field(key, name, typ="text", req=True, extra=""):
+        return f'<label class="cf"><span class="cl">{tri(R[key])}</span><input type="{typ}" name="{name}"{" required" if req else ""} {extra}></label>'
+    form = f"""<form class="cform" id="creg" novalidate>
+{field("f_name", "name", extra='autocomplete="name" maxlength="80"')}
+{field("f_email", "email", "email", extra='autocomplete="email" maxlength="120"')}
+{field("f_wa", "whatsapp", "tel", extra='autocomplete="tel" maxlength="30" placeholder="+254 7..."')}
+{field("f_country", "country", extra='autocomplete="country-name" list="pk-countries" maxlength="60"')}
+{field("f_city", "city", req=False, extra='autocomplete="address-level2" maxlength="60"')}
+{field("f_org", "org", req=False, extra='autocomplete="organization" maxlength="100"')}
+<fieldset class="cf"><legend class="cl">{tri(R["f_role"])}</legend><div class="rbs">{radios("role", R["roles"])}</div></fieldset>
+<fieldset class="cf"><legend class="cl">{tri(R["f_as"])}</legend><div class="rbs">{radios("as", R["as"])}</div></fieldset>
+{field("f_seats", "seats", "number", extra='min="1" max="50" value="1" inputmode="numeric"')}
+<fieldset class="cf"><legend class="cl">{tri(R["f_heard"])}</legend><div class="rbs">{radios("heard", R["heard"], False)}</div></fieldset>
+<label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
+<p class="err" role="alert" hidden>{tri(R["err"])}</p>
+<button class="btn wa" type="submit">{tri(R["send"])}</button>
+</form>
+<div class="cdone" id="creg-ok" hidden tabindex="-1"><h3>{tri(R["ok_h"])}</h3><p>{tri(R["ok_p"])}</p>
+<div class="acts"><a class="btn wa" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have just registered for From Footage to Analyst.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
+    js = """<script>(function(){var f=document.getElementById('creg');if(!f)return;var H=%s;
+f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){var x=f.elements[n];return x?(x.value||'').trim():''};
+var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,'').length>=7&&g('country')&&f.elements.consent.checked;
+var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
+var r=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
+var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
+var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard')||(q.get('src')||q.get('utm_source')||''),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
+try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
+f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
+    b = f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
+<div class="crs-l"><p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["lead"])}</p>
+<div class="acts"><a class="btn wa" href="#register">{tri(R["inn_reg"])} ↓</a></div>
+<dl class="cfacts">{facts}</dl>
+<h2 class="cfee-h">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p>
+<h2 class="cfee-h">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div>
+<div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
+</div></div></section>
+<div class="wrap"><a class="back" href="../innovation/#course">{tri(R["back"])}</a></div>
+<datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
+    write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation"))
 
 
 def build_inn():
@@ -550,7 +602,7 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_news(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
     write("llms.txt", LLMS)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
