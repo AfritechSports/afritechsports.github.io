@@ -455,12 +455,12 @@ def build_course():
 <div class="acts"><a class="btn wa" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have just registered for From Footage to Analyst.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
     js = """<script>(function(){var f=document.getElementById('creg');if(!f)return;var H=%s;
 f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){var x=f.elements[n];return x?(x.value||'').trim():''};
-var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,'').length>=7&&g('country')&&f.elements.consent.checked;
-var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var r=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
+var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,'').length>=7&&g('country')&&r('heard')&&f.elements.consent.checked;
+var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard')||(q.get('src')||q.get('utm_source')||''),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)

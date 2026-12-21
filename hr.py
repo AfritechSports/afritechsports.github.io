@@ -899,7 +899,7 @@ HR = {
 'Outside Africa': 'Izvan Afrike',
 'Places': 'Mjesta',
 'Player': 'Igrač',
-'Please fill in your name, email, WhatsApp number and country, and tick the box.': 'Upišite ime, e-poštu, WhatsApp broj i državu te označite kućicu.',
+'Please fill in your name, email, WhatsApp number and country, say how you heard about the course, and tick the box.': 'Upišite ime, e-poštu, WhatsApp broj i državu, navedite kako ste saznali za tečaj te označite kućicu.',
 'Register': 'Prijavi se',
 'Register for the first cohort': 'Prijava za prvu generaciju',
 'Register now': 'Prijavite se sada',

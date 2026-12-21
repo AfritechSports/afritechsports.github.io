@@ -1406,6 +1406,8 @@ NEWS_SCORES = {
 }
 
 # ---------------------------------------------------------------- course registration page /course/ (Andrew, 21 Dec 2026, Gatekeeper 1D 2D 4D)
+# "How did you hear about the course?" is required and is the registrant's own answer; it alone records who brought them in.
+# The ?src= link parameter is only logged in Page, never used as credit (Andrew, 21 Dec 2026).
 # Fees are the list fees agreed with FootLab (KES 50,000 / US$390 / US$490). Payment details go out by WhatsApp and email,
 # not on the page. Registrations post to the Activepieces flow "Course registration - From Footage to Analyst"
 # (table "Course registrations - From Footage to Analyst (Jan 2027)", HubSpot contact), and are copied to the Sheet
@@ -1468,10 +1470,10 @@ CREG = {
               "Nakubali Afritech Sports na mshirika wake wa kozi FootLab wahifadhi taarifa hizi na kuwasiliana nami kuhusu kozi hii.",
               "Concordo que a Afritech Sports e sua parceira no curso, a FootLab, guardem estes dados e entrem em contato comigo sobre este curso."),
  "send": L("Register", "S'inscrire", "Jisajili", "Inscrever-me"),
- "err": L("Please fill in your name, email, WhatsApp number and country, and tick the box.",
-          "Merci d'indiquer votre nom, votre e-mail, votre numéro WhatsApp et votre pays, et de cocher la case.",
-          "Tafadhali jaza jina, barua pepe, namba ya WhatsApp na nchi yako, kisha weka alama kwenye kisanduku.",
-          "Preencha seu nome, e-mail, número de WhatsApp e país, e marque a caixa."),
+ "err": L("Please fill in your name, email, WhatsApp number and country, say how you heard about the course, and tick the box.",
+          "Merci d'indiquer votre nom, votre e-mail, votre numéro WhatsApp et votre pays, de préciser comment vous avez connu la formation et de cocher la case.",
+          "Tafadhali jaza jina, barua pepe, namba ya WhatsApp na nchi yako, chagua ulivyosikia kuhusu kozi, kisha weka alama kwenye kisanduku.",
+          "Preencha seu nome, e-mail, número de WhatsApp e país, diga como soube do curso e marque a caixa."),
  "ok_h": L("Thank you, you’re registered.", "Merci, votre inscription est enregistrée.", "Asante, umesajiliwa.", "Obrigado, sua inscrição foi feita."),
  "ok_p": L("We’ll be in touch by WhatsApp and email with payment details and your joining link. Questions? Message us on WhatsApp.",
            "Nous vous contacterons par WhatsApp et par e-mail avec les modalités de paiement et votre lien de connexion. Des questions ? Écrivez-nous sur WhatsApp.",
