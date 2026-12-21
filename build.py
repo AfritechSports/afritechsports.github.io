@@ -447,6 +447,7 @@ def build_course():
 <fieldset class="cf"><legend class="cl">{tri(R["f_as"])}</legend><div class="rbs">{radios("as", R["as"])}</div></fieldset>
 {field("f_seats", "seats", "number", extra='min="1" max="50" value="1" inputmode="numeric"')}
 <fieldset class="cf"><legend class="cl">{tri(R["f_heard"])}</legend><div class="rbs">{radios("heard", R["heard"], False)}</div></fieldset>
+{field("f_inv", "invited", req=False, extra='maxlength="80"')}
 <label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
@@ -460,7 +461,7 @@ var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,''
 var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)

@@ -1408,10 +1408,13 @@ NEWS_SCORES = {
 # ---------------------------------------------------------------- course registration page /course/ (Andrew, 21 Dec 2026, Gatekeeper 1D 2D 4D)
 # "How did you hear about the course?" is required and is the registrant's own answer; it alone records who brought them in.
 # The ?src= link parameter is only logged in Page, never used as credit (Andrew, 21 Dec 2026).
+# Andrew, 21 Dec 2026 (G1B G2D G3): registrants choose who brought them in (FootLab, Afritech Sports, an Afritech coach or team member...)
+# and may name the person who invited them, so whoever promotes most gets the recognition. FootLab sees a count only, never details,
+# so the consent line names Afritech Sports only.
 # Fees are the list fees agreed with FootLab (KES 50,000 / US$390 / US$490). Payment details go out by WhatsApp and email,
 # not on the page. Registrations post to the Activepieces flow "Course registration - From Footage to Analyst"
 # (table "Course registrations - From Footage to Analyst (Jan 2027)", HubSpot contact), and are copied to the Sheet
-# shared view-only with FootLab. The consent line names FootLab because FootLab sees the Sheet (Kenya DPA).
+# kept private to Afritech Sports.
 COURSE_HOOK = "https://cloud.activepieces.com/api/v1/webhooks/s4D0ewxDQeLB78MG6kAG6"
 CREG = {
  "title": "From Footage to Analyst: register for the online video analysis course | Afritech Sports",
@@ -1462,13 +1465,16 @@ CREG = {
         ("Club or organisation", L("A club or organisation", "Un club ou une organisation", "Klabu au taasisi", "Um clube ou organização"))],
  "f_seats": L("Number of places", "Nombre de places", "Idadi ya nafasi", "Número de vagas"),
  "f_heard": L("How did you hear about the course?", "Comment avez-vous connu la formation ?", "Ulisikiaje kuhusu kozi hii?", "Como você soube do curso?"),
- "heard": [("FootLab", "FootLab"), ("Afritech Sports", "Afritech Sports"), ("LinkedIn", "LinkedIn"), ("WhatsApp", "WhatsApp"),
+ "heard": [("FootLab", "FootLab"), ("Afritech Sports", "Afritech Sports"),
+           ("An Afritech Sports coach or team member", L("An Afritech Sports coach or team member", "Un entraîneur ou un membre de l'équipe Afritech Sports", "Kocha au mwanatimu wa Afritech Sports", "Um treinador ou membro da equipe Afritech Sports")),
+           ("LinkedIn", "LinkedIn"), ("WhatsApp", "WhatsApp"),
            ("A friend or colleague", L("A friend or colleague", "Un ami ou un collègue", "Rafiki au mwenzangu", "Um amigo ou colega")),
            ("Other", L("Other", "Autre", "Nyingine", "Outro"))],
- "consent": L("I agree that Afritech Sports and our course partner FootLab may keep these details and contact me about this course.",
-              "J'accepte qu'Afritech Sports et son partenaire de formation FootLab conservent ces informations et me contactent au sujet de cette formation.",
-              "Nakubali Afritech Sports na mshirika wake wa kozi FootLab wahifadhi taarifa hizi na kuwasiliana nami kuhusu kozi hii.",
-              "Concordo que a Afritech Sports e sua parceira no curso, a FootLab, guardem estes dados e entrem em contato comigo sobre este curso."),
+ "f_inv": L("Name of the person who invited you (optional)", "Nom de la personne qui vous a invité (facultatif)", "Jina la mtu aliyekualika (si lazima)", "Nome da pessoa que convidou você (opcional)"),
+ "consent": L("I agree that Afritech Sports may keep these details and contact me about this course.",
+              "J'accepte qu'Afritech Sports conserve ces informations et me contacte au sujet de cette formation.",
+              "Nakubali Afritech Sports ihifadhi taarifa hizi na kuwasiliana nami kuhusu kozi hii.",
+              "Concordo que a Afritech Sports guarde estes dados e entre em contato comigo sobre este curso."),
  "send": L("Register", "S'inscrire", "Jisajili", "Inscrever-me"),
  "err": L("Please fill in your name, email, WhatsApp number and country, say how you heard about the course, and tick the box.",
           "Merci d'indiquer votre nom, votre e-mail, votre numéro WhatsApp et votre pays, de préciser comment vous avez connu la formation et de cocher la case.",
