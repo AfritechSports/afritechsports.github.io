@@ -916,6 +916,8 @@ HR = {
 'Thank you, you’re registered.': 'Hvala, prijavljeni ste.',
 'We’ll be in touch by WhatsApp and email with payment details and your joining link. Questions? Message us on WhatsApp.': 'Javit ćemo vam se putem WhatsAppa i e-pošte s podacima za plaćanje i poveznicom za pristup. Imate pitanja? Pišite nam na WhatsApp.',
 'WhatsApp number, with country code': 'WhatsApp broj, s pozivnim brojem države',
+'8 GB': '8 GB',
+'16 GB': '16 GB',
 'Does your laptop meet the minimum above?': 'Zadovoljava li vaše računalo gornji minimum?',
 'Graphics card (GPU)': 'Grafička kartica (GPU)',
 'Intel UHD Graphics or AMD Radeon Vega 8': 'Intel UHD Graphics ili AMD Radeon Vega 8',
