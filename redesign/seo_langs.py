@@ -13,7 +13,7 @@ SITE = "https://afritechsports.github.io/"
 LANGS = ["en", "fr", "sw", "pt", "hr"]
 HREFLANG = {"en": "en", "fr": "fr", "sw": "sw", "pt": "pt-BR", "hr": "hr"}
 OG_LOCALE = {"en": "en_GB", "fr": "fr_FR", "sw": "sw_KE", "pt": "pt_BR", "hr": "hr_HR"}
-PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/"]
+PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/"]
 
 # title, description per page and language
 META = {
@@ -88,6 +88,18 @@ META = {
         "Todas as notícias da Afritech Sports em um só lugar: relatórios de jogo e placares, episódios do podcast e novos trabalhos."),
  "hr": ("Novosti | Afritech Sports",
         "Sve novosti tvrtke Afritech Sports na jednom mjestu: izvještaji i rezultati utakmica, epizode podcasta i novi radovi."),
+},
+"course/": {
+ "en": ("From Footage to Analyst: register for the online video analysis course | Afritech Sports",
+        "Eight Monday evenings online with Afritech Sports and FootLab, from 11 January 2027. Film, tag and read a match, and turn it into a coaching report. Registration closes 4 January 2027."),
+ "fr": ("De la vidéo à l’analyste : inscription à la formation en ligne d’analyse vidéo | Afritech Sports",
+        "Huit lundis soir en ligne avec Afritech Sports et FootLab, à partir du 11 janvier 2027. Filmer, taguer et lire un match, puis en faire un rapport pour le staff. Inscriptions jusqu’au 4 janvier 2027."),
+ "sw": ("Kutoka Video Hadi Mchambuzi: jisajili kwa kozi ya mtandaoni ya uchambuzi wa video | Afritech Sports",
+        "Jioni nane za Jumatatu mtandaoni na Afritech Sports na FootLab, kuanzia 11 Januari 2027. Rekodi, weka alama na usome mechi, kisha uigeuze kuwa ripoti ya kocha. Usajili unafungwa 4 Januari 2027."),
+ "pt": ("Do vídeo ao analista: inscrição no curso online de análise de vídeo | Afritech Sports",
+        "Oito noites de segunda-feira online com a Afritech Sports e a FootLab, a partir de 11 de janeiro de 2027. Filme, marque e leia um jogo e transforme-o em relatório técnico. Inscrições até 4 de janeiro de 2027."),
+ "hr": ("Od snimke do analitičara: prijava na online tečaj video analize nogometa | Afritech Sports",
+        "Osam ponedjeljaka navečer online s Afritech Sportsom i FootLabom, od 11. siječnja 2027. Snimite, tagirajte i pročitajte utakmicu te je pretvorite u trenerski izvještaj. Prijave do 4. siječnja 2027."),
 },
 "privacy/": {
  "en": ("Afritech Sports | Privacy", "How Afritech Sports handles visitor details."),
