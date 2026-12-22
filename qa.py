@@ -7,7 +7,7 @@ async def main():
     pg=await b.new_page(viewport={"width":375,"height":800})
     pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.on("popup",lambda pp:errs.append("POPUP "+pp.url))
-    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/"]:
+    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/","course/"]:
       for l in ["en","fr","sw","pt","hr"]:
         await pg.goto(B+path+"?lang="+l);await pg.wait_for_timeout(150)
         ow=await pg.evaluate("document.documentElement.scrollWidth")
@@ -17,7 +17,7 @@ async def main():
         news=await pg.evaluate("document.querySelectorAll('.ni').length")
         print(path or "home",l,"w",ow,"wrongLang",bad,"hiddenOwn",hidden,"news",news)
     # one address per language (16 Dec 2026): each copy opens in its own language with no ?lang
-    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/"]:
+    for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/","course/"]:
       for l in ["fr","sw","pt","hr"]:
         await pg.goto(B+path+l+".html");await pg.wait_for_timeout(150)
         st=await pg.evaluate("""(l)=>({on:document.querySelector('.lr:checked').id,lang:document.documentElement.lang,bad:[...document.querySelectorAll('.t')].filter(e=>(e instanceof SVGElement?getComputedStyle(e).display!=='none':e.offsetParent!==null)&&!e.classList.contains('t-'+l)).length,w:document.documentElement.scrollWidth})""",l)
