@@ -448,12 +448,19 @@ def build_course():
 {field("f_seats", "seats", "number", extra='min="1" max="50" value="1" inputmode="numeric"')}
 <fieldset class="cf"><legend class="cl">{tri(R["f_heard"])}</legend><div class="rbs">{radios("heard", R["heard"], False)}</div></fieldset>
 {field("f_inv", "invited", req=False, extra='maxlength="80"')}
+<fieldset class="cf"><legend class="cl">{tri(R["f_lap"])}</legend><div class="rbs">{radios("laptop", R["laps"], False)}</div></fieldset>
 <label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
 </form>
 <div class="cdone" id="creg-ok" hidden tabindex="-1"><h3>{tri(R["ok_h"])}</h3><p>{tri(R["ok_p"])}</p>
 <div class="acts"><a class="btn wa" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have just registered for From Footage to Analyst.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
+    cell = lambda x: tri(x) if isinstance(x, dict) else x
+    k1, k2 = (f'<span class="clk">{tri(c)}</span>' for c in R["lap_cols"][1:])
+    lap = "".join(f"<tr><th scope=row>{tri(a)}</th><td>{k1}{cell(m)}</td><td>{k2}{cell(r)}</td></tr>" for a, m, r in R["lap_rows"])
+    lap = (f'<h2 class="cfee-h" id="laptop">{tri(R["lap_h"])}</h2><p class="cnote">{tri(R["lap_p"])}</p>'
+           f'<div class="clap-w"><table class="clap"><thead><tr>{"".join(f"<th scope=col>{tri(c)}</th>" for c in R["lap_cols"])}</tr></thead><tbody>{lap}</tbody></table></div>'
+           f'<p class="cnote">{tri(R["lap_note"])}</p>')
     js = """<script>(function(){var f=document.getElementById('creg');if(!f)return;var H=%s;
 f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){var x=f.elements[n];return x?(x.value||'').trim():''};
 var r=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
@@ -461,7 +468,7 @@ var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,''
 var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
@@ -470,7 +477,7 @@ f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()}
 <div class="acts"><a class="btn wa" href="#register">{tri(R["inn_reg"])} ↓</a></div>
 <dl class="cfacts">{facts}</dl>
 <h2 class="cfee-h">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p>
-<h2 class="cfee-h">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div>
+<h2 class="cfee-h">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p>{lap}</div>
 <div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
 </div></div></section>
 <div class="wrap"><a class="back" href="../innovation/#course">{tri(R["back"])}</a></div>
