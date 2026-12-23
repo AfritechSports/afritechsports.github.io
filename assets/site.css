@@ -1488,3 +1488,20 @@ h1 .eyebrow{line-height:1.4!important}
 .cpage .cform .ck,.cpage .cform .err{grid-column:1/-1}.cpage .cform .btn{grid-column:1/-1;max-width:420px}}
 .ni[data-pin]{border-left-width:6px;background:#E6F0FA!important}
 .course .crs-l .acts+.lead{margin-top:20px}
+
+/* latest films on Advisory, and full-bleed sections that sit directly on a pillar page keep their side margin (23 Dec 2026) */
+.wrap7>.sx>.in{padding-left:20px;padding-right:20px}
+.films{margin-bottom:clamp(32px,5vw,56px);scroll-margin-top:130px}
+.films-h{font-size:clamp(24px,3vw,34px)!important;margin:0 0 8px}
+.fms{display:grid;gap:22px;margin-top:20px;grid-template-columns:1fr}
+@media (min-width:900px){.fms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fm{background:var(--tint-2);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.fm video{width:100%;aspect-ratio:16/9;display:block;background:#041448!important;object-fit:cover}
+.fm-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fm-b p,.fm-b h3{margin:0}.fm-t{font:700 13px/1.4 var(--body);letter-spacing:.06em;color:var(--accent-ink)}
+.fm-go a{font-weight:700;color:var(--accent-ink)}
+.fm .src{font-size:14px;line-height:1.5;color:var(--text-2);margin-top:auto}
+.hero-films{margin:0 0 14px}.hero-films a{color:var(--accent-soft)!important;font-weight:700;text-underline-offset:4px}
+.fm .src{text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
+.hero-films{margin:12px 0 16px!important}
+.wrap7 .steps4 .step{padding:18px 16px!important}
