@@ -2,6 +2,7 @@
 """All page text for afritechsports.github.io, in English, French, Kiswahili and Brazilian Portuguese (pt_br.py)."""
 
 from pt_br import PT
+from now import COURSE_UNTIL, LIVE_DESK_UNTIL, GONE, is_on, nairobi_today, newest_first, pinned_first, until_attr
 
 
 def L(en, fr, sw, pt=None):
@@ -350,14 +351,15 @@ ADV_SECTIONS = [
   "img": ("webinar.jpg", "From Footage to Insight Part 2, Afritech Sports and FootLab live workshop, 16 November 2026"),
   "link": None, "topic": L("training, webinars or workshops", "la formation, les webinaires ou les ateliers", "mafunzo, semina au warsha")},
 ]
+# Workshops and webinars. "on" is the ISO date: the build sorts by it, newest first (upcoming on top). "until" is the last day of a run of classes.
 EVENTS = [
- {"date": L("2 November 2026", "2 novembre 2026", "2 Novemba 2026"), "kind": L("Webinar · Part 1", "Webinaire · Partie 1", "Semina · Sehemu ya 1"),
+ {"on": "2026-11-02", "date": L("2 November 2026", "2 novembre 2026", "2 Novemba 2026"), "kind": L("Webinar · Part 1", "Webinaire · Partie 1", "Semina · Sehemu ya 1"),
   "h": "From Footage to Insight", "with": "Afritech Sports × FootLab",
   "p": L("Video analysis for African football: why match video matters, how tracking data and video build a player's record, and how FootLab tags a match.",
          "L'analyse vidéo pour le football africain : pourquoi la vidéo compte, comment les données de suivi et la vidéo construisent le dossier d'un joueur, et comment FootLab annote un match.",
          "Uchambuzi wa video kwa soka la Afrika: kwa nini video ya mechi ni muhimu, jinsi data za ufuatiliaji na video zinavyojenga kumbukumbu ya mchezaji, na jinsi FootLab inavyowekea alama mechi."),
   "status": "past"},
- {"date": L("16 November 2026", "16 novembre 2026", "16 Novemba 2026"), "kind": L("Live workshop · Part 2", "Atelier en direct · Partie 2", "Warsha ya moja kwa moja · Sehemu ya 2"),
+ {"on": "2026-11-16", "date": L("16 November 2026", "16 novembre 2026", "16 Novemba 2026"), "kind": L("Live workshop · Part 2", "Atelier en direct · Partie 2", "Warsha ya moja kwa moja · Sehemu ya 2"),
   "h": "From Footage to Insight, Part 2", "with": "Afritech Sports × FootLab",
   "p": L("How clubs that train players get paid when those players move (FIFA training rewards), a live tagging session on a real Kenyan match, and a preview of the FootLab platform.",
          "Comment les clubs formateurs sont rémunérés quand leurs joueurs sont transférés (indemnités de formation de la FIFA), une séance d'annotation en direct sur un vrai match kényan et un aperçu de la plateforme FootLab.",
@@ -375,11 +377,14 @@ EVENTS = [
       "História mostrada no webinar: França, AAS Sarcelles, dinheiro que o clube não sabia que tinha a receber (2:34)")),
   ],
   "status": "past"},
- {"date": L("January 2027 · date to be confirmed", "Janvier 2027 · date à confirmer", "Januari 2027 · tarehe itathibitishwa"), "kind": L("Training programme", "Programme de formation", "Programu ya mafunzo"),
-  "h": L("Joint FootLab and Afritech Sports training programme", "Programme de formation commun FootLab et Afritech Sports", "Programu ya pamoja ya mafunzo ya FootLab na Afritech Sports"), "with": "Afritech Sports × FootLab",
-  "p": L("Practical, hands-on training for coaches, analysts and club leadership: match observation, tagging and coding, and turning the numbers into coaching decisions.",
-         "Une formation pratique pour entraîneurs, analystes et dirigeants de clubs : observation de match, annotation et codage, et transformer les chiffres en décisions d'entraînement.",
-         "Mafunzo ya vitendo kwa makocha, wachambuzi na uongozi wa klabu: kutazama mechi, kuwekea alama na kuandika takwimu, na kugeuza takwimu kuwa maamuzi ya ufundishaji."),
+ {"on": "2027-01-11", "until": "2027-03-01", "course": True,
+  "date": L("Monday 11 January 2027", "Lundi 11 janvier 2027", "Jumatatu tarehe 11 Januari 2027", "Segunda-feira, 11 de janeiro de 2027"),
+  "kind": L("Online course", "Formation en ligne", "Kozi ya mtandaoni", "Curso online"),
+  "h": L("From Footage to Analyst", "De la vidéo à l'analyste", "Kutoka Video Hadi Mchambuzi", "Do vídeo ao analista"), "with": "Afritech Sports × FootLab",
+  "p": L("Eight Mondays live online, 8 pm Nairobi time, from match film to a coaching report. Registration closes on Monday 4 January 2027.",
+         "Huit lundis en direct, en ligne, à 20 h heure de Nairobi : du film de match au rapport pour le staff. Clôture des inscriptions le lundi 4 janvier 2027.",
+         "Jumatatu nane moja kwa moja mtandaoni, saa 2 usiku kwa saa za Nairobi, kutoka video ya mechi hadi ripoti ya kocha. Usajili unafungwa Jumatatu tarehe 4 Januari 2027.",
+         "Oito segundas-feiras ao vivo, online, às 20h no horário de Nairóbi: do vídeo do jogo ao relatório para o treinador. Inscrições até segunda-feira, 4 de janeiro de 2027."),
   "status": "next"},
 ]
 PAST = L("Held", "Terminé", "Ilifanyika")
@@ -475,9 +480,42 @@ COURSE = {
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
-PODCAST_LAST = {"date": "2026-12-17", "en": "From Law Student to Head of Football", "id": "2dCsDMNTA7AVeZz2FkgMFC"}
+PODCAST_LAST = {"date": "2026-12-21", "en": "Breaking Into African Football Analytics", "id": "6Zd9c6KQC0lE3Sk72AWV1U"}
 
+# Newest first is done by the build (now.newest_first), never by the typed order. "pin": an item stays on top until that day
+# (first day it is no longer pinned), then takes its place by date. "go": its own link text.
 NEWS = [
+ {"date": "2026-12-23", "pillar": "innovation", "href": "course/", "pin": COURSE_UNTIL,
+  "go": L("Register now →", "S'inscrire maintenant →", "Jisajili sasa →", "Inscreva-se agora →"),
+  "h": L("From Footage to Analyst: registration for our online course is open until 4 January",
+         "De la vidéo à l'analyste : les inscriptions à notre formation en ligne sont ouvertes jusqu'au 4 janvier",
+         "Kutoka Video Hadi Mchambuzi: usajili wa kozi yetu ya mtandaoni uko wazi hadi tarehe 4 Januari",
+         "Do vídeo ao analista: inscrições abertas para o nosso curso online até 4 de janeiro"),
+  "p": L("Eight weeks live online for coaches, analysts and academy staff, taught by Afritech Sports with FootLab. You take a match from raw film to a coaching report. Classes start on Monday 11 January 2027 and run on Mondays at 8 pm Nairobi time. Registration closes on Monday 4 January 2027.",
+         "Huit semaines en direct, en ligne, pour les entraîneurs, les analystes et le personnel des académies, animées par Afritech Sports avec FootLab. Vous menez un match du film brut au rapport pour le staff. Les cours commencent le lundi 11 janvier 2027 et ont lieu le lundi à 20 h, heure de Nairobi. Les inscriptions ferment le lundi 4 janvier 2027.",
+         "Wiki nane moja kwa moja mtandaoni kwa makocha, wachambuzi na wafanyakazi wa akademia, zikifundishwa na Afritech Sports pamoja na FootLab. Unachukua mechi kutoka video ghafi hadi ripoti ya kocha. Madarasa yanaanza Jumatatu tarehe 11 Januari 2027 na hufanyika kila Jumatatu saa 2 usiku kwa saa za Nairobi. Usajili unafungwa Jumatatu tarehe 4 Januari 2027.",
+         "Oito semanas ao vivo, online, para treinadores, analistas e equipes de academias, com aulas da Afritech Sports em parceria com a FootLab. Você leva uma partida do vídeo bruto ao relatório para o treinador. As aulas começam na segunda-feira, 11 de janeiro de 2027, e acontecem às segundas, às 20h no horário de Nairóbi. As inscrições se encerram na segunda-feira, 4 de janeiro de 2027.")},
+ {"date": "2026-12-21", "pillar": "innovation", "href": L("https://open.spotify.com/episode/6Zd9c6KQC0lE3Sk72AWV1U", "https://open.spotify.com/episode/7nb1DXKKkl1ow6Vi5xLAV6", "https://open.spotify.com/episode/2oyI5cMusmYXzDlyzcuBJX", "https://open.spotify.com/episode/1xZEMlcOidrNuwKOUHmryE"),
+  "h": L("New podcast episode: Breaking Into African Football Analytics", "Nouvel épisode du podcast : l'analyse de données du football africain", "Kipindi kipya cha podikasti: Uhalisia wa Takwimu za Soka Afrika", "Novo episódio do podcast: O Abismo de Dados no Futebol Africano"),
+  "p": L("Deep Dive Into Soccer on breaking into African football analytics, out now in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur l'analyse de données dans le football africain et la façon d'y entrer, disponible dès maintenant en anglais, en français, en kiswahili et en portugais.", "Deep Dive Into Soccer kuhusu uchambuzi wa takwimu katika soka la Afrika na jinsi ya kuingia kwenye fani hiyo, sasa kinapatikana kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre a análise de dados no futebol africano e como entrar nessa área, já disponível em inglês, francês, suaíli e português.")},
+ {"date": "2026-12-21", "pillar": "advisory", "href": CVD + "amini-nshimirimana/",
+  "h": L("New on the CV Desk: Amini Nshimirimana, Vision FC striker and Burundi U20 captain",
+         "Nouveau sur le Bureau CV : Amini Nshimirimana, attaquant de Vision FC et capitaine des U20 du Burundi",
+         "Mpya kwenye Dawati la CV: Amini Nshimirimana, mshambuliaji wa Vision FC na nahodha wa U20 ya Burundi",
+         "Novo na Central de CV: Amini Nshimirimana, centroavante do Vision FC e capitão do sub-20 de Burundi"),
+  "p": L("Amini Nshimirimana captained Burundi U20 in every group match at the 2026 CECAFA U20 Championship in Tanzania, scored four of Burundi's six group goals and took the team to the semi-finals. In the league he scored 11 goals in 2024/25 and at least 12 in 2025/26. His player CV and scouting dashboard reads in English, French, Kiswahili, Brazilian Portuguese and Croatian. Clubs and agents can message us on WhatsApp.",
+         "Amini Nshimirimana a été capitaine des U20 du Burundi à chaque match de groupe du championnat CECAFA U20 2026 en Tanzanie, a marqué quatre des six buts du Burundi en phase de groupes et a mené l'équipe en demi-finales. En championnat, il a marqué 11 buts en 2024/25 et au moins 12 en 2025/26. Son CV et son tableau de recrutement se lisent en anglais, en français, en kiswahili, en portugais du Brésil et en croate. Les clubs et les agents peuvent nous écrire sur WhatsApp.",
+         "Amini Nshimirimana alikuwa nahodha wa U20 ya Burundi katika kila mechi ya makundi kwenye Mashindano ya CECAFA U20 ya 2026 nchini Tanzania, alifunga mabao manne kati ya sita ya Burundi katika makundi na akaiongoza timu hadi nusu fainali. Kwenye ligi alifunga mabao 11 msimu wa 2024/25 na angalau 12 msimu wa 2025/26. CV yake na dashibodi ya uskauti vinasomeka kwa Kiingereza, Kifaransa, Kiswahili, Kireno cha Brazil na Kikroeshia. Klabu na mawakala wanaweza kutuandikia kwenye WhatsApp.",
+         "Amini Nshimirimana foi capitão do sub-20 de Burundi em todos os jogos do grupo no Campeonato CECAFA Sub-20 de 2026, na Tanzânia, marcou quatro dos seis gols de Burundi na fase de grupos e levou a equipe às semifinais. Na liga, ele marcou 11 gols em 2024/25 e pelo menos 12 em 2025/26. O currículo e o painel de scouting dele podem ser lidos em inglês, francês, suaíli, português do Brasil e croata. Clubes e agentes podem falar com a gente pelo WhatsApp.")},
+ {"date": "2026-12-21", "pillar": "advisory", "href": CVD,
+  "h": L("Our CV Desk now reads in Croatian",
+         "Notre Bureau CV se lit désormais en croate",
+         "Dawati letu la CV sasa linasomeka kwa Kikroeshia",
+         "Nossa Central de CV agora também está em croata"),
+  "p": L("Every CV Desk page, from the player, coach, scout and analyst desks to all ten forms, now reads in Croatian as well as English, French, Kiswahili and Brazilian Portuguese. The CVs of Mohammed Bajaber, Jackson Dwanga, Seb Fisher, Amini Nshimirimana, Anwar Suljić, Anthony Mwangi Muthee and Alen Suljić are in Croatian too.",
+         "Chaque page du Bureau CV, des espaces joueurs, entraîneurs, recruteurs et analystes jusqu'aux dix formulaires, se lit désormais en croate, en plus de l'anglais, du français, du kiswahili et du portugais du Brésil. Les CV de Mohammed Bajaber, Jackson Dwanga, Seb Fisher, Amini Nshimirimana, Anwar Suljić, Anthony Mwangi Muthee et Alen Suljić sont aussi en croate.",
+         "Kila ukurasa wa Dawati la CV, kuanzia madawati ya wachezaji, makocha, watafuta vipaji na wachambuzi hadi fomu zote kumi, sasa unasomeka kwa Kikroeshia pamoja na Kiingereza, Kifaransa, Kiswahili na Kireno cha Brazil. CV za Mohammed Bajaber, Jackson Dwanga, Seb Fisher, Amini Nshimirimana, Anwar Suljić, Anthony Mwangi Muthee na Alen Suljić pia ziko kwa Kikroeshia.",
+         "Todas as páginas da Central de CV, das áreas de jogadores, técnicos, olheiros e analistas aos dez formulários, agora podem ser lidas em croata, além de inglês, francês, suaíli e português do Brasil. Os currículos de Mohammed Bajaber, Jackson Dwanga, Seb Fisher, Amini Nshimirimana, Anwar Suljić, Anthony Mwangi Muthee e Alen Suljić também estão em croata.")},
  {"date": "2026-12-17", "pillar": "innovation", "href": L("https://open.spotify.com/episode/2dCsDMNTA7AVeZz2FkgMFC", "https://open.spotify.com/episode/0kPy2TFbeojDuV5OzwJFCM", "https://open.spotify.com/episode/700j2k8CwcDKh3soOj1ZMq", "https://open.spotify.com/episode/2gALXlknrZhcYvjzA7Acx2"),
   "h": L("New podcast episode: From Law Student to Head of Football", "Nouvel épisode du podcast : d'étudiant en droit à responsable du football", "Kipindi kipya cha podikasti: Kutoka Mwanafunzi wa Sheria hadi Mkuu wa Soka", "Novo episódio do podcast: de estudante de direito a chefe de futebol"),
   "p": L("Deep Dive Into Soccer on the path from law student to head of football, out now in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur le parcours d'étudiant en droit à responsable du football, disponible dès maintenant en anglais, en français, en kiswahili et en portugais.", "Deep Dive Into Soccer kuhusu safari kutoka mwanafunzi wa sheria hadi mkuu wa soka, sasa kinapatikana kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre o caminho de estudante de direito a chefe de futebol, já disponível em inglês, francês, suaíli e português.")},
@@ -1417,6 +1455,11 @@ NEWS_SCORES = {
 # kept private to Afritech Sports.
 COURSE_HOOK = "https://cloud.activepieces.com/api/v1/webhooks/s4D0ewxDQeLB78MG6kAG6"
 CREG = {
+ "line": L("Eight weeks live online: from match film to a coaching report.",
+           "Huit semaines en direct, en ligne : du film de match au rapport pour le staff.",
+           "Wiki nane moja kwa moja mtandaoni: kutoka video ya mechi hadi ripoti ya kocha.",
+           "Oito semanas ao vivo, online: do vídeo do jogo ao relatório para o treinador."),
+ "when": L("Mondays, 8 pm Nairobi time", "Le lundi, 20 h heure de Nairobi", "Kila Jumatatu, saa 2 usiku kwa saa za Nairobi", "Às segundas, 20h no horário de Nairóbi"),
  "title": "From Footage to Analyst: register for the online video analysis course | Afritech Sports",
  "desc": "Eight Monday evenings online with Afritech Sports and FootLab, from 11 January 2027. Film, tag and read a match, and turn it into a coaching report. Registration closes 4 January 2027.",
  "kick": L("Online video analysis course · Afritech Sports × FootLab", "Formation en ligne à l'analyse vidéo · Afritech Sports × FootLab",
@@ -1446,6 +1489,8 @@ CREG = {
           "Inscrivez-vous dès maintenant pour réserver votre place. Nous vous enverrons les modalités de paiement, y compris M-Pesa, par WhatsApp et par e-mail avant le début de la formation.",
           "Jisajili sasa kushikilia nafasi yako. Tutakutumia maelezo ya malipo, pamoja na M-Pesa, kwa WhatsApp na barua pepe kabla kozi haijaanza.",
           "Inscreva-se agora para garantir sua vaga. Enviaremos os dados de pagamento, incluindo M-Pesa, por WhatsApp e e-mail antes do início do curso."),
+ # the form asks "Does your laptop meet the minimum above?": this link sits above the form and leads to the table
+ "lap_min": L("Laptop minimum", "Ordinateur : le minimum", "Kiwango cha chini cha kompyuta", "Computador: o mínimo"),
  "lap_h": L("Laptop you will need", "L'ordinateur qu'il vous faut", "Kompyuta utakayohitaji", "Computador necessário"),
  "lap_p": L("The analysis software runs on your own laptop. Check yours against this list before you register.",
             "Le logiciel d'analyse fonctionne sur votre propre ordinateur. Vérifiez le vôtre avec cette liste avant de vous inscrire.",
@@ -1520,3 +1565,8 @@ CREG = {
  "inn_reg": L("Register now", "S'inscrire maintenant", "Jisajili sasa", "Inscreva-se agora"),
  "back": L("Back to Innovation", "Retour à Innovation", "Rudi kwenye Ubunifu", "Voltar para Inovação"),
 }
+
+# ---------------------------------------------------------------- newest first, everywhere (Andrew, 23 Dec 2026)
+# "Always the new info needs to be on top and the rest descending in that order." An item with no date stops the build.
+NEWS = newest_first(NEWS, what="News list (NEWS)")
+EVENTS = newest_first(EVENTS, "on", "workshops and webinars list (EVENTS)")

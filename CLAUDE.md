@@ -56,7 +56,7 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
 
 ## Content rules
 - Third parties only in source lines (Andrew, 10 Dec 2026, Gatekeeper 1D): data providers, broadcasters and outlets used as a source are named only in a `<p class="src">` source line or a Sources section, never in body text. Competition names, rules (training rewards, the Clearing House paying clubs), news about FIFA itself and the "Not affiliated" disclaimer are fine. `scripts/source_names_check.py` (same file as the desk's `tools/source_names_check.py`) runs at the end of `build.py` and stops the build otherwise.
-- Homepage holds only: hero, compact live desk (while a live event runs), the three pillars, "Who are you?" and one "Talk to us". Everything else lives on its pillar page (redesign/build_home.py, MOVES). Nothing is deleted, only moved.
+- Homepage holds only, in this order: the course block (From Footage to Analyst, first thing under the header until registration closes at the end of Monday 4 January 2027, Nairobi time; it then removes itself), hero, compact live desk (while a live event runs), the three pillars, "Who are you?" and one "Talk to us". Everything else lives on its pillar page (redesign/build_home.py, MOVES). Nothing is deleted, only moved.
 - Five languages on every new or changed text: English, Français, Kiswahili, Português (BR) and Hrvatski (Andrew, 16 Dec 2026). Croatian lives in hr.py (English text, whitespace collapsed, mapped to Croatian); redesign/croatian.py adds it to every page after the build, and the build stops with out/missing-hr.txt if any text has no Croatian. Natives point out errors and we fix them; no separate review pass.
 - One address per language for search engines (Andrew, 16 Dec 2026, G4): every page also exists as fr.html, sw.html, pt.html and hr.html in its folder, with its own title, description, canonical and hreflang (redesign/seo_langs.py, titles in META). The sitemap lists all of them. A new page goes into PAGES and META there.
 - Keep: the "Who are you?" picker and its WhatsApp messages, the private Google Sheet tracking, GoatCounter, the Privacy page, robots.txt, sitemap.xml and google8651b71c765154ef.html.
@@ -68,7 +68,16 @@ Method: change files here, run `python3 build.py` (it ends with `redesign/apply.
   - Privacy page names who handles details (WhatsApp, email, the private Google Sheet, GoatCounter), keeps details only as long as needed, creates nothing for an under-18 player without a parent or guardian's agreement, and follows FIFA's rules on safeguarding children.
 - No public prices. No links to other sites except our own desks, WhatsApp, email and LinkedIn.
 - Every page keeps the Home link, the menu bar and the phone bottom bar with Home.
-- Whatever Afritech is running live (now the U-17 Tournament Desk, until 14 Dec 2026) stands out at the top of every page through the header live bar.
+- Whatever Afritech Sports is running live (now the course, until the end of 4 January 2027) stands out at the top of every page through the header live bar. The bar is one setting: `LIVE_BAR` in `now.py` picks an entry of `BARS` (last day, link and text in five languages).
+
+## Newest first, everywhere (Andrew, 23 Dec 2026)
+In his words: "Always the new info needs to be on top and the rest descending in that order as otherwise it would not attract repeat visitors, and this applies to the whole website in all languages. That's the rule."
+- Every dated list (news, slides, episodes, events, reports, published work, months) is sorted by date when the site is built (`newest_first()` in `now.py`), never by typed order. Undated lists, such as services, keep their set order.
+- `scripts/newest_first_check.py` runs at the end of `build.py` and stops the build when a dated list is out of order or an item has no date. A new dated list gets `data-dated` on the list and `data-date` on each item, so the check sees it.
+- One item may be pinned above the rest while it matters: `pin` in its NEWS entry holds the first day it is no longer pinned. The course is pinned in the home slides and on the News page until registration closes, then takes its place by date.
+- The same rule holds on the Tournament Desk, the CV Desk and MatchIQ. A list of coming fixtures keeps the next match on top.
+- On /course/ the registration form sits directly under the headline, summary and key dates; fees, modules and laptop needs follow.
+- To see the site as of another day: `AFTS_TODAY=2027-01-05 python3 build.py`.
 
 ## Blocked items in one section (Andrew, 23 Nov 2026, applies to every chat, project and task)
 - Anything that did not open or work (a file, PDF, page, tool, login, connector, permission) and everything left undone because of it goes in **one section** of the reply, headed **"Blocked: for you to deal with"**. One line each: what it is, why it failed, what it holds up, and the fix or next step. Never scatter these through the rest of the reply.

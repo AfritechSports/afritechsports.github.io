@@ -93,10 +93,8 @@ function go(n){i=n%im.length;im.forEach(function(x,k){x.classList.toggle('on',k=
 var t=null;function start(){if(!t)t=setInterval(function(){go(i+1)},3800)}function stop(){clearInterval(t);t=null}
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?start():stop()})}).observe(g)}else start();
 d.forEach(function(x,k){x.addEventListener('click',function(){go(k)})})})})();
-// Live Tournament Desk: header ticker + homepage cards from the latest desk news, hidden after the tournament ends
-(function(){var A=window.AFTS,root=document.documentElement;var until=document.querySelector('[data-live-until]');
-if(until&&Date.now()>Date.parse(until.getAttribute('data-live-until')+'T00:00:00+03:00')){root.classList.add('is-over');return}
-if(!A||!A.news)return;
+// Live Tournament Desk: header ticker + homepage cards from the latest desk news (only when now.py shows a live desk)
+(function(){var A=window.AFTS,root=document.documentElement;if(!A||!A.news||!document.querySelector('[data-desk-ticker],[data-desk-cards]'))return;
 var items=A.news.filter(function(n){var h=typeof n.href==='string'?n.href:'';return /tournament-desk\/qatar-u17-2026/.test(h)}).sort(function(a,b){return a.date<b.date?1:-1});
 var base=document.body.getAttribute('data-base')||'';
 function L(){return (root.lang||'en').slice(0,2)}
@@ -118,7 +116,7 @@ function lang(){var c=d.querySelector('input[name="lang"]:checked')||d.querySele
 function alts(){var l=lang();d.querySelectorAll('img[data-alt-en]').forEach(function(i){var a=i.getAttribute('data-alt-'+l)||i.getAttribute('data-alt-en');if(a)i.alt=a})}
 alts();d.addEventListener('change',function(e){if(e.target&&/^l-/.test(e.target.id||''))alts()});
 if(!hx)return;var media=hx.querySelector('.hx-media');if(!media)return;
-var today=new Date().toISOString().slice(0,10);
+var today=new Date(Date.now()+3*36e5).toISOString().slice(0,10); // the day in Nairobi
 [].slice.call(media.querySelectorAll('.hs[data-until]')).forEach(function(x){if(x.getAttribute('data-until')<=today)x.parentNode.removeChild(x)});
 var im=[].slice.call(media.querySelectorAll('.hs')),dots=media.querySelector('.hs-dots');
 if(dots){dots.innerHTML='';im.forEach(function(){dots.appendChild(d.createElement('i'))})}
@@ -178,9 +176,18 @@ var l=(document.documentElement.lang||'en').slice(0,2);i.alt=i.getAttribute('dat
 (function(){try{var d=document,u=d.querySelector('[data-p3d]');if(!u||!window.fetch)return;
 fetch(u.getAttribute('data-p3d')).then(function(r){return r.json()}).then(function(j){var L=['en','fr','sw','pt','hr'];
 function t(o){return L.map(function(l){var s=d.createElement('span');s.className='t t-'+l;s.lang=l;s.textContent=o[l]||o.en;return s.outerHTML}).join('')}
+j.matches.sort(function(a,b){return (b.date||'')<(a.date||'')?-1:(b.date||'')>(a.date||'')?1:0}); // newest first
 u.innerHTML=j.matches.map(function(m){return '<li style="margin:6px 0">'+L.map(function(l){return '<a class="t t-'+l+'" lang="'+l+'" target="_blank" rel="noopener" href="'+(m.url[l]||m.url.en)+'"><b>'+(m.title[l]||m.title.en)+'</b></a>'}).join('')+'<br><small>'+t(m.when)+'</small></li>'}).join('');u.hidden=false}).catch(function(){})}catch(e){}})();
 /* one-language main heading (free website check, 17 Dec 2026): swap it in when the language changes on the page */
 (function(){var h=document.querySelector('h1[data-h1]');if(!h)return;var m;try{m=JSON.parse(h.getAttribute('data-h1'))}catch(e){return}
 function set(){var c=document.querySelector('.lr:checked');var l=c?c.id.slice(2):'en';if(m[l])h.innerHTML=m[l]}
 document.querySelectorAll('.lr').forEach(function(x){x.addEventListener('change',function(){setTimeout(set,0)})});
 /* also when the page picks the language itself (a saved choice or ?lang=) */set();setTimeout(set,0);window.addEventListener('load',set)})();
+
+/* News page: a pinned item (the course) stays on top until its last day, then takes its place by date, even if the site was not rebuilt (Andrew, 23 Dec 2026) */
+(function(){try{var d=document;[].slice.call(d.querySelectorAll('.ni[data-pin]')).forEach(function(p){if(Date.now()<Date.parse(p.getAttribute('data-pin')))return;
+p.removeAttribute('data-pin');var day=p.getAttribute('data-date'),all=[].slice.call(d.querySelectorAll('.newsp .ni[data-date]')).filter(function(x){return x!==p});
+var next=all.filter(function(x){return x.getAttribute('data-date')<=day})[0];if(!next)return;
+if(next.parentNode===p.parentNode){p.parentNode.insertBefore(p,next);return}
+var m=next.closest('.nmonth');if(!m||m.getAttribute('data-date')!==day.slice(0,7)){p.parentNode.appendChild(p);return}
+next.parentNode.insertBefore(p,next);[].forEach.call(m.querySelectorAll('summary .t'),function(s){s.textContent=s.textContent.replace(/· (\d+)/,function(_,n){return '· '+(+n+1)})})})}catch(e){}})();

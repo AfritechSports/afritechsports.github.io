@@ -4,6 +4,10 @@ import os
 R = pathlib.Path(os.environ.get("SITE_OUT", str(pathlib.Path(__file__).resolve().parent.parent)))
 src = (R / 'index.html').read_text(encoding='utf-8')
 L = ['en', 'fr', 'sw', 'pt']
+import sys
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent))
+from now import COURSE_UNTIL, LIVE_DESK_UNTIL, GONE, is_on, nairobi_today, newest_first, pinned_first, until_attr
+from content import COURSE as _C, CREG as _R
 
 def t(en, fr, sw, pt, tag='span'):
     out = ''
@@ -353,7 +357,7 @@ evidence = f"""<section class="sx deep" id="evidence"><div class="in"><div class
 {ctl(('Want a profile like this for your player?', 'Un profil comme celui-ci pour votre joueur ?', 'Ungependa wasifu kama huu kwa mchezaji wako?', 'Quer um perfil assim para o seu jogador?'), ('Ask for a player profile', 'Demander un profil', 'Omba wasifu wa mchezaji', 'Peça um perfil'), 'agent', topic('Player profile','Profil de joueur','Wasifu wa mchezaji','Perfil de jogador'))}
 </div></section>"""
 
-desklive = f"""<section class="desklive" id="live-desk" data-live-until="2026-12-14"><div class="in">
+desklive = f"""<section class="desklive" id="live-desk"{until_attr(LIVE_DESK_UNTIL)}><div class="in">
 <div class="dl-head"><p class="dl-tag"><i></i>{t('Live now · Tournament Desk', 'En direct · Desk Tournoi', 'Hewani sasa · Dawati la Mashindano', 'Ao vivo · Central do Torneio')}</p>
 <h2>{t('Africa at the U-17 World Cup. <em>Seen first.</em>', 'L’Afrique à la Coupe du monde U-17. <em>Vue en premier.</em>', 'Afrika kwenye Kombe la Dunia U-17. <em>Tunaiona kwanza.</em>', 'A África na Copa Sub-17. <em>Vista primeiro.</em>')}</h2>
 {tp('Every African squad in Qatar, every match, the players who matter scored the same way. Match reports, goal clips and players to watch, in four languages, until the final on 13 December.', 'Chaque sélection africaine au Qatar, chaque match, les joueurs qui comptent notés de la même façon. Rapports, buts en vidéo et joueurs à suivre, en quatre langues, jusqu’à la finale du 13 décembre.', 'Kila timu ya Afrika Qatar, kila mechi, wachezaji muhimu wakipewa alama kwa njia moja. Ripoti za mechi, video za mabao na wachezaji wa kufuatilia, kwa lugha nne, hadi fainali tarehe 13 Desemba.', 'Cada seleção africana no Catar, cada jogo, os jogadores que importam avaliados do mesmo jeito. Relatórios, gols em vídeo e jogadores para acompanhar, em quatro idiomas, até a final de 13 de dezembro.')}
@@ -380,13 +384,11 @@ def alt4(a):
 # v7 hero (4 Dec 2026, gate 9D): several approved photos, plus one slide for each news item from the last 7 days.
 # A news slide carries data-until (its date + 7 days): the page drops it after that, and the next build leaves it out.
 import datetime as _dt
-try:
-    from content import NEWS as _NEWS
-except Exception:
-    _NEWS = []
+from content import NEWS as _NEWS
 def _news_img(it):
     h = it.get('href')
     h = h.get('en', '') if isinstance(h, dict) else (h or '')
+    if h == 'course/': return 'assets/img/pitch3d-south-africa-kenya.webp'
     if '#u19' in h: return 'assets/media/matchiq-u19-comeback-en-square.webp'
     if '#film' in h: return 'assets/work/icc-film.webp'
     if 'spotify.com' in h: return 'assets/img/podcast.jpg'
@@ -394,22 +396,27 @@ def _news_img(it):
     if 'matchiq' in h: return 'assets/work/miq-desktop.webp'
     if 'tournament-desk' in h: return 'assets/work/desk-desktop.webp'
     return {'technology': 'assets/photos/technology_soccerbee-vest-and-app.webp', 'advisory': 'assets/work/dossier-desktop.webp'}.get(it.get('pillar'), 'assets/work/desk-desktop.webp')
-_today = _dt.date.today()
-_fresh = sorted([x for x in _NEWS if 0 <= (_today - _dt.date.fromisoformat(x['date'])).days < 7], key=lambda x: x['date'], reverse=True)[:3]
+# A pinned item (the course) stays first until its pin ends, even past the 7 days; then up to three fresh items, newest first.
+_today = nairobi_today()
+_pins = [x for x in pinned_first(_NEWS) if x.get('pin') and is_on(x['pin'])]
+_fresh = _pins + [x for x in _NEWS if x not in _pins and 0 <= (_today - _dt.date.fromisoformat(x['date'])).days < 7][:3]
 _LATEST = {'en': 'New', 'fr': 'Nouveau', 'sw': 'Mpya', 'pt': 'Novo'}
 _READ = ('Read it →', 'Lire →', 'Soma →', 'Ler →')
 def _news_slide(it, first):
     h = it.get('href') or ''
     until = (_dt.date.fromisoformat(it['date']) + _dt.timedelta(days=7)).isoformat()
+    pin = it.get('pin') if it.get('pin') and is_on(it['pin']) else None
+    until = pin or until
+    rd = tuple(it['go'][k] for k in L) if it.get('go') else _READ
     img = _news_img(it)
     src = 'src' if first else 'data-src'
     alt = tuple(H.escape(it['h'][k], quote=True) for k in L)
     if isinstance(h, dict):
-        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h.get(k, h["en"]), quote=True)}" target="_blank" rel="noopener"><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
+        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h.get(k, h["en"]), quote=True)}" target="_blank" rel="noopener"><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, rd))
     else:
         ext = ' target="_blank" rel="noopener"' if h.startswith('http') else ''
-        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, _READ))
-    return f'<figure class="hs hs-news{" on" if first else ""}" data-until="{until}" style="--bg:url(\'/{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
+        caps = ''.join(f'<a class="hs-cap t t-{k}" lang="{k}" href="{H.escape(h, quote=True)}"{ext}><small>{_LATEST[k]} · {it["date"][8:].lstrip("0")}/{it["date"][5:7]}</small><b>{H.escape(it["h"][k])}</b><em>{r}</em></a>' for k, r in zip(L, rd))
+    return f'<figure class="hs hs-news{" on" if first else ""}" data-date="{it["date"]}"{" data-pin" if pin else ""} data-until="{until}" style="--bg:url(\'/{img}\')"><img {src}="{img}" alt="{alt[0]}" {alt4(alt)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}>{caps}</figure>'
 def _photo_slide(p, a, first):
     return f'<figure class="hs{" on" if first else ""}" style="--bg:url(\'/{p}\')"><img {"src" if first else "data-src"}="{p}" alt="{H.escape(a[0], quote=True)}" {alt4(a)} width="1000" height="1000"{" fetchpriority=\"high\"" if first else ""}></figure>'
 _order = []
@@ -431,7 +438,7 @@ hero = f'''<section class="hx" data-hs><div class="in hx-grid">
 </div></div></section>'''
 
 # compact live desk: tag, headline, countdown, one button, latest reports
-desklive = f"""<section class="desklive" id="live-desk" data-live-until="2026-12-14"><div class="in">
+desklive = f"""<section class="desklive" id="live-desk"{until_attr(LIVE_DESK_UNTIL)}><div class="in">
 <div class="dl-head"><p class="dl-tag"><i></i>{t('Live · U-17 World Cup', 'En direct · Coupe du monde U-17', 'Hewani · Kombe la Dunia U-17', 'Ao vivo · Copa Sub-17')}</p>
 <h2>{t('Africa’s ten nations in Qatar.', 'Les dix nations africaines au Qatar.', 'Mataifa kumi ya Afrika Qatar.', 'As dez seleções africanas no Catar.')}</h2>
 <div class="dl-count"><div><b data-days-to="2026-12-13">–</b><span>{t('days to the final', 'jours avant la finale', 'siku hadi fainali', 'dias até a final')}</span></div><div><b>10</b><span>{t('African nations', 'nations africaines', 'mataifa ya Afrika', 'seleções africanas')}</span></div></div>
@@ -506,42 +513,44 @@ pilot = f'''<section class="sx" id="pilot"><div class="in"><div class="pilot">
 </div></div></section>'''
 
 # Published, approved work (Andrew, 29 Nov 2026): shown on its pillar page, links to our own desks.
+# Each entry starts with the day it was published on its desk; the build sorts newest first (Andrew, 23 Dec 2026).
 WORK = [
- (CVD + 'jackson-dwanga/', 'assets/work/w-jackson-dwanga.webp',
+ ('2026-11-05', CVD + 'jackson-dwanga/', 'assets/work/w-jackson-dwanga.webp',
   ('Scouting dashboard', 'Tableau de recrutement', 'Dashibodi ya uskauti', 'Painel de scouting'),
   ('Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC'),
   ('League-winning central midfielder and South Sudan international, graded for the January 2027 window.', 'Milieu axial champion et international sud-soudanais, évalué pour le mercato de janvier 2027.', 'Kiungo wa kati bingwa wa ligi na mchezaji wa kimataifa wa Sudan Kusini, amepimwa kwa dirisha la Januari 2027.', 'Volante campeão da liga e jogador da seleção do Sudão do Sul, avaliado para a janela de janeiro de 2027.'),
   ('Jackson Dwanga scouting dashboard', 'Tableau de recrutement de Jackson Dwanga', 'Dashibodi ya uskauti ya Jackson Dwanga', 'Painel de scouting de Jackson Dwanga')),
- (CVD + 'amini-nshimirimana/', 'assets/work/w-amini-nshimirimana.webp',
+ ('2026-12-21', CVD + 'amini-nshimirimana/', 'assets/work/w-amini-nshimirimana.webp',
   ('Scouting dashboard', 'Tableau de recrutement', 'Dashibodi ya uskauti', 'Painel de scouting'),
   ('Amini Nshimirimana · Burundi U20', 'Amini Nshimirimana · Burundi U20', 'Amini Nshimirimana · Burundi U20', 'Amini Nshimirimana · Burundi Sub-20'),
   ('Captain and top scorer of the CECAFA U20 group stage, with two double-figure league seasons at Vision FC.', 'Capitaine et meilleur buteur de la phase de groupes de la CECAFA U20, avec deux saisons à plus de dix buts à Vision FC.', 'Nahodha na mfungaji bora wa hatua ya makundi ya CECAFA U20, akiwa na misimu miwili ya mabao zaidi ya kumi Vision FC.', 'Capitão e artilheiro da fase de grupos da CECAFA Sub-20, com duas temporadas de dois dígitos no Vision FC.'),
   ('Amini Nshimirimana scouting dashboard', 'Tableau de recrutement d’Amini Nshimirimana', 'Dashibodi ya uskauti ya Amini Nshimirimana', 'Painel de scouting de Amini Nshimirimana')),
- (CVD + 'mohammed-bajaber/', 'assets/work/w-mohammed-bajaber.webp',
+ ('2026-11-05', CVD + 'mohammed-bajaber/', 'assets/work/w-mohammed-bajaber.webp',
   ('Player profile', 'Profil joueur', 'Wasifu wa mchezaji', 'Perfil de jogador'),
   ('Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United', 'Mohammed Bajaber · Nairobi United'),
   ('Kenya international attacking midfielder: his game, his career and the next steps.', 'Milieu offensif international kényan : son jeu, sa carrière et la suite.', 'Kiungo mshambuliaji wa kimataifa wa Kenya: mchezo wake, safari yake na hatua zijazo.', 'Meia-atacante da seleção do Quênia: o jogo dele, a carreira e os próximos passos.'),
   ('Mohammed Bajaber player profile', 'Profil de Mohammed Bajaber', 'Wasifu wa Mohammed Bajaber', 'Perfil de Mohammed Bajaber')),
- (CVD + 'seb-fisher/', 'assets/work/w-seb-fisher.webp',
+ ('2026-11-05', CVD + 'seb-fisher/', 'assets/work/w-seb-fisher.webp',
   ('Player profile', 'Profil joueur', 'Wasifu wa mchezaji', 'Perfil de jogador'),
   ('Seb Fisher · Uganda U-17', 'Seb Fisher · Ouganda U-17', 'Seb Fisher · Uganda U-17', 'Seb Fisher · Uganda Sub-17'),
   ('Partick Thistle forward named in Uganda’s provisional World Cup squad, checked against 57 public sources.', 'Attaquant de Partick Thistle retenu dans la pré-liste de l’Ouganda pour la Coupe du monde, vérifié sur 57 sources publiques.', 'Mshambuliaji wa Partick Thistle aliyetajwa kwenye kikosi cha awali cha Uganda cha Kombe la Dunia, amethibitishwa kwa vyanzo 57 vya umma.', 'Atacante do Partick Thistle convocado na pré-lista de Uganda para a Copa, verificado em 57 fontes públicas.'),
   ('Seb Fisher player profile, no photo', 'Profil de Seb Fisher, sans photo', 'Wasifu wa Seb Fisher, bila picha', 'Perfil de Seb Fisher, sem foto')),
- (CVD + 'scouts/alen-suljic/', 'assets/work/w-alen-suljic.webp',
+ ('2026-11-17', CVD + 'scouts/alen-suljic/', 'assets/work/w-alen-suljic.webp',
   ('Scout CV', 'CV de recruteur', 'CV ya skauti', 'Currículo de olheiro'),
   ('Alen Suljić · independent scout', 'Alen Suljić · recruteur indépendant', 'Alen Suljić · skauti huru', 'Alen Suljić · olheiro independente'),
   ('Covers Senegal and Mali from Zagreb, reviewed by Afritech Sports, with a sample report.', 'Suit le Sénégal et le Mali depuis Zagreb, vérifié par Afritech Sports, avec un rapport type.', 'Anafuatilia Senegal na Mali kutoka Zagreb, amekaguliwa na Afritech Sports, pamoja na ripoti ya mfano.', 'Acompanha Senegal e Mali a partir de Zagreb, revisado pela Afritech Sports, com um relatório de exemplo.'),
   ('Alen Suljić scout CV', 'CV de recruteur d’Alen Suljić', 'CV ya skauti Alen Suljić', 'Currículo de olheiro de Alen Suljić')),
- (MIQ, 'assets/work/miq-desktop.webp',
+ ('2026-11-10', MIQ, 'assets/work/miq-desktop.webp',
   ('MatchIQ report', 'Rapport MatchIQ', 'Ripoti ya MatchIQ', 'Relatório MatchIQ'),
   ('Nigeria 2–1 Japan · U-17 Women’s World Cup final', 'Nigeria 2–1 Japon · finale Coupe du monde U-17 féminine', 'Nigeria 2–1 Japan · fainali Kombe la Dunia U-17 wanawake', 'Nigéria 2–1 Japão · final da Copa Sub-17 feminina'),
   ('Goal by goal: radars, phase reads and five dated next steps.', 'But par but : radars, lecture des phases et cinq étapes datées.', 'Bao kwa bao: rada, uchambuzi wa awamu na hatua tano zenye tarehe.', 'Gol a gol: radares, leitura das fases e cinco passos com data.'),
   ('MatchIQ dashboard for the U-17 Women’s World Cup final', 'Tableau MatchIQ de la finale de la Coupe du monde U-17 féminine', 'Dashibodi ya MatchIQ ya fainali ya Kombe la Dunia U-17 wanawake', 'Painel MatchIQ da final da Copa Sub-17 feminina')),
 ]
-wcards = ''.join(f'''<a class="pc rv" href="{href}" target="_blank" rel="noopener"><span class="pc-img"><img src="{img}" alt="{H.escape(al[0], quote=True)}" {alt4(al)} loading="lazy" width="1000" height="625"></span><span class="pc-body"><span class="pc-n">{t(*lab)}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Open it', 'Ouvrir', 'Fungua', 'Abrir')} {arrow}</span></span></a>''' for href, img, lab, h, d, al in WORK)
+WORK = newest_first(WORK, 0, 'published work list (WORK)')
+wcards = ''.join(f'''<a class="pc rv" data-date="{day}" href="{href}" target="_blank" rel="noopener"><span class="pc-img"><img src="{img}" alt="{H.escape(al[0], quote=True)}" {alt4(al)} loading="lazy" width="1000" height="625"></span><span class="pc-body"><span class="pc-n">{t(*lab)}</span><h3>{t(*h)}</h3>{tp(*d)}<span class="pc-go">{t('Open it', 'Ouvrir', 'Fungua', 'Abrir')} {arrow}</span></span></a>''' for day, href, img, lab, h, d, al in WORK)
 published = f'''<section class="sx" id="published"><div class="in">
 <div class="shead"><div><p class="kick">{t('Published work', 'Travaux publiés', 'Kazi zilizochapishwa', 'Trabalhos publicados')}</p><h2>{t('Open it today', 'À ouvrir dès aujourd’hui', 'Ifungue leo', 'Abra hoje')}</h2></div>{tp('Real dossiers, profiles and match reports our clients receive, approved and live.', 'De vrais dossiers, profils et rapports de match, ceux que reçoivent nos clients, validés et en ligne.', 'Ripoti, wasifu na uchambuzi halisi wanaopokea wateja wetu, zimeidhinishwa na ziko hewani.', 'Dossiês, perfis e relatórios reais, os mesmos que nossos clientes recebem, aprovados e no ar.')}</div>
-<div class="pillars">{wcards}</div></div></section>'''
+<div class="pillars" data-dated="work">{wcards}</div></div></section>'''
 
 NATIONS = [('algeria', ('Algeria', 'Algérie', 'Algeria', 'Argélia')), ('cameroon', ('Cameroon', 'Cameroun', 'Kamerun', 'Camarões')),
  ('cote-divoire', ('Côte d’Ivoire', 'Côte d’Ivoire', 'Côte d’Ivoire', 'Costa do Marfim')), ('egypt', ('Egypt', 'Égypte', 'Misri', 'Egito')),
@@ -583,7 +592,19 @@ def relocate():
         pth.write_text(s, encoding='utf-8')
         print('moved ->', f, len(secs))
 
-main = '<main>' + hero + desklive + pillars + audiences + final + '</main>\n' + foot + '\n'
+# The course, first thing under the header until registration closes (Andrew, 23 Dec 2026). No fees here: they stay on /course/.
+_f = _R['facts']
+_v = lambda d: t(*[d[k] for k in L])
+courseblock = f'''<section class="cb7" id="course-now"{until_attr(COURSE_UNTIL)} aria-labelledby="cb7-h"><div class="in cb7-in">
+<div class="cb7-t"><p class="kick">{_v(_R['kick'])}</p><h2 id="cb7-h">{_v(_C['h'])}</h2><p class="cb7-p">{_v(_R['line'])}</p></div>
+<a class="btn go1 cb7-go" href="course/">{_v(_R['inn_reg'])} {arrow}</a>
+<dl class="cb7-d"><div><dt>{_v(_f[0][0])}</dt><dd>{_v(_f[0][1])}</dd></div><div><dt>{_v(_f[1][0])}</dt><dd>{_v(_R['when'])}</dd></div><div class="cb7-end"><dt>{_v(_f[2][0])}</dt><dd>{_v(_f[2][1])}</dd></div></dl>
+</div></section>{GONE}''' if is_on(COURSE_UNTIL) else ''
+if not is_on(LIVE_DESK_UNTIL):
+    desklive = ''  # the U-17 World Cup is over; the desk stays under Our desks and on Innovation
+else:
+    desklive += GONE
+main = '<main>' + courseblock + hero + desklive + pillars + audiences + final + '</main>\n' + foot + '\n'
 head = head.replace('<html lang="en">', '<html lang="en" class="no-js">', 1)
 import re as _re
 T_ = 'Afritech Sports | Football scouting, match analysis and player data for African football'
