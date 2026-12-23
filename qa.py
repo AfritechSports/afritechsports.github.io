@@ -1,10 +1,12 @@
 import asyncio
 from playwright.async_api import async_playwright
+from build import SHEET_URL
+from qa_net import guarded_context,check_picker
 B="http://localhost:8765/"
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch();errs=[]
-    pg=await b.new_page(viewport={"width":375,"height":800})
+    ctx,sent=await guarded_context(b,viewport={"width":375,"height":800});pg=await ctx.new_page()  # nothing here reaches the live Sheet
     pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.on("popup",lambda pp:errs.append("POPUP "+pp.url))
     for path in ["","technology/","advisory/","innovation/","about/","news/","privacy/","course/"]:
@@ -36,5 +38,7 @@ async def main():
     await pg.screenshot(path="q-pick2.png")
     async with pg.expect_popup() as pi: await pg.click("[data-p=go_wa]")
     pp=await pi.value;import urllib.parse;print(urllib.parse.unquote(pp.url))
+    await pg.wait_for_timeout(300)
+    check_picker(sent,SHEET_URL,type="Club",team="Women's",level="Top division",country="Uganda",city="Kampala",org="",topic="INSAIT JOY Smart Shin Guards",page="/technology/",lang="en",src="li",consent="yes")
     print("errors",errs);await b.close()
 asyncio.run(main())
