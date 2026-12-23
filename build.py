@@ -453,6 +453,7 @@ def build_course():
 {field("f_inv", "invited", req=False, extra='maxlength="80"')}
 <fieldset class="cf"><legend class="cl">{tri(R["f_lap"])}</legend><div class="rbs">{radios("laptop", R["laps"], False)}</div></fieldset>
 <label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
+<label class="ck"><input type="checkbox" name="footlab_ok" value="yes"><span>{tri(R["consent_fl"])}</span></label>
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
 </form>
@@ -471,7 +472,7 @@ var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,''
 var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),footlab_ok:f.elements.footlab_ok.checked?'yes':'no',lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
@@ -504,7 +505,7 @@ def build_inn():
     write("innovation/index.html", page("innovation/", INN["title"], INN["desc"], "".join(b), "../", "innovation"))
 
 def build_privacy():
-    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
+    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["course"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
     write("privacy/index.html", page("privacy/", PRIV["title"], "How Afritech Sports handles visitor details.", b, "../"))
 
 # ---------------------------------------------------------------- News (gate 7D, 4 Dec 2026): one page for every news item, score and podcast episode.
