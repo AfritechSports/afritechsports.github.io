@@ -10,6 +10,7 @@ Every page is in English, French, Kiswahili, Brazilian Portuguese and Croatian (
 - [Sports Technology](https://afritechsports.github.io/technology/): smart shin guards and GPS vests, set up and working for your squad
 - [Advisory Services](https://afritechsports.github.io/advisory/): scouting dossiers, match analysis and MatchIQ, football CVs, contracts and transfers, workshops and webinars
 - [Innovation](https://afritechsports.github.io/innovation/): live tournament desks and the Deep Dive Into Soccer podcast
+- [Online course: From Footage to Analyst](https://afritechsports.github.io/course/): eight weeks live online with FootLab, from match film to a coaching report; starts 11 January 2027, registration closes 4 January 2027
 - [News](https://afritechsports.github.io/news/)
 - [About us](https://afritechsports.github.io/about/)
 - [Privacy](https://afritechsports.github.io/privacy/)

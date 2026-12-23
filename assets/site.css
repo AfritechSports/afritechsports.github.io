@@ -849,7 +849,6 @@ body{padding-bottom:90px}}
 .dl-card b{display:block;font:400 clamp(22px,2.2vw,28px)/1.1 var(--disp);text-transform:uppercase;color:#fff;margin-bottom:6px}
 .dl-card span{font-size:15px;color:#C9D6E6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dl-card em{display:inline-block;margin-top:8px;font:700 11.5px/1 var(--lbl);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#fff}
-.is-over [data-live-until]{display:none!important}
 @media (max-width:760px){.desklive p,.dl-card span{font-size:17px!important}}
 .desklive .in{max-width:var(--max);margin:0 auto;padding:0 20px}
 .desklive{padding:clamp(40px,5vw,72px) 0}
@@ -1441,3 +1440,51 @@ h1 .eyebrow{line-height:1.4!important}
 .cform .err{color:#B42318;font-weight:700;margin:0}
 .cform .btn{width:100%;justify-content:center}
 .cdone h3{font-size:24px;margin:0 0 8px}.cdone p{font-size:17px}
+
+/* =====================================================================
+   The course first (Andrew, 23 Dec 2026): bar on every page, block on the home page, form at the top of /course/.
+   What shows, and until when, is set in now.py.
+   ===================================================================== */
+.lb-now .lbar-in{min-height:48px;padding-top:6px;padding-bottom:6px;box-sizing:border-box}
+.lb-now .lb-txt{flex:1;min-width:0;color:var(--on-dark)!important;font:500 15px/1.35 var(--body);text-decoration:none!important}
+.lb-now .lb-txt b{font-weight:700;margin-right:10px}
+.lb-now .lb-txt:hover{color:#7DB8F2!important}
+.lb-now .lb-go,header.top .lb-now .lb-go{display:inline-flex;align-items:center;gap:4px;min-height:44px;box-sizing:border-box;padding:6px 14px;font:700 14px/1.2 var(--body);letter-spacing:0;text-transform:none;text-align:center}
+.lb-now .lb-go .t{white-space:nowrap}
+@media (max-width:899px){.lb-now .lb-tag{display:none}}
+@media (max-width:760px){.lb-now .lbar-in{padding:6px 12px;gap:10px}.lb-now .lb-ar{display:none}.lb-now .lb-txt{font-size:13.5px;line-height:1.3}.lb-now .lb-txt b{display:block;margin:0;font-size:14px}.lb-now .lb-go,header.top .lb-now .lb-go{padding:6px 10px;font-size:13.5px}.lb-now .lb-go .t{white-space:normal;max-width:92px}}
+
+.cb7{background:#E6F0FA;border-bottom:4px solid var(--accent);padding:clamp(18px,2.4vw,32px) 0}
+.cb7-in{max-width:var(--max);margin:0 auto;padding:0 20px;box-sizing:border-box;display:grid;gap:14px}
+.cb7 .kick{margin:0 0 6px;color:var(--accent-ink)!important}
+.cb7 h2{margin:0;color:var(--brand)!important;font-size:clamp(28px,3.8vw,44px)!important;overflow-wrap:break-word}
+.cb7-p{margin:8px 0 0;color:var(--brand);font-size:17px;line-height:1.45}
+.cb7-d{margin:0;display:grid;gap:0}
+.cb7-d>div{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid #BFD3E8}
+.cb7-d dt{font:700 13px/1.35 var(--body);color:var(--accent-ink)}
+.cb7-d dd{margin:0;font:700 16px/1.35 var(--body);color:var(--brand)}
+.cb7-go{width:100%;min-height:52px}
+@media (min-width:640px){.cb7-d{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cb7-d>div{display:block;padding:10px 0 0;border-top:2px solid var(--accent)}.cb7-d dd{margin-top:3px}.cb7-go{width:auto;justify-self:start;min-width:280px}}
+@media (min-width:900px){.cb7-in{grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}.cb7-d{grid-column:1/-1;grid-row:2}.cb7-go{grid-column:2;grid-row:1}}
+
+/* /course/: headline, one line, key dates, then the form */
+.cpage{padding-top:clamp(22px,3vw,44px)}
+.cp-top .lead,.cp-more>.lead{color:var(--brand);font-size:clamp(18px,1.7vw,21px);line-height:1.5}
+.cp-top .lead{margin:0}
+.cpage h1{margin:0 0 8px;max-width:none}
+.ckeys{margin:14px 0 0;display:grid;gap:0}
+.ckeys>div{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.ckeys dt{font:700 13px/1.4 var(--body);color:var(--accent-ink)}
+.ckeys dd{margin:0;font:700 16px/1.4 var(--body);color:var(--brand)}
+@media (min-width:640px){.ckeys{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ckeys>div{display:block;padding:10px 0 0;border-top:2px solid var(--accent)}}
+.cjump{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px}
+.cjump a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent-ink);font-weight:600}
+.cpage .crs-r{margin:16px 0 0}
+@media (max-width:639px){.cpage .crs-r{padding:18px 14px}.cpage .rb{padding:10px 8px;hyphens:auto}}
+.cp-more{margin-top:clamp(32px,4vw,56px)}
+.cp-two{display:grid;gap:0 48px}
+@media (min-width:900px){.cp-two{grid-template-columns:1fr 1fr}.cpage .crs-r{padding:28px 32px}
+.cpage .cform{grid-template-columns:1fr 1fr;gap:18px 28px;align-items:start}
+.cpage .cform .ck,.cpage .cform .err{grid-column:1/-1}.cpage .cform .btn{grid-column:1/-1;max-width:420px}}
+.ni[data-pin]{border-left-width:6px;background:#E6F0FA!important}
+.course .crs-l .acts+.lead{margin-top:20px}
