@@ -237,6 +237,32 @@ def collect(out):
     return order
 
 
+HR_MONTHS = ["siječanj", "veljača", "ožujak", "travanj", "svibanj", "lipanj", "srpanj", "kolovoz", "rujan", "listopad", "studeni", "prosinac"]
+HR_OF = ["siječnja", "veljače", "ožujka", "travnja", "svibnja", "lipnja", "srpnja", "kolovoza", "rujna", "listopada", "studenoga", "prosinca"]
+EN_MONTHS = "January February March April May June July August September October November December".split()
+
+
+def compose(k, hr):
+    """News months, slides and cards whose parts are already translated. The counts and what is on show change with
+    the calendar (23 Dec 2026), so they can't wait for a typed entry. A part with no Croatian still stops the build."""
+    get = lambda s: hr.get(norm(html.unescape(s))) or hr.get(norm(s))
+    m = re.fullmatch(r"(\w+) (\d{4}) · (\d+) items", k)
+    if m and m.group(1) in EN_MONTHS:
+        n = int(m.group(3))
+        w = "stavka" if n % 10 == 1 and n % 100 != 11 else "stavke" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "stavki"
+        return f"{HR_MONTHS[EN_MONTHS.index(m.group(1))].capitalize()} {m.group(2)}. · {n} {w}"
+    esc = lambda s: html.escape(s, quote=True)
+    m = re.fullmatch(r"<small>New · (\d+/\d+)</small><b>(.*?)</b><em>(.*?)</em>", k)
+    if m:
+        b, e = get(m.group(2)), "Pročitajte →" if m.group(3) == "Read it →" else get(m.group(3))
+        return b and e and f"<small>Novo · {m.group(1)}</small><b>{esc(b)}</b><em>{e}</em>"
+    m = re.fullmatch(r'<span class="m">(\d+) (\w+) (\d{4})</span><b>(.*?)</b><span class="np">(.*?)</span>', k)
+    if m and m.group(2) in EN_MONTHS:
+        b, p = get(m.group(4)), get(m.group(5))
+        return b and p and f'<span class="m">{m.group(1)}. {HR_OF[EN_MONTHS.index(m.group(2))]} {m.group(3)}.</span><b>{esc(b)}</b><span class="np">{esc(p)}</span>'
+    return None
+
+
 def apply_hr(out):
     hr = load_hr()
     missing = []
@@ -245,6 +271,9 @@ def apply_hr(out):
         k = norm(s)
         if k in hr:
             return hr[k]
+        c = compose(k, hr)
+        if c:
+            return c
         if not re.search(r"[A-Za-z]", k) or k in KEEP:
             return s
         missing.append(k); return s
