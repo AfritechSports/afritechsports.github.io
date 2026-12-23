@@ -369,10 +369,12 @@ def build_adv():
         if s["id"] == "education":
             cards = []
             for ev in EVENTS:
-                st = PAST if ev["status"] == "past" else NEXT
-                act = pickbtn("wa sm", UI["interest"], "", ev["h"] if isinstance(ev["h"], dict) else {l: ev["h"] for l, _ in LANGS}) if ev["status"] == "next" else ""
-                cards.append(f'<div class="evc"><div class="m">{tri(ev["date"])} · {tri(ev["kind"])}</div><span class="s {ev["status"]}">{tri(st)}</span><h3>{tri(ev["h"])}</h3><div class="m" style="text-transform:none;letter-spacing:0">{ev["with"]}</div><p style="margin:8px 0">{tri(ev["p"])}</p>{"".join(f'<figure class="evvid" style="margin:12px 0 0"><video controls playsinline preload="metadata" aria-label="{E(cap["en"])}" style="width:100%;border-radius:12px;display:block;background:#0E1B3F"><source src="../assets/media/{vf}" type="video/mp4"></video><figcaption class="film-credit">{tri(cap)}</figcaption><p class="src" style="font-size:13px;margin:4px 0 0;opacity:.8">{tri(VCRED)}</p></figure>' for vf, cap in ev.get("videos", []))}{act}</div>')
-            extra = f'<div class="ev">{"".join(cards)}</div><p class="note">{tri(CONF)}</p>'
+                past = ev["status"] == "past" or ev.get("until", ev["on"]) < nairobi_today().isoformat()
+                ev = dict(ev, status="past" if past else "next")
+                st = PAST if past else NEXT
+                act = f'<a class="btn wa sm" href="../course/">{tri(CREG["inn_reg"])} →</a>' if ev.get("course") and not past else pickbtn("wa sm", UI["interest"], "", ev["h"] if isinstance(ev["h"], dict) else {l: ev["h"] for l, _ in LANGS}) if ev["status"] == "next" else ""
+                cards.append(f'<div class="evc" data-date="{ev["on"]}"><div class="m">{tri(ev["date"])} · {tri(ev["kind"])}</div><span class="s {ev["status"]}">{tri(st)}</span><h3>{tri(ev["h"])}</h3><div class="m" style="text-transform:none;letter-spacing:0">{ev["with"]}</div><p style="margin:8px 0">{tri(ev["p"])}</p>{"".join(f'<figure class="evvid" style="margin:12px 0 0"><video controls playsinline preload="metadata" aria-label="{E(cap["en"])}" style="width:100%;border-radius:12px;display:block;background:#0E1B3F"><source src="../assets/media/{vf}" type="video/mp4"></video><figcaption class="film-credit">{tri(cap)}</figcaption><p class="src" style="font-size:13px;margin:4px 0 0;opacity:.8">{tri(VCRED)}</p></figure>' for vf, cap in ev.get("videos", []))}{act}</div>')
+            extra = f'<div class="ev" data-dated="events">{"".join(cards)}</div><p class="note">{tri(CONF)}</p>'
         if s.get("feed"):  # list filled from another Afritech site's JSON feed; the link below is the fallback
             fu, iu, il = s["feed"]
             extra += f'<ul class="p3dfeed" data-p3d="{fu}" hidden></ul><p style="margin:10px 0 0"><a href="{iu}" target="_blank" rel="noopener">{tri(il)} →</a></p>'
@@ -406,11 +408,11 @@ def episodes():
             title = it["h"][l].split(":", 1)[-1].strip() if ":" in it["h"][l] else it["h"][l]
             url = h[l] if isinstance(h, dict) else h
             links += f'<a class="t t-{l}" lang="{l}" href="{url}" target="_blank" rel="noopener">{title}</a>'
-        rows.append(f'<li><span class="ed">{d.day} {d.strftime("%b")}</span>{links}</li>')
+        rows.append(f'<li data-date="{it["date"]}"><span class="ed">{d.day} {d.strftime("%b")}</span>{links}</li>')
     if not rows:
         return ""
     head = tri(L("Latest episodes", "Derniers épisodes", "Vipindi vya hivi karibuni"))
-    return f'<h4 class="eph">{head}</h4><ol class="eps">{"".join(rows)}</ol>'
+    return f'<h4 class="eph">{head}</h4><ol class="eps" data-dated="episodes">{"".join(rows)}</ol>'
 
 
 def course():
@@ -419,9 +421,10 @@ def course():
     mods = "".join(f"<li>{tri(m)}</li>" for m in C["mods"])
     facts = "".join(f'<span class="f">{tri(f)}</span>' for f in C["facts"])
     return f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
-<div class="crs-l"><p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="lead">{tri(C["who"])}</p>
-<p class="crs-facts">{facts}</p><p class="crs-soon">{tri(CREG["inn_dates"])}</p>
-<div class="acts"><a class="btn wa" href="../course/">{tri(CREG["inn_reg"])} →</a>{pickbtn("wa", C["cta"], "", C["topic"])}</div></div>
+<div class="crs-l"><p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="crs-soon">{tri(CREG["inn_dates"])}</p>
+<div class="acts"><a class="btn wa" href="../course/">{tri(CREG["inn_reg"])} →</a></div>
+<p class="lead">{tri(C["who"])}</p><p class="crs-facts">{facts}</p>
+<div class="acts">{pickbtn("ghost", C["cta"], "", C["topic"])}</div></div>
 <div class="crs-r"><h3>{tri(C["mods_h"])}</h3><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div>
 </div></div></section>"""
 
@@ -450,6 +453,7 @@ def build_course():
 {field("f_inv", "invited", req=False, extra='maxlength="80"')}
 <fieldset class="cf"><legend class="cl">{tri(R["f_lap"])}</legend><div class="rbs">{radios("laptop", R["laps"], False)}</div></fieldset>
 <label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
+<label class="ck"><input type="checkbox" name="footlab_ok" value="yes"><span>{tri(R["consent_fl"])}</span></label>
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
 </form>
@@ -468,18 +472,23 @@ var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,''
 var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),footlab_ok:f.elements.footlab_ok.checked?'yes':'no',lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
-    b = f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
-<div class="crs-l"><p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["lead"])}</p>
-<div class="acts"><a class="btn wa" href="#register">{tri(R["inn_reg"])} ↓</a></div>
-<dl class="cfacts">{facts}</dl>
-<h2 class="cfee-h">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p>
-<h2 class="cfee-h">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p>{lap}</div>
+    # Andrew, 23 Dec 2026: the form sits directly under the headline, one line and the key dates, on phone and desktop.
+    # Fees, modules and laptop needs follow, with quick links to them above the form.
+    keys = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in ((R["facts"][0][0], R["facts"][0][1]), (R["facts"][1][0], R["when"]), (R["facts"][2][0], R["facts"][2][1])))
+    jump = "".join(f'<a href="#{i}">{tri(x)}</a>' for i, x in (("fees", R["fee_h"]), ("modules", C["mods_h"]), ("laptop", R["lap_min"])))
+    b = f"""<section class="sx band-mint course cpage" id="course"><div class="in">
+<div class="cp-top"><p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["line"])}</p>
+<dl class="ckeys">{keys}</dl><p class="cjump">{jump}</p></div>
 <div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
-</div></div></section>
+<div class="cp-more"><p class="lead">{tri(R["lead"])}</p><dl class="cfacts">{facts}</dl>
+<div class="cp-two"><div><h2 class="cfee-h" id="fees">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p></div>
+<div><h2 class="cfee-h" id="modules">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div></div>
+{lap}</div>
+</div></section>
 <div class="wrap"><a class="back" href="../innovation/#course">{tri(R["back"])}</a></div>
 <datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
     write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation"))
@@ -496,7 +505,7 @@ def build_inn():
     write("innovation/index.html", page("innovation/", INN["title"], INN["desc"], "".join(b), "../", "innovation"))
 
 def build_privacy():
-    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
+    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["course"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
     write("privacy/index.html", page("privacy/", PRIV["title"], "How Afritech Sports handles visitor details.", b, "../"))
 
 # ---------------------------------------------------------------- News (gate 7D, 4 Dec 2026): one page for every news item, score and podcast episode.
@@ -543,16 +552,20 @@ def news_item(it):
     h = it.get("href")
     body = "".join(f'<span class="t t-{l}" lang="{l}"><span class="m">{_ndate(it["date"], l)}</span><b>{E(it["h"][l])}</b><span class="np">{E(it["p"][l])}</span></span>' for l, _ in LANGS) + _scores(it)
     if not h:
-        return f'<div class="ni">{body}</div>'
+        return f'<div class="ni" data-date="{it["date"]}">{body}</div>'
+    read = it.get("go", NEWS_UI["read"])
     if isinstance(h, dict):
-        links = "".join(f'<a class="ngo t t-{l}" lang="{l}" href="{E(h.get(l, h["en"]))}" target="_blank" rel="noopener">{NEWS_UI["read"][l]}</a>' for l, _ in LANGS)
+        links = "".join(f'<a class="ngo t t-{l}" lang="{l}" href="{E(h.get(l, h["en"]))}" target="_blank" rel="noopener">{read[l]}</a>' for l, _ in LANGS)
     else:
         ext = h.startswith("http")
-        links = f'<a class="ngo" href="{E(h if ext else "../" + h)}"{" target=_blank rel=noopener" if ext else ""}>{tri(NEWS_UI["read"])}</a>'
-    return f'<article class="ni" data-pillar="{it.get("pillar", "")}">{body}{links}</article>'
+        links = f'<a class="ngo" href="{E(h if ext else "../" + h)}"{" target=_blank rel=noopener" if ext else ""}>{tri(read)}</a>'
+    pin = f' data-pin="{it["pin"]}T00:00:00+03:00"' if it.get("pin") and is_on(it["pin"]) else ""
+    return f'<article class="ni" data-pillar="{it.get("pillar", "")}" data-date="{it["date"]}"{pin}>{body}{links}</article>'
 def build_news():
-    items = sorted(NEWS, key=lambda x: x["date"], reverse=True)
-    latest, older = items[:5], items[5:]
+    # pinned items first (the course, until registration closes), then the latest five; a script moves a pin to its place by date once it ends
+    items = pinned_first(NEWS)
+    n = 5 + sum(1 for x in items if x.get("pin") and is_on(x["pin"]))
+    latest, older = items[:n], items[n:]
     months = {}
     for it in older:
         months.setdefault(it["date"][:7], []).append(it)
@@ -560,10 +573,10 @@ def build_news():
     for ym, its in months.items():
         y, m = int(ym[:4]), int(ym[5:])
         lab = "".join(f'<span class="t t-{l}" lang="{l}">{MONTHS[l][m - 1].capitalize()} {y} · {len(its)} {NEWS_UI["items"][l]}</span>' for l, _ in LANGS)
-        fold += f'<details class="nmonth"><summary>{lab}</summary><div class="news">{"".join(news_item(x) for x in its)}</div></details>'
+        fold += f'<details class="nmonth" data-date="{ym}"><summary>{lab}</summary><div class="news" data-dated="news">{"".join(news_item(x) for x in its)}</div></details>'
     b = [hero(NEWS_UI["eyebrow"], NEWS_UI["h1"], NEWS_UI["lead"]), '<div class="wrap">',
-         f'<section class="newsp" id="latest"><h2>{tri(NEWS_UI["latest"])}</h2><div class="news">{"".join(news_item(x) for x in latest)}</div></section>',
-         (f'<section class="newsp" id="earlier"><h2>{tri(NEWS_UI["older"])}</h2>{fold}</section>' if fold else ''),
+         f'<section class="newsp" id="latest"><h2>{tri(NEWS_UI["latest"])}</h2><div class="news" data-dated="news">{"".join(news_item(x) for x in latest)}</div></section>',
+         (f'<section class="newsp" id="earlier"><h2>{tri(NEWS_UI["older"])}</h2><div data-dated="months">{fold}</div></section>' if fold else ''),
          f'<section class="newsp" id="podcast-episodes"><h2>{tri(NEWS_UI["eps"])}</h2><p>{tri(NEWS_UI["eps_p"])}</p>{episodes()}</section>',
          band() + f'<a class="back" href="../">{tri(UI["home"])}</a></div>']
     write("news/index.html", page("news/", NEWS_UI["title"], NEWS_UI["desc"], "".join(b), "../", "news"))
@@ -591,6 +604,7 @@ Every page is in English, French, Kiswahili, Brazilian Portuguese and Croatian (
 - [Sports Technology](https://afritechsports.github.io/technology/): smart shin guards and GPS vests, set up and working for your squad
 - [Advisory Services](https://afritechsports.github.io/advisory/): scouting dossiers, match analysis and MatchIQ, football CVs, contracts and transfers, workshops and webinars
 - [Innovation](https://afritechsports.github.io/innovation/): live tournament desks and the Deep Dive Into Soccer podcast
+- [Online course: From Footage to Analyst](https://afritechsports.github.io/course/): eight weeks live online with FootLab, from match film to a coaching report; starts 11 January 2027, registration closes 4 January 2027
 - [News](https://afritechsports.github.io/news/)
 - [About us](https://afritechsports.github.io/about/)
 - [Privacy](https://afritechsports.github.io/privacy/)
@@ -627,4 +641,7 @@ if __name__ == "__main__":
     import subprocess
     if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/source_names_check.py"), OUT]).returncode:
         sys.exit("Build stopped: a third-party name appears outside a source line.")
+    # Newest first (Andrew, 23 Dec 2026): a dated list out of order, or an item with no date, stops the build
+    if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/newest_first_check.py"), OUT]).returncode:
+        sys.exit("Build stopped: a dated list is not newest first, or an item has no date.")
     print("built")

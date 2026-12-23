@@ -8,6 +8,8 @@ L = ['en', 'fr', 'sw', 'pt']
 def t(*a, tag='span'):
     return ''.join(f'<{tag} class="t t-{k}" lang="{k}">{v}</{tag}>' for k, v in zip(L, a))
 DESK = 'https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/'
+sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent))
+from now import BARS, LIVE_BAR, GONE, is_on, until_attr
 ITEMS = [
  ('', ('Home', 'Accueil', 'Nyumbani', 'Início')),
  ('technology/', ('Sports Technology', 'Technologie sportive', 'Teknolojia ya Michezo', 'Tecnologia Esportiva')),
@@ -36,7 +38,8 @@ SERVICES = [
    ('#education', ('Workshops and webinars', 'Ateliers et webinaires', 'Warsha na semina za mtandaoni', 'Workshops e webinars'))]),
  ('innovation/', ('Innovation', 'Innovation', 'Ubunifu', 'Inovação'),
   ('What we build and run ourselves', 'Ce que nous construisons et faisons vivre', 'Tunachojenga na kuendesha wenyewe', 'O que criamos e operamos'),
-  [('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Centrais de torneio')),
+  [('#course', ('From Footage to Analyst course', 'Formation De la vidéo à l’analyste', 'Kozi ya Kutoka Video Hadi Mchambuzi', 'Curso Do vídeo ao analista')),
+   ('#desk', ('Tournament desks', 'Desks de tournoi', 'Madawati ya mashindano', 'Centrais de torneio')),
    ('#nations', ('Africa’s ten at the U-17 World Cup', 'Les dix d’Afrique au Mondial U-17', 'Kumi wa Afrika Kombe la Dunia U-17', 'As dez da África na Copa Sub-17')),
    ('#juniori', ('1. HNL Juniori desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Central da 1. HNL Juniori')),
    ('#podcast', ('Deep Dive Into Soccer podcast', 'Podcast Deep Dive Into Soccer', 'Podikasti ya Deep Dive Into Soccer', 'Podcast Deep Dive Into Soccer'))]),
@@ -69,6 +72,23 @@ MB_READ_TOPIC = _html.escape(_json.dumps(dict(zip(('en', 'fr', 'sw', 'pt'), ('a 
 W_LANG = ('Language', 'Langue', 'Lugha', 'Idioma')
 CONTACT = ('<a href="mailto:andrewrukidi@gmail.com">andrewrukidi@gmail.com</a> · <a href="tel:+254723859787">+254 723 859 787</a> · '
            '<a href="https://www.linkedin.com/company/afritech-sports-technology-and-innovation-group-limited/" target="_blank" rel="noopener">LinkedIn ↗</a>')
+
+def live_bar(base):
+    """The bar under the menu on every page. What it says is a setting: LIVE_BAR in now.py."""
+    b = BARS.get(LIVE_BAR) if LIVE_BAR else None
+    if not b or not is_on(b["until"]):
+        return ''
+    ext = b["href"].startswith("http")
+    a = f'href="{b["href"] if ext else base + b["href"]}"' + (' target="_blank" rel="noopener"' if ext else '')
+    go = f'<a class="lb-go" {a}>{t(*b["go"])} <span class="lb-ar" aria-hidden="true">→</span></a>'
+    if b.get("ticker"):  # a live desk: the bar scrolls the desk's latest news
+        mid = (f'<a class="lb-tag" {a}><i></i>{t(*b["tag"])}<b>{t(*b["text"])}</b></a>\n'
+               f'<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk" tabindex="0"><div class="lb-run"></div></div>\n')
+        cls = 'lbar'
+    else:
+        mid = f'<span class="lb-tag">{t(*b["tag"])}</span><a class="lb-txt" {a}>{t(*b["text"])}</a>'
+        cls = 'lbar lb-now'
+    return f'<div class="{cls}"{until_attr(b["until"])}><div class="lbar-in">{mid}{go}</div></div>{GONE}'
 
 def header(base, active):
     def cur(href):
@@ -103,9 +123,7 @@ def header(base, active):
     top = (f'<header class="top top7"><div class="top-in"><a class="brand" href="{home}" aria-label="Afritech Sports home"><img src="{base}assets/img/logo.jpg" alt="Afritech Sports logo" width="44" height="44"><b>Afritech Sports<small>Technology &amp; Innovation Group · Nairobi</small></b></a>\n'
            f'{nav}{lang}<button type="button" class="talk7" data-pick="">{t(*W_TALK)}</button>\n'
            f'<button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="mb-l">{t("Menu", "Menu", "Menyu", "Menu")}</span><span class="mb-x" aria-hidden="true"><i></i><i></i></span></button></div>\n'
-           f'<div class="lbar" data-live-until="2026-12-14"><div class="lbar-in"><a class="lb-tag" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>{t("Live", "En direct", "Moja kwa moja", "Ao vivo")}<b>{t("U-17 World Cup · Qatar 2026", "Coupe du monde U-17 · Qatar 2026", "Kombe la Dunia U-17 · Qatar 2026", "Copa Sub-17 · Catar 2026")}</b></a>\n'
-           f'<div class="lb-tick" data-desk-ticker aria-label="Latest from the Tournament Desk" tabindex="0"><div class="lb-run"></div></div>\n'
-           f'<a class="lb-go" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener">{t("Open the desk", "Ouvrir le desk", "Fungua dawati", "Abrir a central")} →</a></div></div></header>\n')
+           f'{live_bar(base)}</header>\n')
     mbar = (f'<div class="mbar"><a href="{home}" class="mb-home">{t(*W_HOME)}</a><button type="button" class="mb-read" data-pick="club" data-topic=\'{MB_READ_TOPIC}\'>{t(*W_READ)}</button><button type="button" data-pick=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{t(*W_TALK)}</button></div>')
     return top + menu + '\n' + mbar
 

@@ -2,6 +2,7 @@
 """All page text for afritechsports.github.io, in English, French, Kiswahili and Brazilian Portuguese (pt_br.py)."""
 
 from pt_br import PT
+from now import COURSE_UNTIL, LIVE_DESK_UNTIL, GONE, is_on, nairobi_today, newest_first, pinned_first, until_attr
 
 
 def L(en, fr, sw, pt=None):
@@ -350,14 +351,15 @@ ADV_SECTIONS = [
   "img": ("webinar.jpg", "From Footage to Insight Part 2, Afritech Sports and FootLab live workshop, 16 November 2026"),
   "link": None, "topic": L("training, webinars or workshops", "la formation, les webinaires ou les ateliers", "mafunzo, semina au warsha")},
 ]
+# Workshops and webinars. "on" is the ISO date: the build sorts by it, newest first (upcoming on top). "until" is the last day of a run of classes.
 EVENTS = [
- {"date": L("2 November 2026", "2 novembre 2026", "2 Novemba 2026"), "kind": L("Webinar · Part 1", "Webinaire · Partie 1", "Semina · Sehemu ya 1"),
+ {"on": "2026-11-02", "date": L("2 November 2026", "2 novembre 2026", "2 Novemba 2026"), "kind": L("Webinar · Part 1", "Webinaire · Partie 1", "Semina · Sehemu ya 1"),
   "h": "From Footage to Insight", "with": "Afritech Sports × FootLab",
   "p": L("Video analysis for African football: why match video matters, how tracking data and video build a player's record, and how FootLab tags a match.",
          "L'analyse vidéo pour le football africain : pourquoi la vidéo compte, comment les données de suivi et la vidéo construisent le dossier d'un joueur, et comment FootLab annote un match.",
          "Uchambuzi wa video kwa soka la Afrika: kwa nini video ya mechi ni muhimu, jinsi data za ufuatiliaji na video zinavyojenga kumbukumbu ya mchezaji, na jinsi FootLab inavyowekea alama mechi."),
   "status": "past"},
- {"date": L("16 November 2026", "16 novembre 2026", "16 Novemba 2026"), "kind": L("Live workshop · Part 2", "Atelier en direct · Partie 2", "Warsha ya moja kwa moja · Sehemu ya 2"),
+ {"on": "2026-11-16", "date": L("16 November 2026", "16 novembre 2026", "16 Novemba 2026"), "kind": L("Live workshop · Part 2", "Atelier en direct · Partie 2", "Warsha ya moja kwa moja · Sehemu ya 2"),
   "h": "From Footage to Insight, Part 2", "with": "Afritech Sports × FootLab",
   "p": L("How clubs that train players get paid when those players move (FIFA training rewards), a live tagging session on a real Kenyan match, and a preview of the FootLab platform.",
          "Comment les clubs formateurs sont rémunérés quand leurs joueurs sont transférés (indemnités de formation de la FIFA), une séance d'annotation en direct sur un vrai match kényan et un aperçu de la plateforme FootLab.",
@@ -375,11 +377,14 @@ EVENTS = [
       "História mostrada no webinar: França, AAS Sarcelles, dinheiro que o clube não sabia que tinha a receber (2:34)")),
   ],
   "status": "past"},
- {"date": L("January 2027 · date to be confirmed", "Janvier 2027 · date à confirmer", "Januari 2027 · tarehe itathibitishwa"), "kind": L("Training programme", "Programme de formation", "Programu ya mafunzo"),
-  "h": L("Joint FootLab and Afritech Sports training programme", "Programme de formation commun FootLab et Afritech Sports", "Programu ya pamoja ya mafunzo ya FootLab na Afritech Sports"), "with": "Afritech Sports × FootLab",
-  "p": L("Practical, hands-on training for coaches, analysts and club leadership: match observation, tagging and coding, and turning the numbers into coaching decisions.",
-         "Une formation pratique pour entraîneurs, analystes et dirigeants de clubs : observation de match, annotation et codage, et transformer les chiffres en décisions d'entraînement.",
-         "Mafunzo ya vitendo kwa makocha, wachambuzi na uongozi wa klabu: kutazama mechi, kuwekea alama na kuandika takwimu, na kugeuza takwimu kuwa maamuzi ya ufundishaji."),
+ {"on": "2027-01-11", "until": "2027-03-01", "course": True,
+  "date": L("Monday 11 January 2027", "Lundi 11 janvier 2027", "Jumatatu tarehe 11 Januari 2027", "Segunda-feira, 11 de janeiro de 2027"),
+  "kind": L("Online course", "Formation en ligne", "Kozi ya mtandaoni", "Curso online"),
+  "h": L("From Footage to Analyst", "De la vidéo à l'analyste", "Kutoka Video Hadi Mchambuzi", "Do vídeo ao analista"), "with": "Afritech Sports × FootLab",
+  "p": L("Eight Mondays live online, 8 pm Nairobi time, from match film to a coaching report. Registration closes on Monday 4 January 2027.",
+         "Huit lundis en direct, en ligne, à 20 h heure de Nairobi : du film de match au rapport pour le staff. Clôture des inscriptions le lundi 4 janvier 2027.",
+         "Jumatatu nane moja kwa moja mtandaoni, saa 2 usiku kwa saa za Nairobi, kutoka video ya mechi hadi ripoti ya kocha. Usajili unafungwa Jumatatu tarehe 4 Januari 2027.",
+         "Oito segundas-feiras ao vivo, online, às 20h no horário de Nairóbi: do vídeo do jogo ao relatório para o treinador. Inscrições até segunda-feira, 4 de janeiro de 2027."),
   "status": "next"},
 ]
 PAST = L("Held", "Terminé", "Ilifanyika")
@@ -477,7 +482,29 @@ COURSE = {
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
 PODCAST_LAST = {"date": "2026-12-21", "en": "Breaking Into African Football Analytics", "id": "6Zd9c6KQC0lE3Sk72AWV1U"}
 
+# Newest first is done by the build (now.newest_first), never by the typed order. "pin": an item stays on top until that day
+# (first day it is no longer pinned), then takes its place by date. "go": its own link text.
 NEWS = [
+ {"date": "2026-12-23", "pillar": "innovation", "href": "course/", "pin": COURSE_UNTIL,
+  "go": L("Register now →", "S'inscrire maintenant →", "Jisajili sasa →", "Inscreva-se agora →"),
+  "h": L("From Footage to Analyst: registration for our online course is open until 4 January",
+         "De la vidéo à l'analyste : les inscriptions à notre formation en ligne sont ouvertes jusqu'au 4 janvier",
+         "Kutoka Video Hadi Mchambuzi: usajili wa kozi yetu ya mtandaoni uko wazi hadi tarehe 4 Januari",
+         "Do vídeo ao analista: inscrições abertas para o nosso curso online até 4 de janeiro"),
+  "p": L("Eight weeks live online for coaches, analysts and academy staff, taught by Afritech Sports with FootLab. You take a match from raw film to a coaching report. Classes start on Monday 11 January 2027 and run on Mondays at 8 pm Nairobi time. Registration closes on Monday 4 January 2027.",
+         "Huit semaines en direct, en ligne, pour les entraîneurs, les analystes et le personnel des académies, animées par Afritech Sports avec FootLab. Vous menez un match du film brut au rapport pour le staff. Les cours commencent le lundi 11 janvier 2027 et ont lieu le lundi à 20 h, heure de Nairobi. Les inscriptions ferment le lundi 4 janvier 2027.",
+         "Wiki nane moja kwa moja mtandaoni kwa makocha, wachambuzi na wafanyakazi wa akademia, zikifundishwa na Afritech Sports pamoja na FootLab. Unachukua mechi kutoka video ghafi hadi ripoti ya kocha. Madarasa yanaanza Jumatatu tarehe 11 Januari 2027 na hufanyika kila Jumatatu saa 2 usiku kwa saa za Nairobi. Usajili unafungwa Jumatatu tarehe 4 Januari 2027.",
+         "Oito semanas ao vivo, online, para treinadores, analistas e equipes de academias, com aulas da Afritech Sports em parceria com a FootLab. Você leva uma partida do vídeo bruto ao relatório para o treinador. As aulas começam na segunda-feira, 11 de janeiro de 2027, e acontecem às segundas, às 20h no horário de Nairóbi. As inscrições se encerram na segunda-feira, 4 de janeiro de 2027.")},
+ {"date": "2026-12-23", "pillar": "advisory", "href": "advisory/#films",
+  "go": L("Watch now →", "Regarder →", "Tazama sasa →", "Assistir →"),
+  "h": L("Three new films: two Kenya matches and Mohammed Bajaber",
+         "Trois nouveaux films : deux matchs du Kenya et Mohammed Bajaber",
+         "Filamu tatu mpya: mechi mbili za Kenya na Mohammed Bajaber",
+         "Três filmes novos: dois jogos do Quênia e Mohammed Bajaber"),
+  "p": L("Kenya 0-1 Senegal at the Women's Africa Cup of Nations, Kenya 1-2 South Africa in Nairobi, and a scouting film on Mohammed Bajaber. Each one shows the real match video, rebuilds the move in 3D and ends with something a coach or a club can use.",
+         "Kenya 0-1 Sénégal à la Coupe d'Afrique des nations féminine, Kenya 1-2 Afrique du Sud à Nairobi, et un film de recrutement sur Mohammed Bajaber. Chacun montre la vraie vidéo du match, reconstitue l'action en 3D et se termine par un point utile à un entraîneur ou à un club.",
+         "Kenya 0-1 Senegal kwenye Kombe la Mataifa ya Afrika kwa Wanawake, Kenya 1-2 Afrika Kusini jijini Nairobi, na filamu ya uskauti ya Mohammed Bajaber. Kila moja inaonyesha video halisi ya mechi, inajenga upya tukio kwa 3D na kumalizia na jambo ambalo kocha au klabu inaweza kutumia.",
+         "Quênia 0-1 Senegal na Copa Africana de Nações Feminina, Quênia 1-2 África do Sul em Nairóbi e um filme de scouting sobre Mohammed Bajaber. Cada um mostra o vídeo real do jogo, reconstrói o lance em 3D e termina com algo que um treinador ou um clube pode usar.")},
  {"date": "2026-12-21", "pillar": "innovation", "href": L("https://open.spotify.com/episode/6Zd9c6KQC0lE3Sk72AWV1U", "https://open.spotify.com/episode/7nb1DXKKkl1ow6Vi5xLAV6", "https://open.spotify.com/episode/2oyI5cMusmYXzDlyzcuBJX", "https://open.spotify.com/episode/1xZEMlcOidrNuwKOUHmryE"),
   "h": L("New podcast episode: Breaking Into African Football Analytics", "Nouvel épisode du podcast : l'analyse de données du football africain", "Kipindi kipya cha podikasti: Uhalisia wa Takwimu za Soka Afrika", "Novo episódio do podcast: O Abismo de Dados no Futebol Africano"),
   "p": L("Deep Dive Into Soccer on breaking into African football analytics, out now in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur l'analyse de données dans le football africain et la façon d'y entrer, disponible dès maintenant en anglais, en français, en kiswahili et en portugais.", "Deep Dive Into Soccer kuhusu uchambuzi wa takwimu katika soka la Afrika na jinsi ya kuingia kwenye fani hiyo, sasa kinapatikana kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre a análise de dados no futebol africano e como entrar nessa área, já disponível em inglês, francês, suaíli e português.")},
@@ -849,6 +876,12 @@ PRIV = {
   "<p>Qui traite vos informations : les messages que vous envoyez nous parviennent par WhatsApp ou par e-mail, les informations de « Dites-nous qui vous êtes » sont conservées dans un Google Sheet privé que seule Afritech Sports peut ouvrir, et les visites sont comptées avec GoatCounter, qui n'enregistre aucun nom. Nous conservons vos informations uniquement le temps nécessaire pour travailler avec vous, et les supprimons plus tôt si vous le demandez.</p><p>La sécurité des enfants passe avant tout. Nous ne créons rien pour un joueur de moins de 18 ans, qu'il s'agisse d'un CV, d'un dossier ou d'un profil de match, sans l'accord d'un parent ou d'un tuteur, et nous suivons les règles de la FIFA en matière de protection des enfants.</p>",
   "<p>Nani anashughulikia taarifa zako: ujumbe unaotutumia unatufikia kupitia WhatsApp au barua pepe, taarifa za “Tuambie wewe ni nani” zinahifadhiwa kwenye Google Sheet ya faragha ambayo Afritech Sports pekee inaweza kuifungua, na ziara zinahesabiwa kwa GoatCounter, isiyorekodi majina. Tunahifadhi taarifa zako kwa muda tunaouhitaji tu ili kufanya kazi nawe, na tunazifuta mapema ukituomba.</p><p>Usalama wa watoto unatangulia. Hatutengenezi chochote kwa mchezaji aliye chini ya miaka 18, iwe CV, rekodi au wasifu wa mechi, bila idhini ya mzazi au mlezi, na tunafuata kanuni za FIFA za kuwalinda watoto.</p>",
   "<p>Quem trata seus dados: as mensagens que você envia chegam até nós por WhatsApp ou e-mail, os dados de “Conte quem você é” ficam numa planilha privada do Google que só a Afritech Sports pode abrir, e as visitas são contadas com o GoatCounter, que não registra nomes. Guardamos seus dados apenas pelo tempo necessário para trabalhar com você e os apagamos antes, se você pedir.</p><p>A segurança das crianças vem em primeiro lugar. Não criamos nada para um jogador menor de 18 anos, seja um currículo, um registro ou um perfil de jogo, sem a autorização de um dos pais ou responsável, e seguimos as regras da FIFA de proteção à criança.</p>"),
+ # Course registrations (Andrew, 23 Dec 2026): matches the optional FootLab box on /course/
+ "course": L(
+  "<p>When you register for the From Footage to Analyst course, we keep the details you enter on the form. We use them to manage your place and to contact you about the course. We share your name and contact details (email address and WhatsApp number) with FootLab, our partner on this course, only if you tick the FootLab box on the form. That box is optional, and you can register without it. If you leave it empty, we do not share your details with FootLab. To change your mind at any time, email andrewrukidi@gmail.com.</p>",
+  "<p>Lorsque vous vous inscrivez à la formation From Footage to Analyst, nous conservons les informations que vous saisissez dans le formulaire. Nous les utilisons pour gérer votre place et vous contacter au sujet de la formation. Nous communiquons votre nom et vos coordonnées (adresse e-mail et numéro WhatsApp) à FootLab, notre partenaire pour cette formation, uniquement si vous cochez la case FootLab du formulaire. Cette case est facultative et vous pouvez vous inscrire sans la cocher. Si vous la laissez vide, nous ne communiquons pas vos informations à FootLab. Pour changer d'avis à tout moment, écrivez à andrewrukidi@gmail.com.</p>",
+  "<p>Unapojisajili kwa kozi ya From Footage to Analyst, tunahifadhi taarifa unazojaza kwenye fomu. Tunazitumia kusimamia nafasi yako na kuwasiliana nawe kuhusu kozi. Tunashiriki jina lako na mawasiliano yako (barua pepe na namba ya WhatsApp) na FootLab, mshirika wetu katika kozi hii, ikiwa tu utaweka alama kwenye kisanduku cha FootLab kwenye fomu. Kisanduku hicho si cha lazima, na unaweza kujisajili bila kukiwekea alama. Ukikiacha wazi, hatushiriki taarifa zako na FootLab. Ukitaka kubadilisha uamuzi wako wakati wowote, tuma barua pepe kwa andrewrukidi@gmail.com.</p>",
+  "<p>Quando você se inscreve no curso From Footage to Analyst, guardamos os dados que você preenche no formulário. Usamos esses dados para administrar sua vaga e entrar em contato com você sobre o curso. Compartilhamos seu nome e seus dados de contato (e-mail e número de WhatsApp) com a FootLab, nossa parceira neste curso, somente se você marcar a caixa da FootLab no formulário. Essa caixa é opcional, e você pode se inscrever sem marcá-la. Se você a deixar vazia, não compartilhamos seus dados com a FootLab. Para mudar de ideia a qualquer momento, escreva para andrewrukidi@gmail.com.</p>"),
  "body": L(
   "<p>When you use “Tell us who you are”, we keep what you choose to send: who you are, your team and league level, country, city, organisation, what you'd like to talk about, the page you were on and the language you used. We use it only to reply to you and to send you updates relevant to you. We never sell it or share it outside Afritech Sports Technology and Innovation Group Limited.</p><p>We also count visits without names, for example how many people read a page and from which country, so we know what is useful. No advertising cookies are used.</p><p>Players under 18 should ask a parent or guardian to contact us. To see, correct or delete what we hold about you, email andrewrukidi@gmail.com. We follow the Kenya Data Protection Act, 2019.</p>",
   "<p>Lorsque vous utilisez « Dites-nous qui vous êtes », nous conservons ce que vous choisissez d'envoyer : qui vous êtes, votre équipe et niveau de championnat, pays, ville, organisation, le sujet souhaité, la page consultée et la langue utilisée. Nous l'utilisons uniquement pour vous répondre et vous envoyer des nouvelles utiles. Nous ne le vendons jamais et ne le partageons pas en dehors d'Afritech Sports Technology and Innovation Group Limited.</p><p>Nous comptons aussi les visites sans noms, par exemple combien de personnes lisent une page et depuis quel pays. Aucun cookie publicitaire n'est utilisé.</p><p>Les joueurs de moins de 18 ans doivent demander à un parent ou tuteur de nous contacter. Pour consulter, corriger ou supprimer vos données, écrivez à andrewrukidi@gmail.com. Nous respectons la loi kényane de 2019 sur la protection des données.</p>",
@@ -1431,13 +1464,20 @@ NEWS_SCORES = {
 # The ?src= link parameter is only logged in Page, never used as credit (Andrew, 21 Dec 2026).
 # Andrew, 21 Dec 2026 (G1B G2D G3): registrants choose who brought them in (FootLab, Afritech Sports, an Afritech coach or team member...)
 # and may name the person who invited them, so whoever promotes most gets the recognition. FootLab sees a count only, never details,
-# so the consent line names Afritech Sports only.
+# unless the learner agrees (Andrew, 23 Dec 2026): the required consent line names Afritech Sports only, and a second, optional box,
+# never ticked in advance, lets a learner agree to Afritech Sports sharing their name and contact details with FootLab. It posts as
+# footlab_ok = yes or no. Anything but yes, including the blank on registrations made before the box existed, means no: never share those.
 # Fees are the list fees agreed with FootLab (KES 50,000 / US$390 / US$490). Payment details go out by WhatsApp and email,
 # not on the page. Registrations post to the Activepieces flow "Course registration - From Footage to Analyst"
 # (table "Course registrations - From Footage to Analyst (Jan 2027)", HubSpot contact), and are copied to the Sheet
 # kept private to Afritech Sports.
 COURSE_HOOK = "https://cloud.activepieces.com/api/v1/webhooks/s4D0ewxDQeLB78MG6kAG6"
 CREG = {
+ "line": L("Eight weeks live online: from match film to a coaching report.",
+           "Huit semaines en direct, en ligne : du film de match au rapport pour le staff.",
+           "Wiki nane moja kwa moja mtandaoni: kutoka video ya mechi hadi ripoti ya kocha.",
+           "Oito semanas ao vivo, online: do vídeo do jogo ao relatório para o treinador."),
+ "when": L("Mondays, 8 pm Nairobi time", "Le lundi, 20 h heure de Nairobi", "Kila Jumatatu, saa 2 usiku kwa saa za Nairobi", "Às segundas, 20h no horário de Nairóbi"),
  "title": "From Footage to Analyst: register for the online video analysis course | Afritech Sports",
  "desc": "Eight Monday evenings online with Afritech Sports and FootLab, from 11 January 2027. Film, tag and read a match, and turn it into a coaching report. Registration closes 4 January 2027.",
  "kick": L("Online video analysis course · Afritech Sports × FootLab", "Formation en ligne à l'analyse vidéo · Afritech Sports × FootLab",
@@ -1467,6 +1507,8 @@ CREG = {
           "Inscrivez-vous dès maintenant pour réserver votre place. Nous vous enverrons les modalités de paiement, y compris M-Pesa, par WhatsApp et par e-mail avant le début de la formation.",
           "Jisajili sasa kushikilia nafasi yako. Tutakutumia maelezo ya malipo, pamoja na M-Pesa, kwa WhatsApp na barua pepe kabla kozi haijaanza.",
           "Inscreva-se agora para garantir sua vaga. Enviaremos os dados de pagamento, incluindo M-Pesa, por WhatsApp e e-mail antes do início do curso."),
+ # the form asks "Does your laptop meet the minimum above?": this link sits above the form and leads to the table
+ "lap_min": L("Laptop minimum", "Ordinateur : le minimum", "Kiwango cha chini cha kompyuta", "Computador: o mínimo"),
  "lap_h": L("Laptop you will need", "L'ordinateur qu'il vous faut", "Kompyuta utakayohitaji", "Computador necessário"),
  "lap_p": L("The analysis software runs on your own laptop. Check yours against this list before you register.",
             "Le logiciel d'analyse fonctionne sur votre propre ordinateur. Vérifiez le vôtre avec cette liste avant de vous inscrire.",
@@ -1524,11 +1566,15 @@ CREG = {
               "J'accepte qu'Afritech Sports conserve ces informations et me contacte au sujet de cette formation.",
               "Nakubali Afritech Sports ihifadhi taarifa hizi na kuwasiliana nami kuhusu kozi hii.",
               "Concordo que a Afritech Sports guarde estes dados e entre em contato comigo sobre este curso."),
+ "consent_fl": L("I also agree that Afritech Sports may share my name and contact details with FootLab, our partner on this course (optional).",
+                 "J'accepte également qu'Afritech Sports communique mon nom et mes coordonnées à FootLab, notre partenaire pour cette formation (facultatif).",
+                 "Pia nakubali Afritech Sports ishiriki jina langu na mawasiliano yangu na FootLab, mshirika wetu katika kozi hii (si lazima).",
+                 "Também concordo que a Afritech Sports compartilhe meu nome e meus dados de contato com a FootLab, nossa parceira neste curso (opcional)."),
  "send": L("Register", "S'inscrire", "Jisajili", "Inscrever-me"),
- "err": L("Please fill in your name, email, WhatsApp number and country, say how you heard about the course, and tick the box.",
-          "Merci d'indiquer votre nom, votre e-mail, votre numéro WhatsApp et votre pays, de préciser comment vous avez connu la formation et de cocher la case.",
-          "Tafadhali jaza jina, barua pepe, namba ya WhatsApp na nchi yako, chagua ulivyosikia kuhusu kozi, kisha weka alama kwenye kisanduku.",
-          "Preencha seu nome, e-mail, número de WhatsApp e país, diga como soube do curso e marque a caixa."),
+ "err": L("Please fill in your name, email, WhatsApp number and country, say how you heard about the course, and tick the first box.",
+          "Merci d'indiquer votre nom, votre e-mail, votre numéro WhatsApp et votre pays, de préciser comment vous avez connu la formation et de cocher la première case.",
+          "Tafadhali jaza jina, barua pepe, namba ya WhatsApp na nchi yako, chagua ulivyosikia kuhusu kozi, kisha weka alama kwenye kisanduku cha kwanza.",
+          "Preencha seu nome, e-mail, número de WhatsApp e país, diga como soube do curso e marque a primeira caixa."),
  "ok_h": L("Thank you, you’re registered.", "Merci, votre inscription est enregistrée.", "Asante, umesajiliwa.", "Obrigado, sua inscrição foi feita."),
  "ok_p": L("We’ll be in touch by WhatsApp and email with payment details and your joining link. Questions? Message us on WhatsApp.",
            "Nous vous contacterons par WhatsApp et par e-mail avec les modalités de paiement et votre lien de connexion. Des questions ? Écrivez-nous sur WhatsApp.",
@@ -1541,3 +1587,8 @@ CREG = {
  "inn_reg": L("Register now", "S'inscrire maintenant", "Jisajili sasa", "Inscreva-se agora"),
  "back": L("Back to Innovation", "Retour à Innovation", "Rudi kwenye Ubunifu", "Voltar para Inovação"),
 }
+
+# ---------------------------------------------------------------- newest first, everywhere (Andrew, 23 Dec 2026)
+# "Always the new info needs to be on top and the rest descending in that order." An item with no date stops the build.
+NEWS = newest_first(NEWS, what="News list (NEWS)")
+EVENTS = newest_first(EVENTS, "on", "workshops and webinars list (EVENTS)")

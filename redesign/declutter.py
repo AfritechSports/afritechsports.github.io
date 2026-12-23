@@ -136,14 +136,46 @@ ADV_ROWS = [
   ('The full list in one view, with a first step for each.', 'La liste complète en un coup d’œil, avec une première étape pour chacun.', 'Orodha kamili kwa mtazamo mmoja, na hatua ya kwanza kwa kila huduma.', 'A lista completa de uma vez, com um primeiro passo para cada um.'),
   ['services', 'first-move']),
 ]
+# Latest films (Andrew, 23 Dec 2026: "the new videos have to go up"): first thing in Proof, newest first.
+CVB = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/mohammed-bajaber/'
+FILMS = [
+ ('2026-12-23', '../assets/media/kenya-senegal-women-film-en.mp4', 'kenya-senegal-women-film.webp', 'Afritech Sports coaching film: Kenya 0, Senegal 1, Women’s Africa Cup of Nations',
+  ('Coaching film · 3:29', 'Film de coaching · 3:29', 'Filamu ya ukocha · 3:29', 'Filme de treino · 3:29'),
+  ('Kenya 0-1 Senegal: 22 shots, no goals', 'Kenya 0-1 Sénégal : 22 tirs, aucun but', 'Kenya 0-1 Senegal: mashuti 22, hakuna bao', 'Quênia 0-1 Senegal: 22 finalizações, nenhum gol'),
+  ('Women’s Africa Cup of Nations, 30 July 2026. Why Senegal scored, why Kenya didn’t, and two fixes a coach can train this week.', 'Coupe d’Afrique des nations féminine, 30 juillet 2026. Pourquoi le Sénégal a marqué, pourquoi le Kenya n’a pas marqué, et deux corrections à travailler cette semaine.', 'Kombe la Mataifa ya Afrika kwa Wanawake, 30 Julai 2026. Kwa nini Senegal ilifunga, kwa nini Kenya haikufunga, na marekebisho mawili kocha anayoweza kufundisha wiki hii.', 'Copa Africana de Nações Feminina, 30 de julho de 2026. Por que o Senegal marcou, por que o Quênia não marcou e duas correções para treinar nesta semana.'),
+  ('Footage: beIN SPORTS and CAF TV broadcasts, used for match analysis.', 'Images : diffusions beIN SPORTS et CAF TV, utilisées pour l’analyse du match.', 'Video: matangazo ya beIN SPORTS na CAF TV, yametumika kwa uchambuzi wa mechi.', 'Imagens: transmissões da beIN SPORTS e da CAF TV, usadas para análise da partida.'), None),
+ ('2026-12-23', CVB + 'film-en.mp4', 'mohammed-bajaber-film.webp', 'Afritech Sports scouting film: Mohammed Bajaber, Nairobi United and Kenya',
+  ('Scouting film · 2:47', 'Film de recrutement · 2:47', 'Filamu ya uskauti · 2:47', 'Filme de scouting · 2:47'),
+  ('Mohammed Bajaber: what he sees before he plays', 'Mohammed Bajaber : ce qu’il voit avant de jouer', 'Mohammed Bajaber: anachoona kabla ya kucheza', 'Mohammed Bajaber: o que ele vê antes de jogar'),
+  ('Four goals he scored or made, with his looks and choices drawn on the match video. The film every player we scout now gets.', 'Quatre buts marqués ou offerts, avec ses regards et ses choix dessinés sur la vidéo des matchs. Le film que reçoit désormais chaque joueur que nous suivons.', 'Mabao manne aliyofunga au kutengeneza, huku macho na maamuzi yake yakichorwa kwenye video ya mechi. Filamu ambayo kila mchezaji tunayemskauti sasa anapata.', 'Quatro gols que ele marcou ou criou, com os olhares e as escolhas dele desenhados no vídeo dos jogos. O filme que todo jogador que avaliamos agora recebe.'),
+  ('Footage: Azam TV and beIN SPORTS broadcasts, used for match analysis.', 'Images : diffusions Azam TV et beIN SPORTS, utilisées pour l’analyse des matchs.', 'Video: matangazo ya Azam TV na beIN SPORTS, yametumika kwa uchambuzi wa mechi.', 'Imagens: transmissões da Azam TV e da beIN SPORTS, usadas para análise dos jogos.'),
+  (CVB, ('Open his full profile', 'Ouvrir son profil complet', 'Fungua wasifu wake kamili', 'Abrir o perfil completo'))),
+ ('2026-12-23', '../assets/media/kenya-south-africa-film-en.mp4', 'kenya-south-africa-film.webp', 'Afritech Sports coaching film: Kenya 1, South Africa 2',
+  ('Coaching film · 4:06', 'Film de coaching · 4:06', 'Filamu ya ukocha · 4:06', 'Filme de treino · 4:06'),
+  ('Kenya 1-2 South Africa: all three goals', 'Kenya 1-2 Afrique du Sud : les trois buts', 'Kenya 1-2 Afrika Kusini: mabao yote matatu', 'Quênia 1-2 África do Sul: os três gols'),
+  ('AFCON 2027 qualifier, 17 November 2026. How a Kenya attack became a South Africa goal, and three questions to ask your own team.', 'Éliminatoires de la CAN 2027, 17 novembre 2026. Comment une attaque du Kenya est devenue un but sud-africain, et trois questions à poser à votre équipe.', 'Mechi ya kufuzu AFCON 2027, 17 Novemba 2026. Jinsi shambulizi la Kenya lilivyogeuka bao la Afrika Kusini, na maswali matatu ya kuuliza timu yako.', 'Eliminatórias da Copa Africana 2027, 17 de novembro de 2026. Como um ataque do Quênia virou gol da África do Sul, e três perguntas para fazer ao seu time.'),
+  ('Footage: beIN SPORTS broadcast, used for match analysis.', 'Images : diffusion beIN SPORTS, utilisées pour l’analyse du match.', 'Video: matangazo ya beIN SPORTS, yametumika kwa uchambuzi wa mechi.', 'Imagens: transmissão da beIN SPORTS, usadas para análise da partida.'), None),
+]
+FILMS_H = ('Watch our latest films', 'Regardez nos derniers films', 'Tazama filamu zetu mpya', 'Assista aos nossos filmes mais recentes')
+FILMS_P = ('Real match video, the same moves rebuilt in 3D, and what to do about it on the training pitch. Narrated in English.', 'La vraie vidéo du match, les mêmes actions reconstituées en 3D, et ce qu’il faut en faire à l’entraînement. Commentaire en anglais.', 'Video halisi ya mechi, matukio yale yale yaliyojengwa upya kwa 3D, na la kufanya mazoezini. Maelezo ni kwa Kiingereza.', 'Vídeo real do jogo, os mesmos lances reconstruídos em 3D e o que fazer com isso no treino. Narração em inglês.')
+def films():
+    out = ''
+    for day, src, poster, alt, tag, h, p, cred, link in sorted(FILMS, key=lambda f: f[0], reverse=True):
+        go = f'<p class="fm-go"><a href="{link[0]}" target="_blank" rel="noopener">{t(*link[1])} →</a></p>' if link else ''
+        out += (f'<article class="fm" data-date="{day}"><video controls playsinline preload="none" poster="../assets/media/{poster}" aria-label="{alt}"><source src="{src}" type="video/mp4"></video>'
+                f'<div class="fm-b"><p class="fm-t">{t(*tag)}</p><h3>{t(*h)}</h3><p>{t(*p)}</p>{go}<p class="src">{t(*cred)}</p></div></article>')
+    return f'<div class="films" id="films"><h3 class="films-h">{t(*FILMS_H)}</h3><p class="b7-lead">{t(*FILMS_P)}</p><div class="fms" data-dated="films">{out}</div></div>'
+
 def adv(g, B):
     rows = [(aid, ti, li, ''.join(g(k) for k in keys), False) for aid, ti, li, keys in ADV_ROWS]
     what = section('what7', 'what', None, WHAT_H, WHAT_P, acc(rows))
     anon = [k for k in B if k.startswith('anon') and B[k].startswith('<section')]
     proof = section('proof7', 'proof', PROOF_K, ('Work you can open today', 'Du travail à ouvrir dès aujourd’hui', 'Kazi unayoweza kufungua leo', 'Trabalho para abrir hoje'), None,
-                    strip_head(g('published')) + (g('u19') if 'u19' in B else '') + (g('pitch3d') if 'pitch3d' in B else '') + more(MORE_WORK, g('final') + ''.join(g(k) for k in anon) + g('work')))
+                    films() + strip_head(g('published')) + (g('pitch3d') if 'pitch3d' in B else '') + more(MORE_WORK, (g('u19') if 'u19' in B else '') + g('final') + ''.join(g(k) for k in anon) + g('work')))
     steps = g('process')
-    return g('hero') + '<div class="wrap wrap7">' + what + proof + steps + WHO + '<!--rest-->' + g('contact') + back(g, B) + '</div>'
+    hero = g('hero').replace('<div class="acts">', '<p class="hero-films"><a href="#films">' + t('Watch our latest films ↓', 'Voir nos derniers films ↓', 'Tazama filamu zetu mpya ↓', 'Ver nossos filmes mais recentes ↓') + '</a></p><div class="acts">', 1)
+    assert 'hero-films' in hero
+    return hero + '<div class="wrap wrap7">' + what + proof + steps + WHO + '<!--rest-->' + g('contact') + back(g, B) + '</div>'
 
 def strip_head(sec):
     """drop a section's own big heading block when the six-block heading already says it"""
