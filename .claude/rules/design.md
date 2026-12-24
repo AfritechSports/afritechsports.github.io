@@ -1,0 +1,47 @@
+---
+paths:
+  - "redesign/**"
+  - "content.py"
+  - "build.py"
+  - "fonts.css"
+  - "img/**"
+  - "assets/**"
+---
+
+# Brand, layout, photos and animation
+
+## Brand rules (settled by Andrew on 3 Dec 2026, applied to this site 4 Dec 2026; no further palette changes. The rule book is the "BRAND SYSTEM v7" and "v7" blocks in redesign/site.css)
+### Colour
+- One main colour, Afritech logo navy #041448, and one accent, Afritech blue #006CD2. The Afritech logo on every page. No orange, teal, gold or green accents.
+- NEVER plain white or plain black backgrounds, anywhere, in any Afritech work. Light areas are tints: #EEF1F7 (page), #E4EAF3 (cards), #E6F0FA (blue band). Dark areas use logo navy #041448 (footer too), with surfaces on navy as white at 6 to 10 % opacity.
+- Blue text on light tints is #0059AD (6.1:1); blue text on navy is #7DB8F2 (8.4:1); never #006CD2 as text on navy (3.4:1). Button text on blue is white.
+- All text passes WCAG AA (4.5:1 body, 3:1 large). Kept for meaning only: chart series colours, the red error and loss state, and colours inside screenshots of our own work.
+- The shared top bar uses the same two colours on all four sites: this site, the Tournament Desk, the CV Desk and MatchIQ.
+
+### Type
+- Montserrat only (self-hosted woff2 in redesign/assets/fonts, SIL OFL 1.1). Never Inter, Anton or any other family.
+- Titles in Montserrat 800, sentence case. Scale, phone first: h1 clamp(34px, 5.6vw, 64px); h2 clamp(26px, 3.6vw, 42px); h3 19-23px bold; lead 18-21px; body 17px on phones and 18px from 900px, line height 1.65; labels 13px bold caps; buttons 15px bold.
+- Body text is never under 16px on a phone.
+
+### Layout and buttons
+- Buttons in one list are the same size and share one edge. On phones they stack full width; from 900px they sit on an equal-width grid.
+- Cards in a row are equal height and their buttons sit on the same bottom line.
+- Check every change at 390px, 768px and 1280px in all four languages (French and Portuguese run longest).
+
+### Photos
+- Football first. Use Andrew's own real photos. No FIFA, broadcaster or other people's copyrighted images (broadcast frames are out, including stills from match footage).
+- No AI-generated or fake-looking faces. No scene that puts a real league, club or federation's name on something that did not happen.
+- No identifiable under-18 players unless Andrew confirms consent; prefer wide shots, action from a distance, equipment, coaches, adults and training scenes.
+- WebP, about 1000px wide, under 250KB each (GitHub storage is limited). Alt text in all four languages (data-alt-en/fr/sw/pt; the page script swaps it with the language).
+- Hero photo slot: redesign/hero_photos.json. Add a hero-N_*.webp (or list any approved photo already in redesign/assets/photos/) with four-language alt text. No code changes. "hold" lists photos kept off the site.
+- The home hero rotates several approved photos plus one slide for each news item from the last 7 days (gate 9D): a news slide, such as a new CV or a match report, stays only as long as its news item, then drops out on its own.
+- Parked (29 Nov 2026, look AI-generated): hero-1, hero-2, hero-3, advisory_analysts-pitchside-review, tournament-desk_match-filming_KWPL, technology_soccerbee-club-player. Removed: technology_soccerbee-youth-academy-player. hero-4 held until ownership is confirmed. They stay in Andrew's Drive folder "Afritech Sports site photos".
+- No stock photo is licensed or bought without Andrew's yes in the chat.
+- Supplier product photos (Andrew, 6 Dec 2026): photos from the makers' own sites (soccerbee.me, insaitjoy.com) may be used for Sports Technology. No identifiable under-18 faces, no other club or league logos.
+- The home page Sports Technology card photo rotates every Monday (Doha time), Soccerbee and INSAIT JOY in turn, so each photo stays a full week: redesign/tech_photos.json (order, start date, alt text in four languages). The build picks the week's photo and the page script moves it on if the site is not rebuilt.
+
+### Animation (calm, 4 Dec 2026, gate 9D)
+- Subtle only: soft fade-and-rise on scroll (once), stat numbers count up once, hero crossfade every 7 seconds with a pause button, which also stops while the pointer or focus is on it.
+- The live bar scrolls slowly (about 22 seconds per item) and stops while someone reads it (hover, keyboard focus, or a finger on it).
+- Nothing flashes, bounces, pulses or loops for attention. Respect prefers-reduced-motion (no crossfade, no ticker scroll; the live bar can be swiped instead).
+- Keep pages fast on a phone over mobile data.
