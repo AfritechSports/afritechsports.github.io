@@ -480,11 +480,14 @@ COURSE = {
 
 # ---------------------------------------------------------------- news (shows on the home page for 7 days, and on its pillar page)
 # PODCAST_LAST: newest Deep Dive Into Soccer episode already in NEWS (daily sync compares Spotify "newest" against this)
-PODCAST_LAST = {"date": "2026-12-21", "en": "Breaking Into African Football Analytics", "id": "6Zd9c6KQC0lE3Sk72AWV1U"}
+PODCAST_LAST = {"date": "2026-12-25", "en": "Brazil Secret African Youth Football Pipeline", "id": "1mCM95jeBqc7r0QC3NpYvf"}
 
 # Newest first is done by the build (now.newest_first), never by the typed order. "pin": an item stays on top until that day
 # (first day it is no longer pinned), then takes its place by date. "go": its own link text.
 NEWS = [
+ {"date": "2026-12-25", "pillar": "innovation", "href": L("https://open.spotify.com/episode/1mCM95jeBqc7r0QC3NpYvf", "https://open.spotify.com/episode/5rfsXZxFz7MGEuRI5Xprue", "https://open.spotify.com/episode/6xwpqhIM6cOJmNQbpVkUQH", "https://open.spotify.com/episode/7qHIof9tQXkJyMCoaTmQd9"),
+  "h": L("New podcast episode: Brazil Secret African Youth Football Pipeline", "Nouvel épisode du podcast : la filière africaine des clubs brésiliens", "Kipindi kipya cha podikasti: Makinda wa Afrika Wanaosota Nchini Brazil", "Novo episódio do podcast: Promessas Africanas Presas no Futebol Brasileiro"),
+  "p": L("Deep Dive Into Soccer on the path that takes young African footballers to Brazilian clubs, out now in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur la filière qui mène de jeunes footballeurs africains vers les clubs brésiliens, disponible dès maintenant en anglais, en français, en kiswahili et en portugais.", "Deep Dive Into Soccer kuhusu njia inayowapeleka wachezaji chipukizi wa Afrika kwenye klabu za Brazil, sasa kinapatikana kwa Kiingereza, Kifaransa, Kiswahili na Kireno.", "Deep Dive Into Soccer sobre o caminho que leva jovens jogadores africanos aos clubes brasileiros, já disponível em inglês, francês, suaíli e português.")},
  {"date": "2026-12-24", "pillar": "advisory", "href": CVD + "seb-fisher/",
   "h": L("CV Desk update: Seb Fisher, Uganda U-17 forward, now starting for Partick Thistle U-19",
          "Mise à jour du Bureau CV : Seb Fisher, attaquant des U-17 de l'Ouganda, désormais titulaire avec les U-19 de Partick Thistle",
