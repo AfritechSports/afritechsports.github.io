@@ -1467,7 +1467,7 @@ h1 .eyebrow{line-height:1.4!important}
 @media (min-width:640px){.cb7-d{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cb7-d>div{display:block;padding:10px 0 0;border-top:2px solid var(--accent)}.cb7-d dd{margin-top:3px}.cb7-go{width:auto;justify-self:start;min-width:280px}}
 @media (min-width:900px){.cb7-in{grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}.cb7-d{grid-column:1/-1;grid-row:2}.cb7-go{grid-column:2;grid-row:1}}
 
-/* /course/: headline, one line, key dates, then the form */
+/* /course/: headline, one line, key dates, fees, modules, laptop, then the form (Andrew, 28 Dec 2026) */
 .cpage{padding-top:clamp(22px,3vw,44px)}
 .cp-top .lead,.cp-more>.lead{color:var(--brand);font-size:clamp(18px,1.7vw,21px);line-height:1.5}
 .cp-top .lead{margin:0}
@@ -1479,13 +1479,14 @@ h1 .eyebrow{line-height:1.4!important}
 @media (min-width:640px){.ckeys{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ckeys>div{display:block;padding:10px 0 0;border-top:2px solid var(--accent)}}
 .cjump{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px}
 .cjump a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent-ink);font-weight:600}
-.cpage .crs-r{margin:16px 0 0}
+.cpage .crs-r{margin:clamp(28px,4vw,48px) 0 0;scroll-margin-top:90px}
+.cform .cready{gap:12px;margin-top:4px}
 @media (max-width:639px){.cpage .crs-r{padding:18px 14px}.cpage .rb{padding:10px 8px;hyphens:auto}}
-.cp-more{margin-top:clamp(32px,4vw,56px)}
+.cp-more{margin-top:clamp(20px,3vw,36px)}
 .cp-two{display:grid;gap:0 48px}
 @media (min-width:900px){.cp-two{grid-template-columns:1fr 1fr}.cpage .crs-r{padding:28px 32px}
 .cpage .cform{grid-template-columns:1fr 1fr;gap:18px 28px;align-items:start}
-.cpage .cform .ck,.cpage .cform .err{grid-column:1/-1}.cpage .cform .btn{grid-column:1/-1;max-width:420px}}
+.cpage .cform .ck,.cpage .cform .cready,.cpage .cform .err{grid-column:1/-1}.cpage .cform .btn{grid-column:1/-1;max-width:420px}}
 .ni[data-pin]{border-left-width:6px;background:#E6F0FA!important}
 .course .crs-l .acts+.lead{margin-top:20px}
 
