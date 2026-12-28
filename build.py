@@ -452,7 +452,11 @@ def build_course():
 <fieldset class="cf"><legend class="cl">{tri(R["f_heard"])}</legend><div class="rbs">{radios("heard", R["heard"], False)}</div></fieldset>
 {field("f_inv", "invited", req=False, extra='maxlength="80"')}
 <fieldset class="cf"><legend class="cl">{tri(R["f_lap"])}</legend><div class="rbs">{radios("laptop", R["laps"], False)}</div></fieldset>
-<label class="ck"><input type="checkbox" name="consent" value="yes"><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
+<fieldset class="cf cready"><legend class="cl">{tri(R["ready_h"])}</legend>
+<label class="ck"><input type="checkbox" name="fee_ok" value="yes" required><span>{tri(R["fee_ok"])}</span></label>
+<label class="ck"><input type="checkbox" name="wifi_ok" value="yes" required><span>{tri(R["wifi_ok"])}</span></label>
+<label class="ck"><input type="checkbox" name="power_ok" value="yes" required><span>{tri(R["power_ok"])}</span></label></fieldset>
+<label class="ck"><input type="checkbox" name="consent" value="yes" required><span>{tri(R["consent"])} <a href="../privacy/">{tri(UI['privacy'])}</a></span></label>
 <label class="ck"><input type="checkbox" name="footlab_ok" value="yes"><span>{tri(R["consent_fl"])}</span></label>
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
@@ -468,26 +472,26 @@ def build_course():
     js = """<script>(function(){var f=document.getElementById('creg');if(!f)return;var H=%s;
 f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){var x=f.elements[n];return x?(x.value||'').trim():''};
 var r=function(n){var x=f.querySelector('input[name='+n+']:checked');return x?x.value:''};
-var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,'').length>=7&&g('country')&&r('heard')&&f.elements.consent.checked;
+var ok=g('name')&&/.+@.+\\..+/.test(g('email'))&&g('whatsapp').replace(/\\D/g,'').length>=7&&g('country')&&r('heard')&&r('laptop')&&['fee_ok','wifi_ok','power_ok','consent'].every(function(n){return f.elements[n].checked});
 var er=f.querySelector('.err');if(!ok){er.hidden=false;er.style.display='block';er.scrollIntoView({block:'center'});return}er.hidden=true;er.style.display='none';
 var L=(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2);var q=new URLSearchParams(location.search);
 var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('email'),whatsapp:g('whatsapp'),country:g('country'),city:g('city'),org:g('org'),
-role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),footlab_ok:f.elements.footlab_ok.checked?'yes':'no',lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
+role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),fee_ok:'yes',wifi_ok:'yes',power_ok:'yes',footlab_ok:f.elements.footlab_ok.checked?'yes':'no',lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
 f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
-    # Andrew, 23 Dec 2026: the form sits directly under the headline, one line and the key dates, on phone and desktop.
-    # Fees, modules and laptop needs follow, with quick links to them above the form.
+    # Andrew, 28 Dec 2026: the form and its Register button come last, after the fees and the laptop needs, so nobody
+    # registers without having seen them. This replaces the 23 Dec order (form directly under the headline).
     keys = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in ((R["facts"][0][0], R["facts"][0][1]), (R["facts"][1][0], R["when"]), (R["facts"][2][0], R["facts"][2][1])))
     jump = "".join(f'<a href="#{i}">{tri(x)}</a>' for i, x in (("fees", R["fee_h"]), ("modules", C["mods_h"]), ("laptop", R["lap_min"])))
     b = f"""<section class="sx band-mint course cpage" id="course"><div class="in">
 <div class="cp-top"><p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["line"])}</p>
 <dl class="ckeys">{keys}</dl><p class="cjump">{jump}</p></div>
-<div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
 <div class="cp-more"><p class="lead">{tri(R["lead"])}</p><dl class="cfacts">{facts}</dl>
 <div class="cp-two"><div><h2 class="cfee-h" id="fees">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p></div>
 <div><h2 class="cfee-h" id="modules">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div></div>
 {lap}</div>
+<div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
 </div></section>
 <div class="wrap"><a class="back" href="../innovation/#course">{tri(R["back"])}</a></div>
 <datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
