@@ -1506,3 +1506,10 @@ h1 .eyebrow{line-height:1.4!important}
 .fm .src{text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
 .hero-films{margin:12px 0 16px!important}
 .wrap7 .steps4 .step{padding:18px 16px!important}
+
+/* /course/coach/: coaches' phone form with the full Afritech Sports logo (28 Dec 2026) */
+.coch-top{display:grid;gap:18px;justify-items:center;text-align:center}
+.coch-logo{width:min(230px,62vw);height:auto;border-radius:8px}
+.coch-top>div{display:grid;justify-items:center}
+.coch .crs-r{margin-top:22px}.coch [hidden]{display:none!important}.coch .btn[disabled]{opacity:.7}.coch-n{font-weight:700}
+@media (min-width:900px){.coch-top{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center;gap:36px}.coch-top>div{justify-items:start}.coch-logo{width:260px}}
