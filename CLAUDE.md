@@ -53,7 +53,7 @@ In his words: "Always the new info needs to be on top and the rest descending in
 - `scripts/newest_first_check.py` runs at the end of `build.py` and stops the build when a dated list is out of order or an item has no date. A new dated list gets `data-dated` on the list and `data-date` on each item, so the check sees it.
 - One item may be pinned above the rest while it matters: `pin` in its NEWS entry holds the first day it is no longer pinned. The course is pinned in the home slides and on the News page until registration closes, then takes its place by date.
 - The same rule holds on the Tournament Desk, the CV Desk and MatchIQ. A list of coming fixtures keeps the next match on top.
-- On /course/ the registration form sits directly under the headline, summary and key dates; fees, modules and laptop needs follow.
+- On /course/ the registration form comes last, after the fees, modules and laptop needs (Andrew, 28 Dec 2026: "The register button has to be after the fees and computer/laptop requirements."). Before the Register button works, the visitor answers the laptop question and ticks the fee, good Wi-Fi and "tell us about a power blackout" boxes. This replaces the 23 Dec order.
 - To see the site as of another day: `AFTS_TODAY=2027-01-05 python3 build.py`.
 
 ## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
