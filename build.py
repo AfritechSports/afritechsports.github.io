@@ -429,6 +429,61 @@ def course():
 </div></div></section>"""
 
 
+def build_coach():
+    """/course/coach/: the coaches' phone form with the Afritech Sports logo (Andrew, 28 Dec 2026). Unlisted, noindex."""
+    R, F = CREG, COACHF
+    def radios(name, items):
+        return "".join(f'<label class="rb"><input type="radio" name="{name}" value="{E(v)}"><span>{tri(t)}</span></label>' for v, t in items)
+    def field(txt, name, typ="text", extra=""):
+        return f'<label class="cf"><span class="cl">{tri(txt)}</span><input type="{typ}" name="{name}" {extra}></label>'
+    def tick(name, txt, more=""):
+        return f'<label class="ck"><input type="checkbox" name="{name}" value="yes"><span>{tri(txt)}{more}</span></label>'
+    form = f"""<form class="cform" id="cochf" novalidate autocomplete="off">
+{field(F["coach"], "coachName", extra='autocomplete="name" maxlength="80" required')}
+{field(F["name"], "learnerFullName", extra='maxlength="80" required')}
+{field(F["wa"], "learnerWhatsapp", "tel", 'maxlength="30" placeholder="+254 7..." required')}
+{field(F["email"], "learnerEmail", "email", 'maxlength="120"')}
+{field(R["f_country"], "country", extra='list="pk-countries" maxlength="60" required')}
+{field(F["city"], "city", extra='maxlength="60"')}
+{field(R["f_org"], "clubOrOrganisation", extra='maxlength="100"')}
+{field(F["inv"], "invitedBy", extra='maxlength="80"')}
+<fieldset class="cf"><legend class="cl">{tri(F["role"])}</legend><div class="rbs">{radios("role", R["roles"])}</div></fieldset>
+<fieldset class="cf"><legend class="cl">{tri(F["lap"])}</legend><div class="rbs">{radios("laptopReady", R["laps"])}</div></fieldset>
+<fieldset class="cf cready"><legend class="cl">{tri(F["ready"])}</legend>
+{tick("feeRead", F["fee"])}{tick("goodWifi", F["wifi"])}{tick("powerBlackout", F["power"])}</fieldset>
+{tick("learnerAgreed", F["agree"], f' <a href="../../privacy/">{tri(UI["privacy"])}</a>')}
+{tick("footlabMaySeeDetails", F["fl"])}
+<p class="err" role="alert" data-m="err" hidden>{tri(F["err"])}</p><p class="err" role="alert" data-m="net" hidden>{tri(F["net"])}</p>
+<button class="btn wa" type="submit"><span data-b="send">{tri(F["send"])}</span><span data-b="wait" hidden>{tri(F["wait"])}</span></button>
+</form>
+<div class="cdone" id="coch-ok" hidden tabindex="-1" role="status"><h2 class="cform-h" data-m="ok" hidden>{tri(F["ok"])}</h2><h2 class="cform-h" data-m="rep" hidden>{tri(F["rep"])}</h2><p class="coch-n"></p>
+<div class="acts"><button class="btn wa" type="button" id="coch-more">{tri(F["more"])}</button></div></div>"""
+    js = """<script>(function(){var f=document.getElementById('cochf'),d=document.getElementById('coch-ok');if(!f)return;var H=%s,busy=false;
+var one=function(n){return f.querySelector('[data-m='+n+']')};var hide=function(){['err','net'].forEach(function(n){one(n).hidden=true;one(n).style.display='none'})};
+var bad=function(n){var e=one(n);e.hidden=false;e.style.display='block';e.scrollIntoView({block:'center'})};
+var wait=function(on){busy=on;f.querySelector('button').disabled=on;f.querySelector('[data-b=send]').hidden=on;f.querySelector('[data-b=wait]').hidden=!on};
+try{f.elements.coachName.value=localStorage.getItem('afts-coach')||''}catch(x){}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;hide();var o={};
+['coachName','learnerFullName','learnerWhatsapp','learnerEmail','country','city','clubOrOrganisation','invitedBy'].forEach(function(n){o[n]=(f.elements[n].value||'').trim()});
+['role','laptopReady'].forEach(function(n){var x=f.querySelector('input[name='+n+']:checked');o[n]=x?x.value:''});
+['feeRead','goodWifi','powerBlackout','learnerAgreed','footlabMaySeeDetails'].forEach(function(n){o[n]=f.elements[n].checked});
+if(!(o.coachName&&o.learnerFullName&&o.country&&o.learnerAgreed&&o.learnerWhatsapp.replace(/\\D/g,'').length>=7&&(!o.learnerEmail||/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(o.learnerEmail))))return bad('err');
+try{localStorage.setItem('afts-coach',o.coachName)}catch(x){}
+wait(true);var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},40000);
+fetch(H,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o),signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){
+var v=String(r&&r.value||''),k=/^Saved/.test(v)?'ok':/^Already/.test(v)?'rep':/^Not saved/.test(v)?'err':'';if(!k)throw 0;clearTimeout(t);wait(false);if(k==='err')return bad('err');
+['ok','rep'].forEach(function(n){d.querySelector('[data-m='+n+']').hidden=n!==k});d.querySelector('.coch-n').textContent=o.learnerFullName;f.hidden=true;d.hidden=false;d.focus();d.scrollIntoView({block:'center'})
+}).catch(function(){clearTimeout(t);wait(false);bad('net')})});
+document.getElementById('coch-more').addEventListener('click',function(){var n=f.elements.coachName.value;f.reset();f.elements.coachName.value=n;d.hidden=true;f.hidden=false;f.elements.learnerFullName.focus()})})();</script>""" % json.dumps(COACH_HOOK)
+    b = f"""<section class="sx band-mint course cpage coch" id="coach-form"><div class="in">
+<div class="coch-top"><img class="coch-logo" src="../../assets/img/logo-full.webp" width="640" height="697" alt="Afritech Sports Technology and Innovation Group Limited">
+<div><p class="kick">{tri(COURSE["h"])}</p><h1>{tri(F["h"])}</h1><p class="lead">{tri(F["p"])}</p></div></div>
+<div class="crs-r">{form}</div></div></section>
+<datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
+    h = page("course/coach/", "Add a learner to the course | Afritech Sports", "Form for Afritech Sports coaches: add people who sign up on WhatsApp for From Footage to Analyst.", b, "../../", "innovation")
+    write("course/coach/index.html", h.replace('content="noai, noimageai"', 'content="noindex, nofollow, noai, noimageai"', 1))
+
+
 def build_course():
     """/course/: From Footage to Analyst registration (Andrew, 21 Dec 2026). Posts to the Activepieces flow (COURSE_HOOK)."""
     C, R = COURSE, CREG
@@ -628,7 +683,7 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_news(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_coach(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
     write("llms.txt", LLMS)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")

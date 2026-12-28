@@ -54,6 +54,7 @@ In his words: "Always the new info needs to be on top and the rest descending in
 - One item may be pinned above the rest while it matters: `pin` in its NEWS entry holds the first day it is no longer pinned. The course is pinned in the home slides and on the News page until registration closes, then takes its place by date.
 - The same rule holds on the Tournament Desk, the CV Desk and MatchIQ. A list of coming fixtures keeps the next match on top.
 - On /course/ the registration form comes last, after the fees, modules and laptop needs (Andrew, 28 Dec 2026: "The register button has to be after the fees and computer/laptop requirements."). Before the Register button works, the visitor answers the laptop question and ticks the fee, good Wi-Fi and "tell us about a power blackout" boxes. This replaces the 23 Dec order.
+- /course/coach/ is the coaches' form for people who sign up on WhatsApp, with the full Afritech Sports logo (Andrew, 28 Dec 2026: "The logo is to go on the coach form"). It posts to the coach flow in Activepieces (COACH_HOOK). It is unlisted: noindex, and out of the menu, the sitemap and llms.txt.
 - To see the site as of another day: `AFTS_TODAY=2027-01-05 python3 build.py`.
 
 ## Every desk, equal and easy to find (Andrew, 16 Dec 2026)

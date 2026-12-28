@@ -13,7 +13,8 @@ SITE = "https://afritechsports.github.io/"
 LANGS = ["en", "fr", "sw", "pt", "hr"]
 HREFLANG = {"en": "en", "fr": "fr", "sw": "sw", "pt": "pt-BR", "hr": "hr"}
 OG_LOCALE = {"en": "en_GB", "fr": "fr_FR", "sw": "sw_KE", "pt": "pt_BR", "hr": "hr_HR"}
-PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/"]
+PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/", "course/coach/"]
+UNLISTED = {"course/coach/"}  # built in every language, kept out of the sitemap (page carries noindex)
 
 # title, description per page and language
 META = {
@@ -88,6 +89,13 @@ META = {
         "Todas as notícias da Afritech Sports em um só lugar: relatórios de jogo e placares, episódios do podcast e novos trabalhos."),
  "hr": ("Novosti | Afritech Sports",
         "Sve novosti tvrtke Afritech Sports na jednom mjestu: izvještaji i rezultati utakmica, epizode podcasta i novi radovi."),
+},
+"course/coach/": {
+ "en": ("Add a learner to the course | Afritech Sports", "Form for Afritech Sports coaches: add people who sign up on WhatsApp for From Footage to Analyst."),
+ "fr": ("Ajouter un participant à la formation | Afritech Sports", "Formulaire pour les entraîneurs d’Afritech Sports : ajoutez les personnes qui s’inscrivent sur WhatsApp."),
+ "sw": ("Ongeza mwanafunzi kwenye kozi | Afritech Sports", "Fomu ya makocha wa Afritech Sports: ongeza watu wanaojisajili kwa WhatsApp."),
+ "pt": ("Adicionar um aluno ao curso | Afritech Sports", "Formulário para os treinadores da Afritech Sports: adicione quem se inscreve pelo WhatsApp."),
+ "hr": ("Dodajte polaznika na tečaj | Afritech Sports", "Obrazac za trenere tvrtke Afritech Sports: dodajte osobe koje se prijave putem WhatsAppa."),
 },
 "course/": {
  "en": ("From Footage to Analyst: register for the online video analysis course | Afritech Sports",
@@ -214,7 +222,7 @@ def apply_langs(out):
     # sitemap: every language address, each listing its alternates
     xs = []
     for page in PAGES:
-        if not os.path.exists(os.path.join(out, page, "index.html")):
+        if page in UNLISTED or not os.path.exists(os.path.join(out, page, "index.html")):
             continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(page, l)}"/>' for l in LANGS) + \
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(page, "en")}"/>'

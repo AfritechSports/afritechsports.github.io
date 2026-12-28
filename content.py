@@ -1614,6 +1614,53 @@ CREG = {
  "back": L("Back to Innovation", "Retour à Innovation", "Rudi kwenye Ubunifu", "Voltar para Inovação"),
 }
 
+# ---------------------------------------------------------------- coaches' form for WhatsApp sign-ups (Andrew, 28 Dec 2026)
+# /course/coach/: the Afritech Sports logo on the form the coaches use on their phones. Activepieces' own form can't carry a
+# logo, so this page posts the same fields to the same flow ("Coach entry form - From Footage to Analyst") and shows its reply.
+# Not in the menu, the sitemap or search engines: only people with the link open it. Fee, Wi-Fi and power ticks stay optional
+# here, as on the Activepieces form; left empty, they show as NOT confirmed in Andrew's alert.
+COACH_HOOK = "https://cloud.activepieces.com/api/v1/webhooks/VpEXzYWCQ5J6C4GBF88Mc/sync"
+COACHF = {
+ "h": L("Add a learner to the course", "Ajouter un participant à la formation", "Ongeza mwanafunzi kwenye kozi", "Adicionar um aluno ao curso"),
+ "p": L("For Afritech Sports coaches. One form for each person who signs up on WhatsApp for From Footage to Analyst.",
+        "Pour les entraîneurs d'Afritech Sports. Un formulaire par personne qui s'inscrit sur WhatsApp à la formation « De la vidéo à l'analyste ».",
+        "Kwa makocha wa Afritech Sports. Fomu moja kwa kila mtu anayejisajili kwa WhatsApp kwenye kozi ya Kutoka Video Hadi Mchambuzi.",
+        "Para os treinadores da Afritech Sports. Um formulário para cada pessoa que se inscreve pelo WhatsApp no curso Do vídeo ao analista."),
+ "coach": L("Your name (coach)", "Votre nom (entraîneur)", "Jina lako (kocha)", "Seu nome (treinador)"),
+ "name": L("Learner's full name", "Nom complet du participant", "Jina kamili la mwanafunzi", "Nome completo do aluno"),
+ "wa": L("Learner's WhatsApp number, with country code", "Numéro WhatsApp du participant, avec l'indicatif du pays", "Namba ya WhatsApp ya mwanafunzi, pamoja na msimbo wa nchi", "WhatsApp do aluno, com o código do país"),
+ "email": L("Learner's email (leave empty if you don't have it)", "E-mail du participant (laissez vide si vous ne l'avez pas)", "Barua pepe ya mwanafunzi (acha wazi kama huna)", "E-mail do aluno (deixe em branco se não tiver)"),
+ "city": L("City (optional)", "Ville (facultatif)", "Mji (si lazima)", "Cidade (opcional)"),
+ "role": L("The learner is a", "Le participant est", "Mwanafunzi ni", "O aluno é"),
+ "inv": L("Who invited them? Leave empty if it was you", "Qui l'a invité ? Laissez vide si c'est vous", "Nani alimwalika? Acha wazi kama ni wewe", "Quem convidou? Deixe em branco se foi você"),
+ "lap": L("Do they have a laptop for the course?", "A-t-il un ordinateur pour la formation ?", "Je, ana kompyuta ya kutumia kwenye kozi?", "O aluno tem computador para o curso?"),
+ "ready": L("Tick what the learner has confirmed", "Cochez ce que le participant a confirmé", "Weka alama kwa yale mwanafunzi amethibitisha", "Marque o que o aluno confirmou"),
+ "fee": L("They know the course fee for their country.", "Il connaît le tarif de la formation pour son pays.", "Anajua ada ya kozi kwa nchi yake.", "Sabe o valor do curso para o seu país."),
+ "wifi": L("They have good, steady Wi-Fi for a two-hour live class.", "Il a une bonne connexion Wi-Fi, stable, pour un cours en direct de deux heures.", "Ana Wi-Fi nzuri na thabiti kwa darasa la moja kwa moja la saa mbili.", "Tem Wi-Fi bom e estável para uma aula ao vivo de duas horas."),
+ "power": L("They will tell us on WhatsApp if they have a power blackout.", "Il nous préviendra sur WhatsApp en cas de coupure de courant.", "Atatujulisha kwa WhatsApp umeme ukikatika.", "Vai nos avisar pelo WhatsApp se faltar energia."),
+ "agree": L("The learner agrees that Afritech Sports may keep these details and contact them about the course. If they are under 18, a parent or guardian has agreed.",
+            "Le participant accepte qu'Afritech Sports conserve ces informations et le contacte au sujet de la formation. S'il a moins de 18 ans, un parent ou tuteur a donné son accord.",
+            "Mwanafunzi anakubali Afritech Sports ihifadhi taarifa hizi na kuwasiliana naye kuhusu kozi. Kama ana umri chini ya miaka 18, mzazi au mlezi amekubali.",
+            "O aluno concorda que a Afritech Sports guarde estes dados e entre em contato sobre o curso. Se tiver menos de 18 anos, um dos pais ou responsável concordou."),
+ "fl": L("The learner also agrees to FootLab, our partner on this course, having their name and contact details (optional).",
+         "Le participant accepte aussi que FootLab, notre partenaire pour cette formation, reçoive son nom et ses coordonnées (facultatif).",
+         "Mwanafunzi pia anakubali FootLab, mshirika wetu katika kozi hii, ipate jina na mawasiliano yake (si lazima).",
+         "O aluno também concorda que a FootLab, nossa parceira neste curso, receba seu nome e seus dados de contato (opcional)."),
+ "send": L("Save learner", "Enregistrer le participant", "Hifadhi mwanafunzi", "Salvar aluno"),
+ "wait": L("Saving...", "Enregistrement...", "Inahifadhi...", "Salvando..."),
+ "err": L("Not saved yet. Please fill in your name, the learner's full name, WhatsApp number and country, and tick that they agree. If you typed an email, check it.",
+          "Pas encore enregistré. Indiquez votre nom, le nom complet du participant, son numéro WhatsApp et son pays, et cochez son accord. Si vous avez saisi un e-mail, vérifiez-le.",
+          "Bado haijahifadhiwa. Jaza jina lako, jina kamili la mwanafunzi, namba yake ya WhatsApp na nchi, kisha weka alama kuwa amekubali. Kama umeandika barua pepe, ikague.",
+          "Ainda não foi salvo. Preencha seu nome, o nome completo do aluno, o WhatsApp e o país, e marque que ele concorda. Se digitou um e-mail, confira."),
+ "net": L("We couldn't confirm that this was saved. Check your connection and press Save again. Nobody is added twice.",
+          "Nous n'avons pas pu confirmer l'enregistrement. Vérifiez votre connexion et appuyez de nouveau sur Enregistrer. Personne n'est ajouté deux fois.",
+          "Hatukuweza kuthibitisha kuwa imehifadhiwa. Angalia intaneti yako kisha bonyeza Hifadhi tena. Hakuna anayeongezwa mara mbili.",
+          "Não conseguimos confirmar que foi salvo. Verifique sua conexão e toque em Salvar de novo. Ninguém é adicionado duas vezes."),
+ "ok": L("Saved. The learner is on the course list.", "Enregistré. Le participant est sur la liste de la formation.", "Imehifadhiwa. Mwanafunzi yuko kwenye orodha ya kozi.", "Salvo. O aluno está na lista do curso."),
+ "rep": L("Already registered. This WhatsApp number or email is on the list, so nothing was added.", "Déjà inscrit. Ce numéro WhatsApp ou cet e-mail est sur la liste : rien n'a été ajouté.", "Tayari amesajiliwa. Namba hii ya WhatsApp au barua pepe ipo kwenye orodha, kwa hiyo hakuna kilichoongezwa.", "Já inscrito. Este WhatsApp ou e-mail está na lista, então nada foi adicionado."),
+ "more": L("Add another learner", "Ajouter un autre participant", "Ongeza mwanafunzi mwingine", "Adicionar outro aluno"),
+}
+
 # ---------------------------------------------------------------- newest first, everywhere (Andrew, 23 Dec 2026)
 # "Always the new info needs to be on top and the rest descending in that order." An item with no date stops the build.
 NEWS = newest_first(NEWS, what="News list (NEWS)")
