@@ -1507,8 +1507,10 @@ h1 .eyebrow{line-height:1.4!important}
 .hero-films{margin:12px 0 16px!important}
 .wrap7 .steps4 .step{padding:18px 16px!important}
 
-/* Afritech Sports and FootLab logos together, on everything that markets the course (28 Dec 2026). multiply: the files' white ground takes the tint. */
-.duo{display:flex;width:fit-content;align-items:center;gap:22px;background:#EEF1F7;border-radius:8px;padding:12px 18px;margin:0 0 16px;max-width:100%;box-sizing:border-box}
-.duo img{display:block;height:auto;min-width:0;border-radius:0;margin:0;box-shadow:none;background:none!important;mix-blend-mode:multiply}
-.duo .duo-a{width:104px}.duo .duo-f{width:176px;padding-left:22px;border-left:1px solid #BFD3E8;box-sizing:content-box}
-@media (max-width:639px){.duo{gap:14px;padding:10px 14px}.duo .duo-a{width:88px}.duo .duo-f{width:150px;padding-left:14px}}
+/* Afritech Sports and FootLab logos together, on everything that markets the course (28 Dec 2026). multiply: the files' white ground takes the tint.
+   Equal spacing (Andrew, 28 Dec 2026): the same gap (--g) left of the first logo, between the two, right of the second, above and below.
+   The gap is measured from the globe's ring; the loose dots to its right (16.7% of the file's width) sit inside the gap. */
+.duo{--g:32px;--a:142px;display:flex;width:fit-content;align-items:center;gap:var(--g);background:#EEF1F7;border-radius:8px;padding:var(--g);margin:0 0 16px;max-width:100%;box-sizing:border-box}
+.duo img{display:block;flex:none;height:auto;max-width:none;border-radius:0;margin:0;padding:0;box-shadow:none;background:none!important;mix-blend-mode:multiply}
+.duo .duo-a{width:var(--a);margin-right:calc(var(--a) * -.167)}.duo .duo-f{width:190px}
+@media (max-width:639px){.duo{--g:24px;--a:106px}.duo .duo-f{width:150px}}

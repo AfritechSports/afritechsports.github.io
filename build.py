@@ -417,8 +417,8 @@ def episodes():
 
 def course_logos(base):
     """Afritech Sports and FootLab logos together. The agreement with FootLab: anything that markets the course carries both (Andrew, 28 Dec 2026)."""
-    return (f'<div class="duo"><img class="duo-a" src="{base}assets/img/logo-full.webp" width="640" height="697" alt="Afritech Sports Technology and Innovation Group Limited">'
-            f'<img class="duo-f" src="{base}assets/img/footlab-logo.webp" width="839" height="247" alt="FootLab"></div>')
+    return (f'<div class="duo"><img class="duo-a" src="{base}assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports Technology and Innovation Group Limited">'
+            f'<img class="duo-f" src="{base}assets/img/footlab-logo.webp" width="831" height="239" alt="FootLab"></div>')
 
 
 def course():
