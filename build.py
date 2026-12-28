@@ -415,13 +415,19 @@ def episodes():
     return f'<h4 class="eph">{head}</h4><ol class="eps" data-dated="episodes">{"".join(rows)}</ol>'
 
 
+def course_logos(base):
+    """Afritech Sports and FootLab logos together. The agreement with FootLab: anything that markets the course carries both (Andrew, 28 Dec 2026)."""
+    return (f'<div class="duo"><img class="duo-a" src="{base}assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports Technology and Innovation Group Limited">'
+            f'<img class="duo-f" src="{base}assets/img/footlab-logo.webp" width="831" height="239" alt="FootLab"></div>')
+
+
 def course():
     """From Footage to Analyst: the first thing on the Innovation page (#course), above the Tournament Desk."""
     C = COURSE
     mods = "".join(f"<li>{tri(m)}</li>" for m in C["mods"])
     facts = "".join(f'<span class="f">{tri(f)}</span>' for f in C["facts"])
     return f"""<section class="sx band-mint course" id="course"><div class="in"><div class="crs">
-<div class="crs-l"><p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="crs-soon">{tri(CREG["inn_dates"])}</p>
+<div class="crs-l">{course_logos("../")}<p class="kick">{tri(C["kick"])}</p><h2>{tri(C["h"])}</h2><p class="crs-soon">{tri(CREG["inn_dates"])}</p>
 <div class="acts"><a class="btn wa" href="../course/">{tri(CREG["inn_reg"])} →</a></div>
 <p class="lead">{tri(C["who"])}</p><p class="crs-facts">{facts}</p>
 <div class="acts">{pickbtn("ghost", C["cta"], "", C["topic"])}</div></div>
@@ -485,17 +491,18 @@ f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()}
     keys = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in ((R["facts"][0][0], R["facts"][0][1]), (R["facts"][1][0], R["when"]), (R["facts"][2][0], R["facts"][2][1])))
     jump = "".join(f'<a href="#{i}">{tri(x)}</a>' for i, x in (("fees", R["fee_h"]), ("modules", C["mods_h"]), ("laptop", R["lap_min"])))
     b = f"""<section class="sx band-mint course cpage" id="course"><div class="in">
-<div class="cp-top"><p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["line"])}</p>
+<div class="cp-top">{course_logos("../")}<p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["line"])}</p>
 <dl class="ckeys">{keys}</dl><p class="cjump">{jump}</p></div>
 <div class="cp-more"><p class="lead">{tri(R["lead"])}</p><dl class="cfacts">{facts}</dl>
 <div class="cp-two"><div><h2 class="cfee-h" id="fees">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p></div>
 <div><h2 class="cfee-h" id="modules">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div></div>
 {lap}</div>
-<div class="crs-r" id="register"><h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
+<div class="crs-r" id="register">{course_logos("../")}<h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
 </div></section>
 <div class="wrap"><a class="back" href="../innovation/#course">{tri(R["back"])}</a></div>
 <datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
-    write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation"))
+    # the link preview on WhatsApp and LinkedIn carries both logos too
+    write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation").replace("assets/img/share.jpg", "assets/img/share-course.jpg"))
 
 
 def build_inn():

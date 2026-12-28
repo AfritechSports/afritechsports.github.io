@@ -597,7 +597,7 @@ def relocate():
 _f = _R['facts']
 _v = lambda d: t(*[d[k] for k in L])
 courseblock = f'''<section class="cb7" id="course-now"{until_attr(COURSE_UNTIL)} aria-labelledby="cb7-h"><div class="in cb7-in">
-<div class="cb7-t"><p class="kick">{_v(_R['kick'])}</p><h2 id="cb7-h">{_v(_C['h'])}</h2><p class="cb7-p">{_v(_R['line'])}</p></div>
+<div class="cb7-t"><div class="duo"><img class="duo-a" src="assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports Technology and Innovation Group Limited"><img class="duo-f" src="assets/img/footlab-logo.webp" width="831" height="239" alt="FootLab"></div><p class="kick">{_v(_R['kick'])}</p><h2 id="cb7-h">{_v(_C['h'])}</h2><p class="cb7-p">{_v(_R['line'])}</p></div>
 <a class="btn go1 cb7-go" href="course/">{_v(_R['inn_reg'])} {arrow}</a>
 <dl class="cb7-d"><div><dt>{_v(_f[0][0])}</dt><dd>{_v(_f[0][1])}</dd></div><div><dt>{_v(_f[1][0])}</dt><dd>{_v(_R['when'])}</dd></div><div class="cb7-end"><dt>{_v(_f[2][0])}</dt><dd>{_v(_f[2][1])}</dd></div></dl>
 </div></section>{GONE}''' if is_on(COURSE_UNTIL) else ''
