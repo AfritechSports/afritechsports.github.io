@@ -505,24 +505,6 @@ f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()}
     write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation").replace("assets/img/share.jpg", "assets/img/share-course.jpg"))
 
 
-def build_match():
-    """The match page (match_page.py). Pictures carry no words; every label is page text in all five languages."""
-    import match_page as M
-    figs = []
-    for h, p, pic, att, dfn, ball, kind in M.MAPS:
-        alt = " ".join(f'data-alt-{l}="{E(h[l])}"' for l, _ in LANGS)
-        media = (f'<video controls playsinline muted preload="none" poster="../assets/img/wcl26-poster.webp" width="1080" height="1026" aria-label="{E(h["en"])}"><source src="../assets/media/wcl26-move.mp4" type="video/mp4"></video>'
-                 if pic == "video" else f'<img src="../assets/img/wcl26-{pic}.webp" alt="{E(h["en"])}" {alt} width="1080" height="{1268 if pic == "shape" else 1026}" loading="lazy">')
-        key = [f'<li><i style="background:#006CD2"></i>{tri(M.DOT[att])}</li>', f'<li><i style="background:#041448"></i><span>{dfn}</span></li>']
-        if ball: key.append(f'<li><i class="b"></i>{tri(M.BALL)}</li>')
-        if kind == "space": key += [f'<li><i class="s" style="background:#A9CFF5"></i>{tri(M.FIRST[att])}</li>', f'<li><i class="s" style="background:#B3BCD0"></i>{tri(M.FIRST[dfn])}</li>', f'<li><i class="s" style="background:#F4F8FE"></i>{tri(M.CLOSE)}</li>']
-        figs.append(f'<figure>{media}<figcaption><h2>{tri(h)}</h2><p>{tri(p)}</p><ul>{"".join(key)}</ul></figcaption></figure>')
-    b = f"""{M.CSS}<section class="sx cpage"><div class="in"><div class="cp-top"><p class="kick">{tri(M.KICK)}</p><h1>{tri(M.H1)}</h1><p class="lead">{tri(M.LEAD)}</p></div>
-<div class="mp">{"".join(figs)}</div>
-<div class="mpx"><h2>{tri(M.HOW_H)}</h2><p class="lead">{tri(M.HOW)}</p><h2>{tri(M.ASK_H)}</h2><p class="lead">{tri(M.ASK)}</p><p class="src">{tri(M.SRC)}</p></div></div></section>
-{band("club", M.TOPIC)}<div class="wrap"><a class="back" href="../news/">{tri(M.BACK)}</a></div>"""
-    write(M.PATH + "index.html", page(M.PATH, M.TITLE, M.DESC, b, "../", "news").replace("assets/img/share.jpg", "assets/img/share-wcl26.jpg"))
-
 def build_inn():
     pods = "".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in POD)
     b = [hero(EYEBROW, INN["h1"], INN["lead"]), course(), '<div class="wrap">', newsbox("innovation", UI["latest"]),
@@ -653,10 +635,10 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_match(); build_news(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
     write("llms.txt", LLMS)
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/", "caf-womens-champions-league-final/"]) + "</urlset>\n")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
     write("README.md", "# Afritech Sports\n\nHome site of Afritech Sports Technology and Innovation Group Limited, Nairobi: https://afritechsports.github.io/\n\n© 2026 Afritech Sports Technology and Innovation Group Ltd. All rights reserved. The text, forms and design in this repository may not be copied or republished without written permission. Contact: andrewrukidi@gmail.com\n")
     write(".nojekyll", "")
     # Google Search Console ownership file (Andrew, 27 Nov 2026): must stay, or the property loses verification

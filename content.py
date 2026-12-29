@@ -1616,6 +1616,5 @@ CREG = {
 
 # ---------------------------------------------------------------- newest first, everywhere (Andrew, 23 Dec 2026)
 # "Always the new info needs to be on top and the rest descending in that order." An item with no date stops the build.
-from match_page import NEWS_ITEM as _wcl
-NEWS = newest_first([_wcl] + NEWS, what="News list (NEWS)")
+NEWS = newest_first(NEWS, what="News list (NEWS)")
 EVENTS = newest_first(EVENTS, "on", "workshops and webinars list (EVENTS)")
