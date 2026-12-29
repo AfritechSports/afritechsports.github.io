@@ -13,7 +13,7 @@ SITE = "https://afritechsports.github.io/"
 LANGS = ["en", "fr", "sw", "pt", "hr"]
 HREFLANG = {"en": "en", "fr": "fr", "sw": "sw", "pt": "pt-BR", "hr": "hr"}
 OG_LOCALE = {"en": "en_GB", "fr": "fr_FR", "sw": "sw_KE", "pt": "pt_BR", "hr": "hr_HR"}
-PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/", "caf-womens-champions-league-final/"]
+PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/"]
 
 # title, description per page and language
 META = {
@@ -109,9 +109,6 @@ META = {
  "hr": ("Afritech Sports | Privatnost", "Kako Afritech Sports postupa s podacima posjetitelja."),
 },
 }
-import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import match_page as _mp  # titles and descriptions of the match page live with its text
-META[_mp.PATH] = _mp.META
 
 E = lambda s: html.escape(s, quote=True)
 
