@@ -1003,3 +1003,10 @@ HR = {
 '<small>New · 25/12</small><b>New podcast episode: Brazil Secret African Youth Football Pipeline</b><em>Read it →</em>': '<small>Novo · 25/12</small><b>Nova epizoda podcasta: Tajni brazilski put za mlade afričke nogometaše</b><em>Pročitajte →</em>',
 '<span class="m">25 December 2026</span><b>New podcast episode: Brazil Secret African Youth Football Pipeline</b><span class="np">Deep Dive Into Soccer on the path that takes young African footballers to Brazilian clubs, out now in English, French, Kiswahili and Portuguese.</span>': '<span class="m">25. prosinca 2026.</span><b>Nova epizoda podcasta: Tajni brazilski put za mlade afričke nogometaše</b><span class="np">Deep Dive Into Soccer o putu koji mlade afričke nogometaše vodi u brazilske klubove, sada dostupno na engleskom, francuskom, svahiliju i portugalskom.</span>',
 }
+
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from match_page import HR as _MATCH  # the match page keeps its Croatian with its text
+import html as _html
+HR.update({_html.escape(k): v for k, v in _MATCH.items()})   # news titles are looked up in their escaped form
+HR.update(_MATCH)
