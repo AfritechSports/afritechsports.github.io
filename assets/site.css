@@ -1502,6 +1502,7 @@ h1 .eyebrow{line-height:1.4!important}
 @media (min-width:900px){.fms{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fm{background:var(--tint-2);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .fm video{width:100%;aspect-ratio:16/9;display:block;background:#041448!important;object-fit:cover}
+.fm-tall video{object-fit:contain}
 .fm-b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .fm-b p,.fm-b h3{margin:0}.fm-t{font:700 13px/1.4 var(--body);letter-spacing:.06em;color:var(--accent-ink)}
 .fm-go a{font-weight:700;color:var(--accent-ink)}
