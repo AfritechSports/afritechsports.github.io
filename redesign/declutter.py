@@ -138,7 +138,14 @@ ADV_ROWS = [
 ]
 # Latest films (Andrew, 23 Dec 2026: "the new videos have to go up"): first thing in Proof, newest first.
 CVB = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/mohammed-bajaber/'
+CVJ = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/juma-abushiri/'
 FILMS = [
+ ('2026-12-26', CVJ + 'film-en.mp4', 'juma-abushiri-film.webp', 'Afritech Sports scouting film: Juma Issa Abushiri, Young Africans and Tanzania under-20',
+  ('Scouting film · 1:29', 'Film de recrutement · 1:29', 'Filamu ya uskauti · 1:29', 'Filme de scouting · 1:29'),
+  ('Our September report named him: Juma Issa Abushiri', 'Notre rapport de septembre l’avait cité : Juma Issa Abushiri', 'Ripoti yetu ya Septemba ilimtaja: Juma Issa Abushiri', 'Nosso relatório de setembro citou o nome dele: Juma Issa Abushiri'),
+  ('Six goals and two assists in 89 seconds. Every goal carries its match, date and minute on screen.', 'Six buts et deux passes décisives en 89 secondes. Chaque but est accompagné du match, de la date et de la minute à l’écran.', 'Mabao sita na pasi mbili za mabao kwa sekunde 89. Kila bao linaonyesha mechi, tarehe na dakika kwenye skrini.', 'Seis gols e duas assistências em 89 segundos. Cada gol traz o jogo, a data e o minuto na tela.'),
+  ('Footage: Azam TV, FUFA Media and CAF TV broadcasts, used for match analysis.', 'Images : diffusions Azam TV, FUFA Media et CAF TV, utilisées pour l’analyse des matchs.', 'Video: matangazo ya Azam TV, FUFA Media na CAF TV, yametumika kwa uchambuzi wa mechi.', 'Imagens: transmissões da Azam TV, da FUFA Media e da CAF TV, usadas para análise dos jogos.'),
+  (CVJ, ('Open his full profile', 'Ouvrir son profil complet', 'Fungua wasifu wake kamili', 'Abrir o perfil completo'))),
  ('2026-12-23', '../assets/media/kenya-senegal-women-film-en.mp4', 'kenya-senegal-women-film.webp', 'Afritech Sports coaching film: Kenya 0, Senegal 1, Women’s Africa Cup of Nations',
   ('Coaching film · 3:29', 'Film de coaching · 3:29', 'Filamu ya ukocha · 3:29', 'Filme de treino · 3:29'),
   ('Kenya 0-1 Senegal: 22 shots, no goals', 'Kenya 0-1 Sénégal : 22 tirs, aucun but', 'Kenya 0-1 Senegal: mashuti 22, hakuna bao', 'Quênia 0-1 Senegal: 22 finalizações, nenhum gol'),

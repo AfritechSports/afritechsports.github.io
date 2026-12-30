@@ -516,6 +516,11 @@ pilot = f'''<section class="sx" id="pilot"><div class="in"><div class="pilot">
 # Published, approved work (Andrew, 29 Nov 2026): shown on its pillar page, links to our own desks.
 # Each entry starts with the day it was published on its desk; the build sorts newest first (Andrew, 23 Dec 2026).
 WORK = [
+ ('2026-12-26', CVD + 'juma-abushiri/', 'assets/work/w-juma-abushiri.webp',
+  ('Player CV and film', 'CV et film du joueur', 'CV na filamu ya mchezaji', 'Currículo e filme do jogador'),
+  ('Juma Issa Abushiri · Young Africans', 'Juma Issa Abushiri · Young Africans', 'Juma Issa Abushiri · Young Africans', 'Juma Issa Abushiri · Young Africans'),
+  ('Our September report named him. Tanzania under-20 winger, with a trial at Palmeiras agreed for early 2027.', 'Notre rapport de septembre l’avait cité. Ailier des U20 de Tanzanie, avec un essai convenu à Palmeiras pour début 2027.', 'Ripoti yetu ya Septemba ilimtaja. Winga wa U20 ya Tanzania, mwenye majaribio yaliyokubaliwa Palmeiras mapema 2027.', 'Nosso relatório de setembro citou o nome dele. Ponta do sub-20 da Tanzânia, com testes acertados no Palmeiras para o início de 2027.'),
+  ('Juma Issa Abushiri player CV', 'CV de Juma Issa Abushiri', 'CV ya Juma Issa Abushiri', 'Currículo de Juma Issa Abushiri')),
  ('2026-11-05', CVD + 'jackson-dwanga/', 'assets/work/w-jackson-dwanga.webp',
   ('Scouting dashboard', 'Tableau de recrutement', 'Dashibodi ya uskauti', 'Painel de scouting'),
   ('Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC', 'Jackson Dwanga · Gor Mahia FC'),

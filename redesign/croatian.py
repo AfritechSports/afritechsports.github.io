@@ -63,6 +63,8 @@ def _hr_attrs(attrs, tr):
     a = re.sub(r'\bt-en\b', 't-hr', attrs)
     a = re.sub(r'\blang="en"', 'lang="hr"', a)
     a = re.sub(r'\bhreflang="en"', 'hreflang="hr"', a)
+    # the searchable tables page has a Croatian copy at hr/tables/
+    a = a.replace('afritech-tournament-desk/tables/', 'afritech-tournament-desk/hr/tables/')
     a = ATTR_TXT.sub(lambda m: '%s="%s"' % (m.group(1), html.escape(tr(html.unescape(m.group(2))), quote=True)) if m.group(2).strip() else m.group(0), a)
     return a
 
