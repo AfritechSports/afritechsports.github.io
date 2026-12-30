@@ -16,11 +16,11 @@ Every page is in English, French, Kiswahili, Brazilian Portuguese and Croatian (
 - [Privacy](https://afritechsports.github.io/privacy/)
 
 ## Our desks
-- [Intercontinental Cup Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/intercontinental-cup-2026/): Every goal as an analysis film, in four languages
-- [U-17 Tournament Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/qatar-u17-2026/): Every match of Africa’s ten at the U-17 World Cup
-- [1. HNL Juniori Desk](https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/hnl-juniori/): Croatia’s under-19 league: table, results and every club
+- [Intercontinental Cup Desk](https://afritechsports.github.io/tournament-desk/intercontinental-cup-2026/): Every goal as an analysis film, in four languages
+- [U-17 Tournament Desk](https://afritechsports.github.io/tournament-desk/qatar-u17-2026/): Every match of Africa’s ten at the U-17 World Cup
+- [1. HNL Juniori Desk](https://afritechsports.github.io/tournament-desk/hnl-juniori/): Croatia’s under-19 league: table, results and every club
 - [CV Desk](https://afritechsports.github.io/cv-desk/): Football CVs for players, coaches, scouts and analysts
-- [MatchIQ](https://afritech-advisory.github.io/afritech-matchiq/): Match analysis you can open on a phone
+- [MatchIQ](https://afritechsports.github.io/matchiq/): Match analysis you can open on a phone
 
 ## Contact
 - WhatsApp and phone: +254 723 859 787
