@@ -13,7 +13,7 @@ def L(en, fr, sw, pt=None):
         pt = PT[en]
     return {"en": en, "fr": fr, "sw": sw, "pt": pt}
 
-CVD = "https://afritech-advisory.github.io/afritech-sports-cv-desk/"
+CVD = "https://afritechsports.github.io/cv-desk/"
 MIQ = "https://afritech-advisory.github.io/afritech-matchiq/"
 DESK = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
 POD = [("Spotify", "https://open.spotify.com/show/5ixoUtlCGjPJsQLjZaRYPs"),
@@ -919,10 +919,10 @@ NEWS = [
  {"date": "2026-11-17", "pillar": "innovation", "href": L("https://open.spotify.com/episode/4pHjVYv66DU6z8VkvGgE0r", "https://open.spotify.com/episode/55SRP1i6FX0zPcmSJy3oB7", "https://open.spotify.com/episode/3t42lVkoaP2RXIwghomlJr"),
   "h": L("New podcast episode: UEFA's war against FIFA President Infantino", "Nouvel épisode du podcast : la guerre de l'UEFA contre le président de la FIFA, Infantino", "Kipindi kipya cha podikasti: Vita vya UEFA dhidi ya Rais wa FIFA Infantino"),
   "p": L("Deep Dive Into Soccer on the fight between UEFA and FIFA's president, in English, French, Kiswahili and Portuguese.", "Deep Dive Into Soccer sur le bras de fer entre l'UEFA et le président de la FIFA, en anglais, français, kiswahili et portugais.", "Deep Dive Into Soccer kuhusu mvutano kati ya UEFA na rais wa FIFA, kwa Kiingereza, Kifaransa, Kiswahili na Kireno.")},
- {"date": "2026-11-17", "pillar": "advisory", "href": "https://afritech-advisory.github.io/afritech-sports-cv-desk/scouts/alen-suljic/",
+ {"date": "2026-11-17", "pillar": "advisory", "href": "https://afritechsports.github.io/cv-desk/scouts/alen-suljic/",
   "h": L("Our first Scout CV is live", "Notre premier CV de recruteur est en ligne", "CV yetu ya kwanza ya Mtafuta Vipaji iko hewani"),
   "p": L("Alen Suljić's Scout CV on our CV Desk, in English and French on the same page.", "Le CV de recruteur d'Alen Suljić sur notre CV Desk, en anglais et en français sur la même page.", "CV ya Mtafuta Vipaji ya Alen Suljić kwenye CV Desk yetu, kwa Kiingereza na Kifaransa kwenye ukurasa mmoja.")},
- {"date": "2026-11-16", "pillar": "advisory", "href": "https://afritech-advisory.github.io/afritech-sports-cv-desk/",
+ {"date": "2026-11-16", "pillar": "advisory", "href": "https://afritechsports.github.io/cv-desk/",
   "h": L("Our CV Desk now has four desks", "Notre CV Desk compte désormais quatre espaces", "CV Desk yetu sasa ina madawati manne"),
   "p": L("Players, coaches, scouts and football data analysts each have their own desk to build a CV with us.", "Joueurs, entraîneurs, recruteurs et analystes de données ont chacun leur espace pour créer leur CV avec nous.", "Wachezaji, makocha, watafuta vipaji na wachambuzi wa takwimu za soka kila mmoja ana dawati lake la kutengeneza CV pamoja nasi.")},
  {"date": "2026-11-16", "pillar": "advisory", "href": "advisory/#education",

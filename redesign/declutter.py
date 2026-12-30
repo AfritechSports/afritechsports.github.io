@@ -137,8 +137,8 @@ ADV_ROWS = [
   ['services', 'first-move']),
 ]
 # Latest films (Andrew, 23 Dec 2026: "the new videos have to go up"): first thing in Proof, newest first.
-CVB = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/mohammed-bajaber/'
-CVJ = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/juma-abushiri/'
+CVB = 'https://afritechsports.github.io/cv-desk/mohammed-bajaber/'
+CVJ = 'https://afritechsports.github.io/cv-desk/juma-abushiri/'
 FILMS = [
  ('2026-12-30', '../assets/media/as-far-sundowns-film-en.mp4', 'as-far-sundowns-film.webp', 'Afritech Sports coaching film: AS FAR 3, Mamelodi Sundowns 1, CAF Women’s Champions League final',
   ('Coaching film · 6:07', 'Film de coaching · 6:07', 'Filamu ya ukocha · 6:07', 'Filme de treino · 6:07'),

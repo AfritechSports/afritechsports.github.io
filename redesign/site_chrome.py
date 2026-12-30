@@ -19,7 +19,7 @@ ITEMS = [
 ]
 DESKS = [('https://afritech-advisory.github.io/afritech-matchiq/', 'MatchIQ'),
          (DESK, ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Central do Torneio')),
-         ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'))]
+         ('https://afritechsports.github.io/cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'))]
 
 # v7 (4 Dec 2026, gate 6D): one menu bar on every page. Home · What we do ▾ · Our desks ▾ · News · About · language ▾ · Talk to us.
 # Phones get the same groups in the Menu panel. Services link straight to their section on the pillar page.
@@ -52,7 +52,7 @@ DESK_LIST = [
   ('Every match of Africa’s ten at the U-17 World Cup', 'Chaque match des dix nations africaines au Mondial U-17', 'Kila mechi ya timu kumi za Afrika kwenye Kombe la Dunia U-17', 'Cada jogo das dez seleções africanas na Copa Sub-17')),
  (DESK + 'hnl-juniori/', ('1. HNL Juniori Desk', 'Desk 1. HNL Juniori', 'Dawati la 1. HNL Juniori', 'Central da 1. HNL Juniori'),
   ('Croatia’s under-19 league: table, results and every club', 'Le championnat croate des moins de 19 ans : classement, résultats et chaque club', 'Ligi ya Kroatia ya chini ya miaka 19: msimamo, matokeo na kila klabu', 'A liga croata sub-19: classificação, resultados e todos os clubes')),
- ('https://afritech-advisory.github.io/afritech-sports-cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'),
+ ('https://afritechsports.github.io/cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'),
   ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
  ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
   ('Match analysis you can open on a phone', 'Analyse de match à ouvrir sur téléphone', 'Uchambuzi wa mechi unaofunguka kwenye simu', 'Análise de jogo para abrir no celular')),

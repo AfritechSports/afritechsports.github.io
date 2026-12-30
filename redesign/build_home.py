@@ -39,7 +39,7 @@ foot = re.search(r'<footer class="foot">.*?</footer>', src, re.S).group(0)
 DESK = 'https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/'
 MIQ_URL = 'https://afritech-advisory.github.io/afritech-matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
 MIQ = 'https://afritech-advisory.github.io/afritech-matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
-CVD = 'https://afritech-advisory.github.io/afritech-sports-cv-desk/'
+CVD = 'https://afritechsports.github.io/cv-desk/'
 
 # live pill in header
 live = f'<a class="live" href="{DESK}qatar-u17-2026/" target="_blank" rel="noopener"><i></i>' + t('Live: U-17 Tournament Desk', 'En direct : Desk U-17', 'Moja kwa moja: Dawati la U-17', 'Ao vivo: Central Sub-17') + '</a>'
@@ -61,7 +61,7 @@ PROJ = [
       lab=('Video analysis','Analyse vidéo','Uchambuzi wa video','Análise de vídeo'),
       h=('Kenya 1–2 South Africa','Kenya 1–2 Afrique du Sud','Kenya 1–2 Afrika Kusini','Quênia 1–2 África do Sul'),
       p=('Post-match coaching review with tactical reconstruction and xT.','Revue d’après-match avec reconstruction tactique et xT.','Mapitio ya kocha baada ya mechi, na uundaji upya wa mbinu na xT.','Revisão pós-jogo com reconstrução tática e xT.')),
- dict(k='dossier', href='https://afritech-advisory.github.io/afritech-sports-cv-desk/scouts/alen-suljic/#verified', d='assets/work/dossier-desktop.webp', m='assets/work/dossier-phone.webp',
+ dict(k='dossier', href='https://afritechsports.github.io/cv-desk/scouts/alen-suljic/#verified', d='assets/work/dossier-desktop.webp', m='assets/work/dossier-phone.webp',
       lab=('Scouting dossier','Dossier de recrutement','Ripoti ya uskauti','Dossiê de scouting'),
       h=('Scouting dossiers','Dossiers de recrutement','Ripoti za uskauti','Dossiês de scouting'),
       p=('One player, eleven checks, one clear verdict a club or agent can act on.','Un joueur, onze vérifications, un avis clair pour agir.','Mchezaji mmoja, ukaguzi kumi na moja, uamuzi mmoja wa wazi.','Um jogador, onze verificações, uma recomendação clara.')),

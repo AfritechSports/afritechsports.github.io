@@ -58,6 +58,13 @@ In his words: "Always the new info needs to be on top and the rest descending in
 - One registration form for everybody, coaches included: https://afritechsports.github.io/course/#register (Andrew, 28 Dec 2026). No separate coach form.
 - To see the site as of another day: `AFTS_TODAY=2027-01-05 python3 build.py`.
 
+## The desks run from this website (Andrew, 30 Dec 2026)
+In his words: "everything that includes the desks should all be on and run from the main website", then "Move the CV Desk first, then the rest".
+- The CV Desk is live at https://afritechsports.github.io/cv-desk/, the `cv-desk/` folder on `main`. Its pages are made in Afritech-Advisory/afritech-sports-cv-desk (branch `source`, `tools/publish.py`), never edited here.
+- Copying `out/` onto `main` leaves `cv-desk/` as it is. Never delete that folder.
+- The old address forwards page by page and stays up for good. Every new link uses the new address.
+- One GitHub Pages site holds 1 GB. Measure `main` before moving the next desk.
+
 ## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
 In his words: "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section. All desks get equal treatment across board and should be easy to find and not buried somewhere in and on the website."
 - One desk list, same order and wording on every Afritech site and in every language: Intercontinental Cup Desk · U-17 Tournament Desk · 1. HNL Juniori Desk · CV Desk · MatchIQ. It lives in the home site's DESK_LIST (redesign/site_chrome.py) and in DESKS in each shared bar (Tournament Desk src/sitebar.py, CV Desk tools/sitebar.py, MatchIQ assets/sitebar.py). A new desk goes into all four in the same session.
