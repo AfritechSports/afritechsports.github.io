@@ -9,7 +9,7 @@ Every text carries en, fr, sw, pt (Croatian comes from hr.py; a missing one stop
 import datetime as dt
 import os
 
-DESK = "https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/"
+DESK = "https://afritechsports.github.io/tournament-desk/"
 
 LIVE_BAR = "course"          # <- the one line to change for the next event
 
