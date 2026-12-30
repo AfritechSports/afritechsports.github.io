@@ -1175,6 +1175,10 @@ a.pilot-photo img{width:100%;height:auto;max-height:none;border:1px solid var(--
 .vl-row button[aria-pressed=true]{background:#006CD2;border-color:#006CD2;color:#fff}
 .vl-row button:focus-visible{outline:3px solid #0059AD;outline-offset:2px}
 .vframe.portrait .lbl~.sound,.vframe.portrait .sound{top:52px}
+/* MatchIQ film: the sound button sits under the film title, and the film, its languages and its text stay together */
+.miq-film .vframe.portrait .sound{top:35%;white-space:nowrap}
+.miq-film .vframe.portrait{margin:0 auto}
+.miq-film .film-credit{margin-top:14px}
 .film-credit{font:500 16px/1.5 "Mont",system-ui,sans-serif;color:#4A5670;text-align:center;max-width:440px;margin:8px auto 0}
 @media (min-width:980px){.va .va-film{position:sticky;top:140px}.va .va-film .vframe{position:relative;top:auto}}
 
