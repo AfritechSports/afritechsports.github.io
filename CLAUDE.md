@@ -61,9 +61,11 @@ In his words: "Always the new info needs to be on top and the rest descending in
 ## The desks run from this website (Andrew, 30 Dec 2026)
 In his words: "everything that includes the desks should all be on and run from the main website", then "Move the CV Desk first, then the rest".
 - The CV Desk is live at https://afritechsports.github.io/cv-desk/, the `cv-desk/` folder on `main`. Its pages are made in Afritech-Advisory/afritech-sports-cv-desk (branch `source`, `tools/publish.py`), never edited here.
+- The Tournament Desk (Intercontinental Cup, U-17 and 1. HNL Juniori desks, league tables, phone app) is at https://afritechsports.github.io/tournament-desk/ and MatchIQ at https://afritechsports.github.io/matchiq/. Each has its own repository under AfritechSports, Andrew's pick on 30 Dec 2026, because of its films. Pages there are made and changed in that repository.
+- Never add a page or folder called `tournament-desk` or `matchiq` here: it would clash with those addresses.
 - Copying `out/` onto `main` leaves `cv-desk/` as it is. Never delete that folder.
-- The old address forwards page by page and stays up for good. Every new link uses the new address.
-- One GitHub Pages site holds 1 GB. Measure `main` before moving the next desk.
+- The old addresses forward page by page and stay up for good. Every new link uses the new address.
+- One GitHub Pages site holds 1 GB. Measure `main` before adding films.
 
 ## Every desk, equal and easy to find (Andrew, 16 Dec 2026)
 In his words: "HNL Juniori desk should be added to all the appropriate language pages not just the Croatian section. All desks get equal treatment across board and should be easy to find and not buried somewhere in and on the website."

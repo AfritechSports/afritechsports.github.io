@@ -7,7 +7,7 @@ R = pathlib.Path(os.environ.get("SITE_OUT", str(pathlib.Path(__file__).resolve()
 L = ['en', 'fr', 'sw', 'pt']
 def t(*a, tag='span'):
     return ''.join(f'<{tag} class="t t-{k}" lang="{k}">{v}</{tag}>' for k, v in zip(L, a))
-DESK = 'https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/'
+DESK = 'https://afritechsports.github.io/tournament-desk/'
 sys.path.insert(1, str(pathlib.Path(__file__).resolve().parent.parent))
 from now import BARS, LIVE_BAR, GONE, is_on, until_attr
 ITEMS = [
@@ -17,7 +17,7 @@ ITEMS = [
  ('innovation/', ('Innovation', 'Innovation', 'Ubunifu', 'Inovação')),
  ('about/', ('About us', 'À propos', 'Kuhusu sisi', 'Sobre nós')),
 ]
-DESKS = [('https://afritech-advisory.github.io/afritech-matchiq/', 'MatchIQ'),
+DESKS = [('https://afritechsports.github.io/matchiq/', 'MatchIQ'),
          (DESK, ('Tournament Desk', 'Desk Tournoi', 'Dawati la Mashindano', 'Central do Torneio')),
          ('https://afritechsports.github.io/cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'))]
 
@@ -54,7 +54,7 @@ DESK_LIST = [
   ('Croatia’s under-19 league: table, results and every club', 'Le championnat croate des moins de 19 ans : classement, résultats et chaque club', 'Ligi ya Kroatia ya chini ya miaka 19: msimamo, matokeo na kila klabu', 'A liga croata sub-19: classificação, resultados e todos os clubes')),
  ('https://afritechsports.github.io/cv-desk/', ('CV Desk', 'Bureau CV', 'Dawati la CV', 'Central de CV'),
   ('Football CVs for players, coaches, scouts and analysts', 'CV football pour joueurs, entraîneurs, recruteurs et analystes', 'CV za soka kwa wachezaji, makocha, maskauti na wachambuzi', 'Currículos para jogadores, técnicos, olheiros e analistas')),
- ('https://afritech-advisory.github.io/afritech-matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
+ ('https://afritechsports.github.io/matchiq/', ('MatchIQ', 'MatchIQ', 'MatchIQ', 'MatchIQ'),
   ('Match analysis you can open on a phone', 'Analyse de match à ouvrir sur téléphone', 'Uchambuzi wa mechi unaofunguka kwenye simu', 'Análise de jogo para abrir no celular')),
 ]
 LANG_NAMES = [('en', 'English'), ('fr', 'Français'), ('sw', 'Kiswahili'), ('pt', 'Português')]

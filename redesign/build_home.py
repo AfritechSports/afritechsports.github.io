@@ -36,9 +36,9 @@ header = src[src.index('<header class="top'):src.index('<main>')]
 tail = src[src.index('<div class="modal" id="picker"'):]
 foot = re.search(r'<footer class="foot">.*?</footer>', src, re.S).group(0)
 
-DESK = 'https://afritech-advisory.github.io/Afritech-Advisory-afritech-tournament-desk/'
-MIQ_URL = 'https://afritech-advisory.github.io/afritech-matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
-MIQ = 'https://afritech-advisory.github.io/afritech-matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
+DESK = 'https://afritechsports.github.io/tournament-desk/'
+MIQ_URL = 'https://afritechsports.github.io/matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
+MIQ = 'https://afritechsports.github.io/matchiq/matches/2026-11-07-japan-nigeria-u17w-final/'
 CVD = 'https://afritechsports.github.io/cv-desk/'
 
 # live pill in header
@@ -311,7 +311,7 @@ miq = f"""<section class="sx" id="matchiq"><div class="in"><div class="miq"><div
 <h2>{t('Every match has answers. We <em>find</em> them.', 'Chaque match a ses réponses. Nous les <em>trouvons.</em>', 'Kila mechi ina majibu. <em>Tunayapata.</em>', 'Toda partida tem respostas. Nós as <em>encontramos.</em>')}</h2>
 {tp('Every match we analyse becomes one MatchIQ file: replay, tactics and the moments that changed the game. It opens on any phone.', 'Chaque match analysé devient un fichier MatchIQ : replay, tactique et moments décisifs. Il s’ouvre sur tout téléphone.', 'Kila mechi tunayochambua inakuwa faili moja la MatchIQ: marudio, mbinu na matukio yaliyobadilisha mchezo. Linafunguka kwenye simu yoyote.', 'Cada partida analisada vira um arquivo MatchIQ: replay, tática e os lances que mudaram o jogo. Abre em qualquer celular.')}
 <div class="miq-f"><div><b>{t('Replay', 'Replay', 'Marudio', 'Replay')}</b>{t('real speed and freeze-frame', 'vitesse réelle et arrêt sur image', 'kasi halisi na picha iliyosimamishwa', 'velocidade real e quadro congelado')}</div><div><b>{t('Reconstruction', 'Reconstruction', 'Uundaji upya', 'Reconstrução')}</b>{t('runs, passes, danger and shots on one pitch', 'courses, passes, danger et tirs sur un seul terrain', 'mbio, pasi, hatari na mashuti kwenye uwanja mmoja', 'corridas, passes, perigo e finalizações em um só campo')}</div><div><b>{t('Your language', 'Votre langue', 'Lugha yako', 'Seu idioma')}</b>{t('English, French, Kiswahili, Portuguese and Croatian', 'anglais, français, kiswahili, portugais et croate', 'Kiingereza, Kifaransa, Kiswahili, Kireno na Kikroeshia', 'inglês, francês, suaíli, português e croata')}</div></div>
-<div class="acts"><a class="btn go1" href="https://afritech-advisory.github.io/afritech-matchiq/" target="_blank" rel="noopener">{t('Open the MatchIQ library', 'Ouvrir la bibliothèque MatchIQ', 'Fungua maktaba ya MatchIQ', 'Abrir a biblioteca MatchIQ')} {arrow}</a><button type="button" class="btn ghost" data-pick="club" data-topic='{topic("MatchIQ","MatchIQ","MatchIQ","MatchIQ")}'>{t('Send us your last match', 'Envoyez-nous votre dernier match', 'Tutumie mechi yako ya mwisho', 'Envie sua última partida')}</button></div>
+<div class="acts"><a class="btn go1" href="https://afritechsports.github.io/matchiq/" target="_blank" rel="noopener">{t('Open the MatchIQ library', 'Ouvrir la bibliothèque MatchIQ', 'Fungua maktaba ya MatchIQ', 'Abrir a biblioteca MatchIQ')} {arrow}</a><button type="button" class="btn ghost" data-pick="club" data-topic='{topic("MatchIQ","MatchIQ","MatchIQ","MatchIQ")}'>{t('Send us your last match', 'Envoyez-nous votre dernier match', 'Tutumie mechi yako ya mwisho', 'Envie sua última partida')}</button></div>
 </div></div></div></section>"""
 
 va_types = [('Post-match coaching review','Revue d’après-match pour le staff','Mapitio ya kocha baada ya mechi','Revisão pós-jogo para a comissão',"Possession, shots and the moments that decided it, cut for Monday's session.","Possession, tirs et moments décisifs, montés pour la séance du lundi.","Umiliki wa mpira, mashuti na matukio yaliyoamua mechi, kwa mazoezi ya Jumatatu.","Posse, finalizações e os lances decisivos, editados para o treino de segunda."),
