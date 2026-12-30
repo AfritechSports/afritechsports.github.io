@@ -32,3 +32,4 @@ Disallow: /
 User-agent: *
 Allow: /
 Sitemap: https://afritechsports.github.io/sitemap.xml
+Sitemap: https://afritechsports.github.io/cv-desk/sitemap.xml
