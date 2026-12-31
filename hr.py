@@ -877,7 +877,7 @@ HR = {
 'Top speed (km/h)': 'Najveća brzina (km/h)',
 'Ball touches, left / right foot': 'Dodiri lopte, lijeva / desna noga',
 'Max kicking power (kg)': 'Najveća snaga udarca (kg)',
-'He played the full 90 minutes against Lokomotiva and the first 56 against Osijek. The sensor recorded 7 min 57 s of the Osijek match, so that column covers only part of it.': 'Protiv Lokomotive igrao je svih 90 minuta, a protiv Osijeka prvih 56. Senzor je zabilježio 7 min 57 s utakmice s Osijekom, pa taj stupac pokriva samo dio utakmice.',
+'He played the full 90 minutes against Lokomotiva and the first 55 against Osijek. The sensor recorded 7 min 57 s of the Osijek match, so that column covers only part of it.': 'Protiv Lokomotive igrao je svih 90 minuta, a protiv Osijeka prvih 55. Senzor je zabilježio 7 min 57 s utakmice s Osijekom, pa taj stupac pokriva samo dio utakmice.',
 "Anwar Suljić's smart shin guard report, NK Trnje 2-1 NK Lokomotiva, 28 November 2026": 'Izvještaj pametnih štitnika Anwara Suljića, NK Trnje 2:1 NK Lokomotiva, 28. studenoga 2026.',
 "Anwar Suljić's smart shin guard report, NK Trnje 2-0 NK Osijek, 6 December 2026": 'Izvještaj pametnih štitnika Anwara Suljića, NK Trnje 2:0 NK Osijek, 6. prosinca 2026.',
 'See his GPS/EPTS tab on the CV Desk': 'Pogledajte njegovu karticu GPS/EPTS na CV Desku',

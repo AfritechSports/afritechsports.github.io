@@ -232,7 +232,7 @@ PT = {
 'Top speed (km/h)': 'Velocidade máxima (km/h)',
 'Ball touches, left / right foot': 'Toques na bola, pé esquerdo / direito',
 'Max kicking power (kg)': 'Força máxima do chute (kg)',
-'He played the full 90 minutes against Lokomotiva and the first 56 against Osijek. The sensor recorded 7 min 57 s of the Osijek match, so that column covers only part of it.': 'Ele jogou os 90 minutos contra o Lokomotiva e os primeiros 56 contra o Osijek. O sensor registrou 7 min 57 s do jogo contra o Osijek, então essa coluna cobre só parte da partida.',
+'He played the full 90 minutes against Lokomotiva and the first 55 against Osijek. The sensor recorded 7 min 57 s of the Osijek match, so that column covers only part of it.': 'Ele jogou os 90 minutos contra o Lokomotiva e os primeiros 55 contra o Osijek. O sensor registrou 7 min 57 s do jogo contra o Osijek, então essa coluna cobre só parte da partida.',
 "Anwar Suljić's smart shin guard report, NK Trnje 2-1 NK Lokomotiva, 28 November 2026": 'Relatório das caneleiras inteligentes de Anwar Suljić, NK Trnje 2-1 NK Lokomotiva, 28 de novembro de 2026',
 "Anwar Suljić's smart shin guard report, NK Trnje 2-0 NK Osijek, 6 December 2026": 'Relatório das caneleiras inteligentes de Anwar Suljić, NK Trnje 2-0 NK Osijek, 6 de dezembro de 2026',
 'See his GPS/EPTS tab on the CV Desk': 'Veja a aba GPS/EPTS dele na Central de CV',
