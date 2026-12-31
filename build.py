@@ -563,6 +563,12 @@ def build_payment():
 <div class="cdone" id="cpay-ok" hidden tabindex="-1"><div data-ok="p"><h2>{tri(P["ok_ph"])}</h2><p>{tri(P["ok_pp"])}</p></div><div data-ok="d" hidden><h2>{tri(P["ok_dh"])}</h2><p>{tri(P["ok_dp"])}</p></div>
 <dl class="pnums"><div><dt>{tri(P["ref"])}</dt><dd data-n="ref"></dd></div><div><dt>{tri(P["for"])}</dt><dd>{"".join(f'<span data-for="{v}" hidden>{tri(t)}</span>' for v, t in P["parts"])}</dd></div><div><dt>{tri(P["amt"])}</dt><dd data-n="amt"></dd></div></dl>
 <div class="acts"><a class="btn ghost" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have a question about my course fee.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
+    steps = lambda k: "".join(f"<li>{tri(x)}</li>" for x in P[k])
+    side = f"""<aside class="pside" id="cpay-side"><h2>{tri(P["side"])}</h2>
+<dl data-s="fees">{"".join(f"<div><dt>{tri(a)}</dt><dd>{v}</dd></div>" for a, v in R["fees"][:3])}</dl>
+<dl data-s="mine" hidden><div><dt>{tri(P["yourfee"])}</dt><dd data-amt="all"></dd></div><div class="pnow"><dt>{tri(P["now"])}</dt><dd data-s="now"></dd></div><div data-s="left"><dt>{tri(P["later"])}</dt><dd data-amt="second"></dd></div></dl>
+<dl>{"".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in P["keys"][:2])}</dl>
+<div data-s="next" hidden><h3>{tri(P["next"])}</h3><ol data-s="p">{steps("next_p")}</ol><ol data-s="d" hidden>{steps("next_d")}</ol></div></aside>"""
     js = r"""<script>(function(){var f=document.getElementById('cpay');if(!f)return;var C=%s,AF=C.af,q=function(s,r){return(r||f).querySelector(s)},qa=function(s,r){return[].slice.call((r||f).querySelectorAll(s))};
 var el=f.elements,more=q('.pmore'),busy=false,code0=0;
 var lang=function(){return(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2)};
@@ -577,11 +583,12 @@ var ref=function(){var h=0x811c9dc5;new TextEncoder().encode(val('email').toLowe
 var method=function(){return region()==='KE'?pick('method'):'bank'},wants=function(){return method()==='bank'&&pick('have')==='no'};
 var show=function(e,on){if(e)e.hidden=!on};
 var paint=function(){var r=region(),ok=!!(r&&val('name')&&mail()),m=method(),w=wants(),p=pick('part');
-show(q('.pfee'),!!r);show(more,ok);show(q('.pfill'),!ok);qa('[data-amt]').forEach(function(e){e.textContent=money(e.getAttribute('data-amt'))});
+show(q('.pfee'),!!r);show(more,ok);show(q('.pfill'),!ok);qa('#pay [data-amt]',document).forEach(function(e){e.textContent=money(e.getAttribute('data-amt'))});
 show(q('input[value=mpesa]').closest('.rb'),r==='KE');if(r&&r!=='KE')q('input[value=bank]').checked=true;
 qa('[data-panel]').forEach(function(e){show(e,e.getAttribute('data-panel')===m)});show(q('[data-have]'),w);show(q('.pcode'),!w);
 qa('[data-code]').forEach(function(e){show(e,e.getAttribute('data-code')===m)});
 qa('[data-b]').forEach(function(e){var b=e.getAttribute('data-b');show(e,busy?b==='s':b===(w?'d':'p'))});
+var S=function(k){return document.querySelector('#cpay-side [data-s='+k+']')};show(S('fees'),!r);show(S('mine'),!!r);show(S('next'),!!r);S('now').textContent=money(p);show(S('left'),p==='first');show(S('p'),!w);show(S('d'),w);
 if(ok){var ac=q('[data-n=acc]');if(ac)ac.textContent=C.acc.replace('{ref}',ref());q('[data-n=amt]').textContent=money(p)}};
 var clear=function(){qa('.err,.pfail').forEach(function(e){e.hidden=true;e.style.display=''})};
 var err=function(n){var e=q('[data-e="'+n+'"]');e.hidden=false;e.style.display='block';e.scrollIntoView({block:'center'})};
@@ -605,15 +612,16 @@ var stop=window.AbortController?new AbortController():null,tm=setTimeout(functio
 fetch(C.hook,{method:'POST',body:b,signal:stop?stop.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;end();
 var d=document.getElementById('cpay-ok');q('[data-n=ref]',d).textContent=rf;q('[data-n=amt]',d).textContent=am;show(q('[data-ok=p]',d),!w);show(q('[data-ok=d]',d),w);qa('[data-for]',d).forEach(function(s){show(s,s.getAttribute('data-for')===p)});
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/payment-'+(w?'details':'code'),title:'Course payment',event:true})}catch(x){}
-f.hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'instant'})}).catch(function(){clearTimeout(tm);bad()})});
+f.hidden=true;document.getElementById('cpay-side').hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'instant'})}).catch(function(){clearTimeout(tm);bad()})});
 fill();try{var s=JSON.parse(sessionStorage.getItem('ffa')||'null');if(s){el.name.value=s.name||'';el.email.value=s.email||'';['en',lang()].forEach(function(l){var n=names(l);C.all.forEach(function(c){if(!el.cc.value&&norm(n(c))===norm(s.country))el.cc.value=c})})}}catch(x){}
 paint();addEventListener('pageshow',function(){setTimeout(paint,0)})})();</script>""" % json.dumps({"hook": PAY["hook"], "wa": WA, "acc": PAY["account"], "fees": fees, "af": AFRICA, "all": AFRICA + WORLD,
         "choose": dict(P["choose"], hr="Odaberite državu")}, ensure_ascii=False)
     b = f"""<section class="sx band-mint course cpage" id="pay"><div class="in">
-<div class="cp-top">{course_logos("../")}<p class="kick">{tri(R["kick"])}</p><h1>{tri(P["h1"])}</h1><p class="lead">{tri(P["lead"])}</p>
-<dl class="ckeys">{keys}</dl><p class="cnote">{tri(P["notreg"])} <a href="../course/#register">{tri(P["notreg_a"])}</a></p></div>
-<div class="crs-r">{form}</div>
+<div class="cp-top"><div class="duo solo"><img class="duo-a" src="../assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports Technology and Innovation Group Limited"></div><div><p class="kick">{tri({k: v.split(" · ")[0] for k, v in R["kick"].items()})}</p><h1>{tri(P["h1"])}</h1><p class="lead">{tri(P["lead"])}</p>
+<dl class="ckeys">{keys}</dl><p class="cnote">{tri(P["notreg"])} <a href="../course/#register">{tri(P["notreg_a"])}</a></p></div></div>
+<div class="crs-r"><div class="pgrid"><div>{form}</div>{side}</div></div>
 <p class="cnote"><a href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I would like to pay the course fee for several people.")}" target="_blank" rel="noopener">{tri(P["club"])}</a></p>
+<div class="pjoint"><img class="pj-a" src="../assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports" loading="lazy"><p>{tri(P["joint"])}</p><img class="pj-f" src="../assets/img/footlab-logo.webp" width="831" height="239" alt="FootLab" loading="lazy"></div>
 </div></section>{js}"""
     h = page("course-payment/", P["title"], P["desc"], b, "../", "innovation").replace("assets/img/share.jpg", "assets/img/share-course.jpg")
     write("course-payment/index.html", h.replace('content="noai, noimageai"', 'content="noindex, noai, noimageai"', 1))

@@ -1750,6 +1750,18 @@ PAYP = {
  "ok_dp": L("Use your reference when you pay, so we know the money is from you.", "Indiquez votre référence lors du paiement, pour que nous sachions que l'argent vient de vous.", "Tumia kumbukumbu yako unapolipa, ili tujue malipo ni yako.", "Use sua referência ao pagar, para sabermos que o dinheiro é seu."),
  "ref": L("Your reference", "Votre référence", "Kumbukumbu yako", "Sua referência"),
  "for": L("Paying for", "Objet", "Malipo ya", "Referente a"),
+ # the summary beside the form on a computer, and the footer line under it
+ "side": L("Your payment", "Votre paiement", "Malipo yako", "Seu pagamento"),
+ "now": L("Paying now", "À payer maintenant", "Unalipa sasa", "Pagando agora"),
+ "later": L("Left to pay", "Reste à payer", "Kiasi kitakachobaki", "Falta pagar"),
+ "next": L("What happens next", "La suite", "Kinachofuata", "O que acontece depois"),
+ "next_p": [L("We check that the money has arrived.", "Nous vérifions que l'argent est arrivé.", "Tunahakikisha malipo yamefika.", "Conferimos se o dinheiro chegou."),
+            L("Your receipt comes by email.", "Votre reçu arrive par e-mail.", "Risiti yako inakuja kwa barua pepe.", "Seu recibo chega por e-mail."),
+            L("We send your joining link by WhatsApp and email.", "Nous vous envoyons votre lien de connexion par WhatsApp et par e-mail.", "Tunakutumia kiungo cha kujiunga kwa WhatsApp na barua pepe.", "Enviamos o link de acesso por WhatsApp e e-mail.")],
+ "next_d": [L("We email you the bank details and your reference.", "Nous vous envoyons par e-mail les coordonnées bancaires et votre référence.", "Tunakutumia maelezo ya benki na kumbukumbu yako kwa barua pepe.", "Enviamos por e-mail os dados bancários e a sua referência."),
+            L("You pay, then send us the bank’s reference on this page.", "Vous payez, puis vous nous envoyez la référence de la banque sur cette page.", "Unalipa, kisha unatutumia kumbukumbu ya benki kwenye ukurasa huu.", "Você paga e nos envia a referência do banco nesta página."),
+            L("Once the money arrives, your receipt comes by email.", "Dès réception de l'argent, votre reçu arrive par e-mail.", "Malipo yakifika, risiti yako inakuja kwa barua pepe.", "Quando o dinheiro chegar, seu recibo vai por e-mail.")],
+ "joint": L("A joint course conducted by Afritech Sports and FootLab", "Une formation organisée conjointement par Afritech Sports et FootLab", "Kozi inayoendeshwa kwa pamoja na Afritech Sports na FootLab", "Um curso realizado em conjunto pela Afritech Sports e pela FootLab"),
  # /course/ and Privacy, only while the page is on
  "c_pay": L("Register first, then pay on the next page: all of it, or half before 11 January 2027 and the rest by 1 February 2027.",
             "Inscrivez-vous d'abord, puis payez sur la page suivante : la totalité, ou une moitié avant le 11 janvier 2027 et le reste au plus tard le 1er février 2027.",

@@ -52,6 +52,17 @@ async def main():
         check("done panel", (await pg.inner_text("#cpay-ok [data-n=ref]"), await pg.inner_text("#cpay-ok [data-n=amt]")), ("FFAF3JZN", "KES 25,000"))
         await shot(pg, "3-kenya-sent"); await ctx.close()
 
+        # the summary beside the form, on a computer
+        ctx, pg, sent = await fresh(1280)
+        side = lambda: pg.evaluate("[...document.querySelectorAll('#cpay-side dd,#cpay-side li')].filter(e=>e.offsetParent).map(e=>e.innerText)")
+        check("summary before a country: three fees", (await side())[:3], ["KES 50,000", "US$390", "US$490"])
+        check("no next steps before a country", await pg.is_visible("#cpay-side ol"), False)
+        check("FootLab only in the joint-course line", "footlab" in (await pg.inner_text(".cp-top")).lower(), False)
+        await who(pg, "KE"); check("summary, first half", (await side())[:3], ["KES 50,000", "KES 25,000", "KES 25,000"])
+        await pg.check("input[name=part][value=all]"); check("summary, all of it", (await side())[:3], ["KES 50,000", "KES 50,000", "Before 11 January 2027"])
+        await pg.select_option("[name=cc]", "GH"); check("summary, bank steps", (await side())[-3], "We email you the bank details and your reference.")
+        await pg.click("[type=submit]"); await pg.wait_for_selector("#cpay-ok:not([hidden])"); check("summary gone once sent", await pg.is_visible("#cpay-side"), False); await ctx.close()
+
         # rest of Africa: bank only
         ctx, pg, sent = await fresh()
         await who(pg, "GH")
