@@ -655,4 +655,7 @@ if __name__ == "__main__":
     # Newest first (Andrew, 23 Dec 2026): a dated list out of order, or an item with no date, stops the build
     if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/newest_first_check.py"), OUT]).returncode:
         sys.exit("Build stopped: a dated list is not newest first, or an item has no date.")
+    # Internal wording (Andrew, 31 Dec 2026): none of our own working words on a page a customer can open
+    if subprocess.run([sys.executable, os.path.join(ROOT, "scripts/internal_wording_check.py"), OUT]).returncode:
+        sys.exit("Build stopped: internal wording on a page a customer can open.")
     print("built")
