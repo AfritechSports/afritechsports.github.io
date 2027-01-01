@@ -570,7 +570,7 @@ def build_payment():
 <dl>{"".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in P["keys"][:2])}</dl>
 <div data-s="next" hidden><h3>{tri(P["next"])}</h3><ol data-s="p">{steps("next_p")}</ol><ol data-s="d" hidden>{steps("next_d")}</ol></div></aside>"""
     js = r"""<script>(function(){var f=document.getElementById('cpay');if(!f)return;var C=%s,AF=C.af,q=function(s,r){return(r||f).querySelector(s)},qa=function(s,r){return[].slice.call((r||f).querySelectorAll(s))};
-var el=f.elements,more=q('.pmore'),busy=false,code0=0;
+var el=f.elements,more=q('.pmore'),busy=false,code0=0,last='',sid='';
 var lang=function(){return(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2)};
 var names=function(l){var a=null,b=null;try{a=new Intl.DisplayNames([l==='pt'?'pt-BR':l],{type:'region',fallback:'none'})}catch(x){}try{b=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}return function(c){var n;try{n=a&&a.of(c)}catch(x){}try{n=n||(b&&b.of(c))}catch(x){}return n||c}};
 var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').replace(/^the /,'').trim()};
@@ -604,12 +604,13 @@ var m=method(),w=wants(),code=val('code').toUpperCase();if(m==='mpesa')code=code
 if(!w&&m==='mpesa'&&!/^[A-Z0-9]{10}$/.test(code))return err(2);if(!w&&m==='bank'&&code.length<4)return err(3);
 var nm=val('name'),em=val('email'),p=pick('part'),rf=ref(),am=money(p),en=names('en')(el.cc.value);
 var b=new URLSearchParams({kind:w?'details':'paid',name:val('name'),email:val('email'),cc:el.cc.value,country:en,part:p,method:m,code:w?'':code,lang:lang(),page:location.pathname});
+var key=[em.toLowerCase(),el.cc.value,p,m,w,code].join('|');if(key!==last){last=key;sid=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}b.set('sid',sid);
 busy=true;q('button[type=submit]').disabled=true;paint();
 var end=function(){busy=false;q('button[type=submit]').disabled=false;paint()};
 var bad=function(){end();var t='Hello Afritech Sports, '+(w?'please send me the bank details for the course fee.':'here is my payment code for the course fee: '+code+'.')+' Name: '+nm+'. Email: '+em+'. Country: '+en+'. Paying for: '+({all:'all of it',first:'first half',second:'second half'})[p]+', '+am+'. Reference: '+rf+'.';
 var x=q('.pfail');q('a',x).href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);x.hidden=false;x.scrollIntoView({block:'center'})};
-var stop=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(stop)stop.abort()},20000);
-fetch(C.hook,{method:'POST',body:b,signal:stop?stop.signal:undefined}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;end();
+var stop=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(stop)stop.abort()},30000);
+fetch(C.hook,{method:'POST',body:b,signal:stop?stop.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){clearTimeout(tm);if(!a||a.saved!==true)throw 0;end();
 var d=document.getElementById('cpay-ok');q('[data-n=ref]',d).textContent=rf;q('[data-n=amt]',d).textContent=am;show(q('[data-ok=p]',d),!w);show(q('[data-ok=d]',d),w);qa('[data-for]',d).forEach(function(s){show(s,s.getAttribute('data-for')===p)});
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/payment-'+(w?'details':'code'),title:'Course payment',event:true})}catch(x){}
 f.hidden=true;document.getElementById('cpay-side').hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'instant'})}).catch(function(){clearTimeout(tm);bad()})});

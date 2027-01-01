@@ -21,7 +21,9 @@ async def guarded_context(browser, **options):
             await route.continue_()
         elif request.method == "POST":
             sent.append({"url": request.url, "fields": dict(parse_qsl(request.post_data or "", keep_blank_values=True))})
-            await route.fulfill(status=200, content_type="text/plain", body="ok", headers={"access-control-allow-origin": "*"})
+            # the payment automation (/sync) answers once the row is in the Sheet; the others answer "ok" straight away
+            sync = urlsplit(request.url).path.endswith("/sync")
+            await route.fulfill(status=200, content_type="application/json" if sync else "text/plain", body='{"saved":true}' if sync else "ok", headers={"access-control-allow-origin": "*"})
         elif host == "wa.me":  # the WhatsApp window: an empty page, so its address can still be read
             await route.fulfill(status=200, content_type="text/html", body="")
         else:

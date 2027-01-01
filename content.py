@@ -1681,7 +1681,7 @@ CREG = {
 # Bank details are never written here or on the page. The fees are CREG["fees"].
 # To switch on: set "on" to True and build. AFTS_PAY=preview builds the page to look at only.
 PAY = {"on": False, "phone": "0723 859 787", "paybill": "", "account": "{ref}",
-       "hook": "https://cloud.activepieces.com/api/v1/webhooks/8nezzr8NfJYbquJqGI37p"}
+       "hook": "https://cloud.activepieces.com/api/v1/webhooks/8nezzr8NfJYbquJqGI37p/sync"}
 PAYP = {
  "title": "Pay your course fee: From Footage to Analyst | Afritech Sports",
  "desc": "For registered learners: pay the first half or all of the From Footage to Analyst course fee.",

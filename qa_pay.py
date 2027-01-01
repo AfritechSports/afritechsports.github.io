@@ -45,6 +45,7 @@ async def main():
         await shot(pg, "2-kenya-mpesa")
         await pg.click("[type=submit]"); check("empty code refused", (await pg.is_visible('[data-e="2"]'), len(sent)), (True, 0))
         await pg.fill("[name=code]", "sab12 cd34e"); await pg.click("[type=submit]"); await pg.wait_for_selector("#cpay-ok:not([hidden])")
+        check("the post carries its own id", len(sent[0]["fields"].pop("sid")) > 10, True)
         check("M-Pesa post", sent, [{"url": PAY["hook"], "fields": dict(kind="paid", name="Test Learner", email="Test@X.org", cc="KE", country="Kenya", part="first", method="mpesa", code="SAB12CD34E", lang="en", page="/course-payment/")}])
         check("the form is gone once sent", await pg.is_visible("#cpay"), False)
         await pg.wait_for_timeout(400)
@@ -95,7 +96,7 @@ async def main():
         await pg.fill("[name=name]", "A"); await pg.press("[name=name]", "Enter"); check("missing details are named", await pg.is_visible('[data-e="1"]'), True)
         gate = asyncio.Event()
         async def slow(r):
-            await gate.wait(); await r.fulfill(status=200, body="ok", headers={"access-control-allow-origin": "*"})
+            await gate.wait(); await r.fulfill(status=200, body='{"saved":true}', headers={"access-control-allow-origin": "*"})
         await ctx.route(PAY["hook"], slow); await who(pg, "KE"); await pg.fill("[name=code]", "SAB12CD34E"); await pg.click("[type=submit]")
         await pg.select_option("[name=cc]", "GB"); await pg.fill("[name=email]", "other@x.org"); gate.set(); await pg.wait_for_selector("#cpay-ok:not([hidden])")
         check("thank-you shows what was sent", (await pg.inner_text("#cpay-ok [data-n=ref]"), await pg.inner_text("#cpay-ok [data-n=amt]")), ("FFAF3JZN", "KES 25,000")); await ctx.close()
@@ -105,14 +106,22 @@ async def main():
         await who(pg, "KE"); await pg.fill("[name=code]", "SAB12CD34E"); await pg.check("input[name=method][value=bank]"); await pg.check("input[name=have][value=yes]")
         check("code emptied", await pg.input_value("[name=code]"), ""); await ctx.close()
 
-        # the automation answers with an error, or nothing: never say thank you
-        for how in ("error", "offline"):
+        # the row wasn't saved, or nobody can tell: never say thank you. Sent again: the same id, so it is saved once.
+        answers = {"error": (500, ""), "not saved": (503, '{"saved":false}'), "says 200, not saved": (200, '{"saved":false}'), "received only": (200, "ok"), "empty 200": (200, "{}"), "no answer in time": (204, ""), "offline": None}
+        for how, ans in answers.items():
             ctx, pg, sent = await fresh()
-            await ctx.route(PAY["hook"], (lambda r: r.fulfill(status=500, body="", headers={"access-control-allow-origin": "*"})) if how == "error" else (lambda r: r.abort()))
+            ids = []
+            async def answer(r):
+                ids.append(urllib.parse.parse_qs(r.request.post_data)["sid"][0])
+                if len(ids) > 1: await r.fulfill(status=200, body='{"saved":true,"again":true}', headers={"access-control-allow-origin": "*"})
+                elif ans: await r.fulfill(status=ans[0], body=ans[1], headers={"access-control-allow-origin": "*"})
+                else: await r.abort()
+            await ctx.route(PAY["hook"], answer)
             await who(pg, "KE"); await pg.fill("[name=code]", "SAB12CD34E"); await pg.click("[type=submit]"); await pg.wait_for_selector(".pfail:not([hidden])")
             href = urllib.parse.unquote(await pg.get_attribute(".pfail a", "href"))
             check(f"{how}: WhatsApp message ready, no thank you", ("SAB12CD34E" in href and "KES 25,000" in href, await pg.is_visible("#cpay-ok")), (True, False))
             if how == "error": await shot(pg, "6-not-sent")
+            await pg.click("[type=submit]"); await pg.wait_for_selector("#cpay-ok:not([hidden])"); check(f"{how}: sent again with the same id", (len(ids), len(set(ids)), len(ids[0]) > 10), (2, 1, True))
             await ctx.close()
 
         # details carried over from the registration form
