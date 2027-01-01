@@ -13,7 +13,8 @@ SITE = "https://afritechsports.github.io/"
 LANGS = ["en", "fr", "sw", "pt", "hr"]
 HREFLANG = {"en": "en", "fr": "fr", "sw": "sw", "pt": "pt-BR", "hr": "hr"}
 OG_LOCALE = {"en": "en_GB", "fr": "fr_FR", "sw": "sw_KE", "pt": "pt_BR", "hr": "hr_HR"}
-PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/"]
+PAGES = ["", "technology/", "advisory/", "innovation/", "about/", "news/", "privacy/", "course/", "course-payment/"]
+NOT_IN_SITEMAP = {"course-payment/"}  # for registered learners only, kept out of search
 
 # title, description per page and language
 META = {
@@ -100,6 +101,13 @@ META = {
         "Oito noites de segunda-feira online com a Afritech Sports e a FootLab, a partir de 11 de janeiro de 2027. Filme, marque e leia um jogo e transforme-o em relatório técnico. Inscrições até 4 de janeiro de 2027."),
  "hr": ("Od snimke do analitičara: prijava na online tečaj video analize nogometa | Afritech Sports",
         "Osam ponedjeljaka navečer online s Afritech Sportsom i FootLabom, od 11. siječnja 2027. Snimite, tagirajte i pročitajte utakmicu te je pretvorite u trenerski izvještaj. Prijave do 4. siječnja 2027."),
+},
+"course-payment/": {
+ "en": ("Pay your course fee: From Footage to Analyst | Afritech Sports", "For registered learners: pay the first half or all of the From Footage to Analyst course fee."),
+ "fr": ("Payer votre formation : From Footage to Analyst | Afritech Sports", "Pour les personnes inscrites : payez la première moitié ou la totalité de la formation From Footage to Analyst."),
+ "sw": ("Lipa ada yako ya kozi: From Footage to Analyst | Afritech Sports", "Kwa waliojisajili: lipa nusu ya kwanza au ada yote ya kozi ya From Footage to Analyst."),
+ "pt": ("Pague o seu curso: From Footage to Analyst | Afritech Sports", "Para quem já se inscreveu: pague a primeira metade ou o valor total do curso From Footage to Analyst."),
+ "hr": ("Platite tečaj: From Footage to Analyst | Afritech Sports", "Za prijavljene polaznike: platite prvu polovicu ili cijeli tečaj From Footage to Analyst."),
 },
 "privacy/": {
  "en": ("Afritech Sports | Privacy", "How Afritech Sports handles visitor details."),
@@ -214,7 +222,7 @@ def apply_langs(out):
     # sitemap: every language address, each listing its alternates
     xs = []
     for page in PAGES:
-        if not os.path.exists(os.path.join(out, page, "index.html")):
+        if page in NOT_IN_SITEMAP or not os.path.exists(os.path.join(out, page, "index.html")):
             continue
         alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(page, l)}"/>' for l in LANGS) + \
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{url(page, "en")}"/>'

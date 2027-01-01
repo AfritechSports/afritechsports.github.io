@@ -16,6 +16,11 @@ LANGS = [("en", "English"), ("fr", "Français"), ("sw", "Kiswahili"), ("pt", "Po
 SHEET_URL = "https://script.google.com/macros/s/AKfycbzneuWkn_1svVc7ty1YP54MT1Z-1tH3ouJGSQBXDKk32prFDXdqNXM5V_5iuCO_MfYHog/exec"
 GOAT = "https://afritechsports.goatcounter.com/count"
 E = html.escape
+# the course fee page (content.py PAY). AFTS_PAY=preview: build it to look at only
+PREVIEW = os.environ.get("AFTS_PAY") == "preview"
+PAY_ON = PREVIEW or PAY["on"]
+if PAY_ON and bool(PAY["phone"]) == bool(PAY["paybill"]):
+    raise SystemExit("Build stopped: the course fee page needs one M-Pesa number, a phone or a paybill (content.py, PAY).")
 
 def ref():
     return "AFTS" + "".join(secrets.choice(string.ascii_uppercase + string.digits) for _ in range(8))
@@ -445,6 +450,7 @@ def build_course():
         return "".join(f'<label class="rb"><input type="radio" name="{name}" value="{E(v)}"{" checked" if first and n == 0 else ""}><span>{tri(t)}</span></label>' for n, (v, t) in enumerate(items))
     def field(key, name, typ="text", req=True, extra=""):
         return f'<label class="cf"><span class="cl">{tri(R[key])}</span><input type="{typ}" name="{name}"{" required" if req else ""} {extra}></label>'
+    paybtn = f'<a class="btn wa" href="../course-payment/">{tri(PAYP["c_btn"])} →</a>' if PAY_ON else ""
     form = f"""<form class="cform" id="creg" novalidate>
 {field("f_name", "name", extra='autocomplete="name" maxlength="80"')}
 {field("f_email", "email", "email", extra='autocomplete="email" maxlength="120"')}
@@ -467,8 +473,8 @@ def build_course():
 <p class="err" role="alert" hidden>{tri(R["err"])}</p>
 <button class="btn wa" type="submit">{tri(R["send"])}</button>
 </form>
-<div class="cdone" id="creg-ok" hidden tabindex="-1"><h3>{tri(R["ok_h"])}</h3><p>{tri(R["ok_p"])}</p>
-<div class="acts"><a class="btn wa" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have just registered for From Footage to Analyst.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
+<div class="cdone" id="creg-ok" hidden tabindex="-1"><h3>{tri(R["ok_h"])}</h3><p>{tri(PAYP["c_ok"] if PAY_ON else R["ok_p"])}</p>
+<div class="acts">{paybtn}<a class="btn {"ghost" if PAY_ON else "wa"}" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have just registered for From Footage to Analyst.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
     cell = lambda x: tri(x) if isinstance(x, dict) else x
     k1, k2 = (f'<span class="clk">{tri(c)}</span>' for c in R["lap_cols"][1:])
     lap = "".join(f"<tr><th scope=row>{tri(a)}</th><td>{k1}{cell(m)}</td><td>{k2}{cell(r)}</td></tr>" for a, m, r in R["lap_rows"])
@@ -485,16 +491,19 @@ var b=new URLSearchParams({ts:new Date().toISOString(),name:g('name'),email:g('e
 role:r('role'),as:r('as'),seats:String(Math.max(1,parseInt(g('seats'),10)||1)),heard:r('heard'),invited:g('invited'),laptop:r('laptop'),fee_ok:'yes',wifi_ok:'yes',power_ok:'yes',footlab_ok:f.elements.footlab_ok.checked?'yes':'no',lang:L,page:location.pathname+(q.get('src')?'?src='+q.get('src'):''),consent:'yes'});
 try{if(!(navigator.sendBeacon&&navigator.sendBeacon(H,b)))fetch(H,{method:'POST',mode:'no-cors',body:b})}catch(x){}
 try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/registered',title:'Course registration',event:true})}catch(x){}
-f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % json.dumps(COURSE_HOOK)
+%s;f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()})})();</script>""" % (json.dumps(COURSE_HOOK),
+        # carries the name, email and country over to the course fee page, in this browser tab only
+        "try{sessionStorage.setItem('ffa',JSON.stringify({name:g('name'),email:g('email'),country:g('country')}))}catch(x){}" if PAY_ON else "")
     # Andrew, 28 Dec 2026: the form and its Register button come last, after the fees and the laptop needs, so nobody
     # registers without having seen them. This replaces the 23 Dec order (form directly under the headline).
     keys = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in ((R["facts"][0][0], R["facts"][0][1]), (R["facts"][1][0], R["when"]), (R["facts"][2][0], R["facts"][2][1])))
     jump = "".join(f'<a href="#{i}">{tri(x)}</a>' for i, x in (("fees", R["fee_h"]), ("modules", C["mods_h"]), ("laptop", R["lap_min"])))
+    payline = f'<p class="cnote"><a href="../course-payment/">{tri(PAYP["c_already"])}</a></p>' if PAY_ON else ""
     b = f"""<section class="sx band-mint course cpage" id="course"><div class="in">
 <div class="cp-top">{course_logos("../")}<p class="kick">{tri(R["kick"])}</p><h1>{tri(C["h"])}</h1><p class="lead">{tri(R["line"])}</p>
 <dl class="ckeys">{keys}</dl><p class="cjump">{jump}</p></div>
 <div class="cp-more"><p class="lead">{tri(R["lead"])}</p><dl class="cfacts">{facts}</dl>
-<div class="cp-two"><div><h2 class="cfee-h" id="fees">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(R["pay"])}</p></div>
+<div class="cp-two"><div><h2 class="cfee-h" id="fees">{tri(R["fee_h"])}</h2><dl class="cfees">{fees}</dl><p class="cnote">{tri(R["group"])}</p><p class="cnote">{tri(PAYP["c_pay"] if PAY_ON else R["pay"])}</p>{payline}</div>
 <div><h2 class="cfee-h" id="modules">{tri(C["mods_h"])}</h2><ol class="crs-mods">{mods}</ol><p class="crs-next">{tri(C["next"])}</p></div></div>
 {lap}</div>
 <div class="crs-r" id="register">{course_logos("../")}<h2 class="cform-h">{tri(R["form_h"])}</h2>{form}</div>
@@ -503,6 +512,120 @@ f.hidden=true;var d=document.getElementById('creg-ok');d.hidden=false;d.focus()}
 <datalist id="pk-countries">{"".join(f'<option value="{c}">' for c in COUNTRIES)}</datalist>{js}"""
     # the link preview on WhatsApp and LinkedIn carries both logos too
     write("course/index.html", page("course/", R["title"], R["desc"], b, "../", "innovation").replace("assets/img/share.jpg", "assets/img/share-course.jpg"))
+
+
+AFRICA = "DZ AO BJ BW BF BI CV CM CF TD KM CD CG CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH RE YT SH".split()
+WORLD = ("AF AL AD AG AR AM AU AT AZ BS BH BD BB BY BE BZ BT BO BA BR BN BG KH CA CL CN CO CR HR CU CY CZ DK DM DO EC SV EE FJ FI FR GE DE GR GD GT GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KI XK KW KG LA LV LB LI LT LU MO MY MV MT MH MX FM MD MC MN ME MM NR NP NL NZ NI KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU KN LC VC WS SM SA RS SG SK SI SB KR ES LK SR SE CH SY TW TJ TH TL TO TT TR TM TV UA AE GB US UY UZ VU VA VE VN YE "
+         "AS AI AW AX BL BM BQ CK CW CX CC FK FO GF GG GI GL GP GU IM JE KY MF MP MQ MS NC NF NU PF PM SJ SX TC TK VG VI WF").split()
+
+
+def build_payment():
+    """/course-payment/: a registered learner sees the fee for their country, pays by M-Pesa or bank transfer and sends us
+    the payment code. We check the money and send the receipt. Built only when PAY is on. Not for search engines."""
+    if not PAY_ON:
+        return
+    P, R = PAYP, CREG
+    # the fees come from the course page's own list, so the two pages can't disagree
+    amount = lambda n: int("".join(c for c in R["fees"][n][1] if c.isdigit()))
+    fees = {"KE": ["KES ", amount(0)], "AF": ["US$", amount(1)], "XX": ["US$", amount(2)]}
+    keys = "".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in P["keys"])
+    def radios(name, items, sel):
+        return "".join(f'<label class="rb"><input type="radio" name="{name}" value="{v}"{" checked" if v == sel else ""}><span>{tri(t)}{extra}</span></label>' for v, t, extra in items)
+    parts = radios("part", [(v, t, f' <b class="amt" data-amt="{v}"></b>') for v, t in P["parts"]], "first")
+    how = radios("method", [("mpesa", P["mpesa"], ""), ("bank", P["bank"], "")], "mpesa")
+    have = radios("have", [(v, t, "") for v, t in P["haves"]], "no")
+    def num(label, key, value=""):
+        return (f'<div><dt id="n-{key}">{tri(label)}</dt><dd data-n="{key}">{value}</dd><dd class="pcopy"><button type="button" id="c-{key}" data-copy="{key}" aria-labelledby="c-{key} n-{key}" aria-live="polite">'
+                f'<span class="c0">{tri(P["copy"])}</span><span class="c1" hidden>{tri(P["copied"])}</span></button></dd></div>')
+    if PAY["phone"]:
+        msteps = f'<li>{tri(P["p1"])}</li><li>{tri(P["p2"])}<dl class="pnums">{num(P["phone"], "biz", PAY["phone"])}{num(P["amt"], "amt")}</dl></li>'
+    else:
+        msteps = f'<li>{tri(P["m1"])}</li><li>{tri(P["m2"])}<dl class="pnums">{num(P["biz"], "biz", PAY["paybill"])}{num(P["acc"], "acc")}{num(P["amt"], "amt")}</dl></li>'
+    form = f"""<form class="cform pform" id="cpay" novalidate>
+<h2 class="pstep">{tri(P["s1"])}</h2>
+<label class="cf"><span class="cl">{tri(R["f_name"])}</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+<label class="cf"><span class="cl">{tri(P["email"])}</span><input type="email" name="email" autocomplete="email" maxlength="120" required></label>
+<label class="cf"><span class="cl">{tri(P["country"])}</span><select name="cc" autocomplete="country" required><option value=""></option></select></label>
+<p class="pfee" aria-live="polite" hidden>{tri(P["yourfee"])}: <b data-amt="all"></b></p>
+<p class="cnote pfill">{tri(P["fill"])}</p>
+<p class="err" role="alert" data-e="1" hidden>{tri(P["err1"])}</p>
+<div class="pmore" hidden>
+<fieldset class="cf"><legend class="pstep">{tri(P["s2"])}</legend><div class="rbs">{parts}</div></fieldset>
+<fieldset class="cf"><legend class="pstep">{tri(P["s3"])}</legend><div class="rbs phow">{how}</div></fieldset>
+<div class="ppanel" data-panel="mpesa"><ol class="psteps">{msteps}<li>{tri(P["m3"])}</li><li>{tri(P["m4"])}</li></ol></div>
+<div class="ppanel" data-panel="bank" hidden><fieldset class="cf"><legend class="cl">{tri(P["have"])}</legend><div class="rbs">{have}</div></fieldset><p class="cnote" data-have="no">{tri(P["b_no"])}</p></div>
+<label class="cf pcode"><span class="cl"><span data-code="mpesa">{tri(P["code_m"])}</span><span data-code="bank" hidden>{tri(P["code_b"])}</span></span><input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"></label>
+<p class="err" role="alert" data-e="2" hidden>{tri(P["err2"])}</p><p class="err" role="alert" data-e="3" hidden>{tri(P["err3"])}</p>
+<div class="pfail" role="alert" hidden><p>{tri(P["fail"])}</p><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/{WA}">{tri(P["fail_b"])}</a></div>
+<button class="btn wa" type="submit"><span data-b="p">{tri(P["send_p"])}</span><span data-b="d" hidden>{tri(P["send_d"])}</span><span data-b="s" hidden>{tri(P["sending"])}</span></button>
+<p class="cnote">{tri(P["priv"])} <a href="../privacy/">{tri(UI["privacy"])}</a></p>
+</div></form>
+<div class="cdone" id="cpay-ok" hidden tabindex="-1"><div data-ok="p"><h2>{tri(P["ok_ph"])}</h2><p>{tri(P["ok_pp"])}</p></div><div data-ok="d" hidden><h2>{tri(P["ok_dh"])}</h2><p>{tri(P["ok_dp"])}</p></div>
+<dl class="pnums"><div><dt>{tri(P["ref"])}</dt><dd data-n="ref"></dd></div><div><dt>{tri(P["for"])}</dt><dd>{"".join(f'<span data-for="{v}" hidden>{tri(t)}</span>' for v, t in P["parts"])}</dd></div><div><dt>{tri(P["amt"])}</dt><dd data-n="amt"></dd></div></dl>
+<div class="acts"><a class="btn ghost" href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I have a question about my course fee.")}" target="_blank" rel="noopener">WhatsApp</a></div></div>"""
+    steps = lambda k: "".join(f"<li>{tri(x)}</li>" for x in P[k])
+    side = f"""<aside class="pside" id="cpay-side"><h2>{tri(P["side"])}</h2>
+<dl data-s="fees">{"".join(f"<div><dt>{tri(a)}</dt><dd>{v}</dd></div>" for a, v in R["fees"][:3])}</dl>
+<dl data-s="mine" hidden><div><dt>{tri(P["yourfee"])}</dt><dd data-amt="all"></dd></div><div class="pnow"><dt>{tri(P["now"])}</dt><dd data-s="now"></dd></div><div data-s="left"><dt>{tri(P["later"])}</dt><dd data-amt="second"></dd></div></dl>
+<dl>{"".join(f"<div><dt>{tri(a)}</dt><dd>{tri(b)}</dd></div>" for a, b in P["keys"][:2])}</dl>
+<div data-s="next" hidden><h3>{tri(P["next"])}</h3><ol data-s="p">{steps("next_p")}</ol><ol data-s="d" hidden>{steps("next_d")}</ol></div></aside>"""
+    js = r"""<script>(function(){var f=document.getElementById('cpay');if(!f)return;var C=%s,AF=C.af,q=function(s,r){return(r||f).querySelector(s)},qa=function(s,r){return[].slice.call((r||f).querySelectorAll(s))};
+var el=f.elements,more=q('.pmore'),busy=false,code0=0,last='',sid='';
+var lang=function(){return(document.querySelector('.lr:checked')||{id:'l-en'}).id.slice(2)};
+var names=function(l){var a=null,b=null;try{a=new Intl.DisplayNames([l==='pt'?'pt-BR':l],{type:'region',fallback:'none'})}catch(x){}try{b=new Intl.DisplayNames(['en'],{type:'region'})}catch(x){}return function(c){var n;try{n=a&&a.of(c)}catch(x){}try{n=n||(b&&b.of(c))}catch(x){}return n||c}};
+var norm=function(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[^a-z ]/g,'').replace(/^the /,'').trim()};
+var fill=function(){var s=el.cc,v=s.value,n=names(lang()),o=C.all.map(function(c){return[c,n(c)]}).sort(function(a,b){return a[1].localeCompare(b[1],lang())});s.length=0;s.add(new Option(C.choose[lang()]||C.choose.en,''));o.forEach(function(x){s.add(new Option(x[1],x[0]))});s.value=v};
+var region=function(){var c=el.cc.value;return!c?'':c==='KE'?'KE':AF.indexOf(c)>-1?'AF':'XX'};
+var money=function(p){var x=C.fees[region()];if(!x)return'';var n=p==='all'?x[1]:x[1]/2;return x[0]+String(n).replace(/\B(?=(\d{3})+$)/g,',')};
+var val=function(n){return(el[n].value||'').trim()},pick=function(n){return(q('input[name='+n+']:checked')||{}).value};
+var mail=function(){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))};
+var ref=function(){var h=0x811c9dc5;new TextEncoder().encode(val('email').toLowerCase()).forEach(function(b){h^=b;h=Math.imul(h,0x01000193)>>>0});var A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',r='FFA';for(var i=0;i<5;i++)r+=A[(h>>>(i*5))&31];return r};
+var method=function(){return region()==='KE'?pick('method'):'bank'},wants=function(){return method()==='bank'&&pick('have')==='no'};
+var show=function(e,on){if(e)e.hidden=!on};
+var paint=function(){var r=region(),ok=!!(r&&val('name')&&mail()),m=method(),w=wants(),p=pick('part');
+show(q('.pfee'),!!r);show(more,ok);show(q('.pfill'),!ok);qa('#pay [data-amt]',document).forEach(function(e){e.textContent=money(e.getAttribute('data-amt'))});
+show(q('input[value=mpesa]').closest('.rb'),r==='KE');if(r&&r!=='KE')q('input[value=bank]').checked=true;
+qa('[data-panel]').forEach(function(e){show(e,e.getAttribute('data-panel')===m)});show(q('[data-have]'),w);show(q('.pcode'),!w);
+qa('[data-code]').forEach(function(e){show(e,e.getAttribute('data-code')===m)});
+qa('[data-b]').forEach(function(e){var b=e.getAttribute('data-b');show(e,busy?b==='s':b===(w?'d':'p'))});
+var S=function(k){return document.querySelector('#cpay-side [data-s='+k+']')};show(S('fees'),!r);show(S('mine'),!!r);show(S('next'),!!r);S('now').textContent=money(p);show(S('left'),p==='first');show(S('p'),!w);show(S('d'),w);
+if(ok){var ac=q('[data-n=acc]');if(ac)ac.textContent=C.acc.replace('{ref}',ref());q('[data-n=amt]').textContent=money(p)}};
+var clear=function(){qa('.err,.pfail').forEach(function(e){e.hidden=true;e.style.display=''})};
+var err=function(n){var e=q('[data-e="'+n+'"]');e.hidden=false;e.style.display='block';e.scrollIntoView({block:'center'})};
+f.addEventListener('input',function(){clear();paint()});
+f.addEventListener('change',function(e){if(e.target.name==='cc'&&region()==='KE')q('input[value=mpesa]').checked=true;if(e.target.name==='cc'||e.target.name==='method')el.code.value='';clear();paint()});
+qa('.lr',document).forEach(function(r){r.addEventListener('change',function(){fill();paint()})});
+f.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var k=b.getAttribute('data-copy'),t=k==='amt'?String(money(pick('part'))).replace(/\D/g,''):q('[data-n='+k+']').textContent.replace(/\s/g,'');
+var done=function(){show(q('.c0',b),false);show(q('.c1',b),true);setTimeout(function(){show(q('.c0',b),true);show(q('.c1',b),false)},1800)};
+var old=function(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))done()}catch(x){}a.remove()};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old()});
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;clear();if(!(region()&&val('name')&&mail()))return err(1);
+var m=method(),w=wants(),code=val('code').toUpperCase();if(m==='mpesa')code=code.replace(/\s/g,'');
+if(!w&&m==='mpesa'&&!/^[A-Z0-9]{10}$/.test(code))return err(2);if(!w&&m==='bank'&&code.length<4)return err(3);
+var nm=val('name'),em=val('email'),p=pick('part'),rf=ref(),am=money(p),en=names('en')(el.cc.value);
+var b=new URLSearchParams({kind:w?'details':'paid',name:val('name'),email:val('email'),cc:el.cc.value,country:en,part:p,method:m,code:w?'':code,lang:lang(),page:location.pathname});
+var key=[em.toLowerCase(),el.cc.value,p,m,w,code].join('|');if(key!==last){last=key;sid=window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}b.set('sid',sid);
+busy=true;q('button[type=submit]').disabled=true;paint();
+var end=function(){busy=false;q('button[type=submit]').disabled=false;paint()};
+var bad=function(){end();var t='Hello Afritech Sports, '+(w?'please send me the bank details for the course fee.':'here is my payment code for the course fee: '+code+'.')+' Name: '+nm+'. Email: '+em+'. Country: '+en+'. Paying for: '+({all:'all of it',first:'first half',second:'second half'})[p]+', '+am+'. Reference: '+rf+'.';
+var x=q('.pfail');q('a',x).href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(t);x.hidden=false;x.scrollIntoView({block:'center'})};
+var stop=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(stop)stop.abort()},30000);
+fetch(C.hook,{method:'POST',body:b,signal:stop?stop.signal:undefined}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){clearTimeout(tm);if(!a||a.saved!==true)throw 0;end();
+var d=document.getElementById('cpay-ok');q('[data-n=ref]',d).textContent=rf;q('[data-n=amt]',d).textContent=am;show(q('[data-ok=p]',d),!w);show(q('[data-ok=d]',d),w);qa('[data-for]',d).forEach(function(s){show(s,s.getAttribute('data-for')===p)});
+try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'course/payment-'+(w?'details':'code'),title:'Course payment',event:true})}catch(x){}
+f.hidden=true;document.getElementById('cpay-side').hidden=true;d.hidden=false;d.focus({preventScroll:true});d.scrollIntoView({block:'start',behavior:'instant'})}).catch(function(){clearTimeout(tm);bad()})});
+fill();try{var s=JSON.parse(sessionStorage.getItem('ffa')||'null');if(s){el.name.value=s.name||'';el.email.value=s.email||'';['en',lang()].forEach(function(l){var n=names(l);C.all.forEach(function(c){if(!el.cc.value&&norm(n(c))===norm(s.country))el.cc.value=c})})}}catch(x){}
+paint();addEventListener('pageshow',function(){setTimeout(paint,0)})})();</script>""" % json.dumps({"hook": PAY["hook"], "wa": WA, "acc": PAY["account"], "fees": fees, "af": AFRICA, "all": AFRICA + WORLD,
+        "choose": dict(P["choose"], hr="Odaberite državu")}, ensure_ascii=False)
+    b = f"""<section class="sx band-mint course cpage" id="pay"><div class="in">
+<div class="cp-top"><div class="duo solo"><img class="duo-a" src="../assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports Technology and Innovation Group Limited"></div><div><p class="kick">{tri({k: v.split(" · ")[0] for k, v in R["kick"].items()})}</p><h1>{tri(P["h1"])}</h1><p class="lead">{tri(P["lead"])}</p>
+<dl class="ckeys">{keys}</dl><p class="cnote">{tri(P["notreg"])} <a href="../course/#register">{tri(P["notreg_a"])}</a></p></div></div>
+<div class="crs-r"><div class="pgrid"><div>{form}</div>{side}</div></div>
+<p class="cnote"><a href="https://wa.me/{WA}?text={quote("Hello Afritech Sports, I would like to pay the course fee for several people.")}" target="_blank" rel="noopener">{tri(P["club"])}</a></p>
+<div class="pjoint"><img class="pj-a" src="../assets/img/logo-full.webp" width="640" height="725" alt="Afritech Sports" loading="lazy"><p>{tri(P["joint"])}</p><img class="pj-f" src="../assets/img/footlab-logo.webp" width="831" height="239" alt="FootLab" loading="lazy"></div>
+</div></section>{js}"""
+    h = page("course-payment/", P["title"], P["desc"], b, "../", "innovation").replace("assets/img/share.jpg", "assets/img/share-course.jpg")
+    write("course-payment/index.html", h.replace('content="noai, noimageai"', 'content="noindex, noai, noimageai"', 1))
 
 
 def build_inn():
@@ -516,7 +639,7 @@ def build_inn():
     write("innovation/index.html", page("innovation/", INN["title"], INN["desc"], "".join(b), "../", "innovation"))
 
 def build_privacy():
-    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["course"], "div")}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
+    b = f'<div class="wrap"><h2>{tri(PRIV["h1"])}</h2>{tri(PRIV["body"], "div")}{tri(PRIV["course"], "div")}{tri(PAYP["privacy"], "div") if PAY_ON else ""}{tri(PRIV["body2"], "div")}<a class="back" href="../">{tri(UI["home"])}</a></div>'
     write("privacy/index.html", page("privacy/", PRIV["title"], "How Afritech Sports handles visitor details.", b, "../"))
 
 # ---------------------------------------------------------------- News (gate 7D, 4 Dec 2026): one page for every news item, score and podcast episode.
@@ -635,7 +758,7 @@ if __name__ == "__main__":
     write("assets/site.css", CSS); write("assets/site.js", js())
     for f in sorted(os.listdir(os.path.join(ROOT, "img"))):
         shutil.copy(os.path.join(ROOT, "img", f), os.path.join(OUT, "assets/img", f))
-    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_news(); build_privacy(); build_redirects()
+    build_home(); build_tech(); build_adv(); build_inn(); build_course(); build_payment(); build_news(); build_privacy(); build_redirects()
     write("robots.txt", ROBOTS)
     write("llms.txt", LLMS)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in ["", "technology/", "advisory/", "innovation/", "news/", "privacy/"]) + "</urlset>\n")
