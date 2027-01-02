@@ -185,7 +185,7 @@ var M,topic=null;
 function opt(sel,arr,ph){sel.innerHTML='';var o=document.createElement('option');o.value='';o.textContent=ph;sel.appendChild(o);arr.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=T(x[1]);sel.appendChild(o)})}
 function fillPicker(){if(!M)return;var P=A.pick;
 ['title','sub','consent','minor','cancel'].forEach(function(k){var e=M.querySelector('[data-p='+k+']');if(e)e.textContent=T(P[k])});
-['type','team','level','country','city','org'].forEach(function(k){M.querySelector('[data-l='+k+']').firstChild.nodeValue=T(P[k])});
+['type','name','contact','team','level','country','city','org'].forEach(function(k){M.querySelector('[data-l='+k+']').firstChild.nodeValue=T(P[k])});
 M.querySelector('[data-p=go_wa]').textContent=T(P.go_wa);M.querySelector('[data-p=go_mail]').textContent=T(P.go_mail);
 var ty=M.querySelector('#pk-type'),v=ty.value;opt(ty,A.types,T(P.choose));ty.value=v;
 var tm=M.querySelector('#pk-team'),v2=tm.value;opt(tm,A.teams,T(P.choose));tm.value=v2;
@@ -194,15 +194,19 @@ function show(){var t=M.querySelector('#pk-type').value,row=A.types.filter(funct
 M.querySelector('#pk-teamw').hidden=!row[2];M.querySelector('#pk-levelw').hidden=!row[3];M.querySelector('[data-p=minor]').hidden=!(t==='player'||t==='parent')}
 function label(sel){var o=sel.options[sel.selectedIndex];return o&&sel.value?o.textContent:''}
 function collect(){var g=function(i){return M.querySelector(i)};var ty=g('#pk-type');
-return{type:ty.value,typeL:label(ty),team:g('#pk-teamw').hidden?'':label(g('#pk-team')),level:g('#pk-levelw').hidden?'':label(g('#pk-level')),
+return{type:ty.value,typeL:label(ty),name:g('#pk-name').value.trim(),contact:g('#pk-contact').value.trim(),team:g('#pk-teamw').hidden?'':label(g('#pk-team')),level:g('#pk-levelw').hidden?'':label(g('#pk-level')),
 country:g('#pk-country').value.trim(),city:g('#pk-city').value.trim(),org:g('#pk-org').value.trim(),consent:g('#pk-ok').checked}}
-function message(d){var P=A.pick,who=[d.typeL,d.team,d.level].filter(Boolean).join(' · '),where=[d.city,d.country].filter(Boolean).join(', ');
+function message(d){var P=A.pick,who=[d.name,d.typeL,d.team,d.level].filter(Boolean).join(' · '),where=[d.city,d.country].filter(Boolean).join(', ');
 var c=lang()==='fr'?' : ':': ';var s=T(P.hello)+' '+T(P.iam)+c+who+(where?' ('+T(P.from)+' '+where+')':'')+(d.org?', '+d.org:'')+'. ';
-if(topic)s+=T(P.about)+c+topic+'. ';return s+'['+location.pathname+(src()?' · '+src():'')+']'}
+if(topic)s+=T(P.about)+c+topic+'. ';s+=T(P.reach)+c+d.contact+'. ';return s+'['+location.pathname+(src()?' · '+src():'')+']'}
+// a full email address, or a phone number of 8 to 15 digits
+function reachable(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||(/^[+\d\s().\/-]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,'')))}
+// `org` carries the name and contact too: the Sheet script of Nov 2026 saves only the fields it knows, so they would be lost.
+// The newer apps_script.gs gives name and contact their own columns and takes the organisation from `club`.
 function save(d){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'picker/'+d.type+'/'+(d.country||'-').toLowerCase(),title:d.typeL,event:true})}catch(e){}
-if(!A.sheet)return;try{var b=new URLSearchParams({type:d.typeL,team:d.team,level:d.level,country:d.country,city:d.city,org:d.org,topic:topic||'',page:location.pathname,lang:lang(),src:src(),consent:'yes'});
+if(!A.sheet)return;try{var b=new URLSearchParams({type:d.typeL,team:d.team,level:d.level,country:d.country,city:d.city,org:[d.name,d.contact,d.org].filter(Boolean).join(' · '),club:d.org,name:d.name,contact:d.contact,topic:topic||'',page:location.pathname,lang:lang(),src:src(),consent:'yes'});
 if(navigator.sendBeacon)navigator.sendBeacon(A.sheet,b);else fetch(A.sheet,{method:'POST',mode:'no-cors',body:b})}catch(e){}}
-function submit(via){var d=collect();var err=M.querySelector('.err');if(!d.type||!d.country||!d.consent){err.textContent=T(A.pick.need);err.style.display='block';return}
+function submit(via){var d=collect();var err=M.querySelector('.err');if(!d.type||!d.name||!reachable(d.contact)||!d.country||!d.consent){err.textContent=T(A.pick.need);err.style.display='block';return}
 err.style.display='none';save(d);var msg=message(d);
 if(via==='wa')window.open('https://wa.me/'+A.wa+'?text='+encodeURIComponent(msg),'_blank','noopener');
 else location.href='mailto:'+A.email+'?subject='+encodeURIComponent('Afritech Sports: '+d.typeL+(d.country?' · '+d.country:''))+'&body='+encodeURIComponent(msg);
@@ -270,6 +274,8 @@ def page(path, title, desc, body, base, active=""):
 <h3 id="pk-h" data-p="title"></h3><p data-p="sub" style="margin:0;color:var(--muted)"></p>
 <label class="f" data-l="type"> <select id="pk-type" required></select></label>
 <p class="minor" data-p="minor" hidden></p>
+<label class="f" data-l="name"> <input type="text" id="pk-name" autocomplete="name" maxlength="60" required></label>
+<label class="f" data-l="contact"> <input type="text" id="pk-contact" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" required></label>
 <label class="f" id="pk-teamw" data-l="team" hidden> <select id="pk-team"></select></label>
 <label class="f" id="pk-levelw" data-l="level" hidden> <select id="pk-level"></select></label>
 <label class="f" data-l="country"> <input type="text" id="pk-country" autocomplete="country-name" list="pk-countries" maxlength="60"></label>
