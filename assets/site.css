@@ -163,6 +163,7 @@ a.ni:hover{background:var(--card);padding-left:14px;color:var(--text)}
 @media (min-width:640px){.mbox{border-radius:6px}}
 .mbox h3{font-size:30px}
 .f{display:block;margin-top:14px;font-weight:600;color:var(--ink);font-size:14.5px}
+.f[hidden]{display:none}
 .f select,.f input[type=text]{display:block;width:100%;margin-top:6px;font:16px var(--body);padding:12px 13px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
 .ck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--muted)}
 .ck input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--accent-ink)}
